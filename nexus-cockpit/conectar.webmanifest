@@ -1,8 +1,6 @@
 {
   "name": "Nexus Cockpit",
   "short_name": "Nexus Cockpit",
-  "start_url": "conectar.html",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#05080f",
   "theme_color": "#05080f",

@@ -104,6 +104,8 @@ h3{font-size:14px;color:var(--sec);letter-spacing:2px;margin:20px 4px 10px;font-
 
   <div id="comPc">
     <button class="prim" id="conectar">Conectar</button>
+    <p id="dicaIcone" class="oculto" style="color:var(--sec);font-size:13px;text-align:center;margin:10px 0 0">
+      Dica: toque em <b>Compartilhar</b> &gt; <b>Adicionar à Tela de Início</b> agora. O ícone já leva o endereço do seu PC.</p>
     <div class="lado">
       <button class="sec" id="escanear">📷 Escanear QR</button>
       <button class="sec" id="trocar">✏️ Mudar endereço</button>
@@ -224,13 +226,14 @@ h3{font-size:14px;color:var(--sec);letter-spacing:2px;margin:20px 4px 10px;font-
   function guarda(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
   function lido() { try { return localStorage.getItem(CHAVE) || ''; } catch (e) { return ''; } }
   var q = new URLSearchParams(location.search);
-  var pc = limpa(q.get('pc') ? '?pc=' + q.get('pc') : '');
-  if (pc) {
-    guarda(pc);
-    history.replaceState(null, '', location.pathname);   // o icone da tela de inicio fica sem o endereco (usa o guardado)
-  } else {
-    pc = limpa(lido());
-  }
+  // O endereco fica no link de proposito: quem toca em "Adicionar a Tela de Inicio" depois de ler o QR leva o
+  // endereco junto no icone (o app da tela de inicio tem memoria separada do Safari e assim nao precisa ler de novo).
+  // No Safari (veio do QR) o endereco do link vale sempre; no icone, so se ainda nao tiver um guardado
+  // (se o PC mudou de endereco e a pessoa leu o QR dentro do app, vale o que ela leu).
+  var noIcone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  var doLink = limpa(q.get('pc') ? '?pc=' + q.get('pc') : '');
+  var pc = limpa(lido());
+  if (doLink && (!noIcone || !pc)) { pc = doLink; guarda(pc); }
 
   function mostraStatus() {
     if (!pc) {
@@ -245,10 +248,13 @@ h3{font-size:14px;color:var(--sec);letter-spacing:2px;margin:20px 4px 10px;font-
     }
   }
   mostraStatus();
+  if (pc && !noIcone) $('dicaIcone').classList.remove('oculto');
 
   function entrar() { location.href = 'http://' + pc + '/'; }
   function usar(v) {
-    pc = v; guarda(v); mostraStatus(); entrar();
+    pc = v; guarda(v); mostraStatus();
+    if (!noIcone) history.replaceState(null, '', location.pathname + '?pc=' + encodeURIComponent(v));   // icone leva o novo
+    entrar();
   }
   $('conectar').onclick = entrar;
   $('trocar').onclick = function () {
