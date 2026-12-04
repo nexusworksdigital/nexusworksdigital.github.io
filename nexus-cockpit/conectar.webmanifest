@@ -1,0 +1,13 @@
+{
+  "name": "Nexus Cockpit",
+  "short_name": "Nexus Cockpit",
+  "start_url": "conectar.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "icons": [
+    { "src": "icone-app-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icone-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

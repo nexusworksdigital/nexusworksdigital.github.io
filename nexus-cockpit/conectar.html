@@ -12,83 +12,211 @@
 <meta name="apple-mobile-web-app-title" content="Nexus Cockpit">
 <link rel="apple-touch-icon" sizes="180x180" href="icone-app-180.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="icone-app-512.png?v=2">
+<link rel="manifest" href="conectar.webmanifest">
 <style>
 @font-face { font-family: 'Bai'; src: url('../assets/BaiJamjuree-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Bai'; src: url('../assets/BaiJamjuree-SemiBold.ttf'); font-weight: 600; }
 @font-face { font-family: 'Bai'; src: url('../assets/BaiJamjuree-Bold.ttf'); font-weight: 700; }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{font-family:'Bai',system-ui,sans-serif;color:#ebf0f8;background:radial-gradient(900px 500px at 50% -10%,rgba(40,140,255,.25),transparent 60%),#05080f;
-  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
-.c{width:100%;max-width:420px;text-align:center}
-.logo{width:min(220px,60vw);filter:drop-shadow(0 0 30px rgba(40,140,255,.45))}
-h1{font-size:24px;margin:18px 0 6px}
-.sub{color:#96a5b9;margin:0 0 22px;font-size:16px}
-.pulso{display:inline-block;width:12px;height:12px;border-radius:50%;background:#00e5ff;margin-right:8px;vertical-align:middle;animation:p 1.4s infinite}
-@keyframes p{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
-.cartao{background:#0c1220;border:1px solid #1b2740;border-radius:16px;padding:18px;text-align:left;margin:0 0 16px}
-.cartao h2{font-size:16px;margin:0 0 10px}
+:root{--ciano:#00e5ff;--azul:#288cff;--cartao:#0c1220;--borda:#1b2740;--sec:#96a5b9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:'Bai',system-ui,sans-serif;color:#ebf0f8;background:radial-gradient(900px 500px at 50% -10%,rgba(40,140,255,.22),transparent 60%),#05080f;
+  min-height:100vh;padding:calc(10px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+.c{width:100%;max-width:560px;margin:0 auto;padding:0 16px}
+.topo{text-align:center;padding:6px 0 4px}
+.topo img{height:72px;filter:drop-shadow(0 0 24px rgba(40,140,255,.45))}
+
+/* banner igual ao do app (passa sozinho a cada 7 s) */
+.banner{position:relative;margin:6px auto 0;max-width:760px;height:clamp(170px,40vw,260px);overflow:hidden}
+.trilho{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;position:relative;scroll-snap-align:start;overflow:hidden}
+.slide .arte{position:absolute;top:0;bottom:0;right:0;width:82%;background-size:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.slide .esc{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,10,18,.93) 0,rgba(4,10,18,.33) 45%,transparent 70%)}
+.slide .ic{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:clamp(96px,26vw,150px);aspect-ratio:1;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;border:1.5px solid;font-size:clamp(40px,11vw,64px)}
+.slide .txt{position:absolute;left:18px;top:14%;right:40%}
+.slide .marca{transform:skewX(-10deg);transform-origin:left bottom;font-weight:700;font-size:clamp(28px,8.5vw,46px);line-height:1;
+  text-shadow:0 2px 10px rgba(0,0,0,.6);white-space:nowrap}
+.slide .marca i{display:inline-block;width:6px;height:.72em;background:var(--ciano);margin-right:4px;vertical-align:-.05em}
+.slide .marca i:last-of-type{margin-right:10px}
+.slide .sub{margin-top:.7em;font-weight:600;font-size:clamp(10px,2.9vw,14px);letter-spacing:3px;line-height:1.6;white-space:pre-line}
+.pontos{display:flex;justify-content:center;gap:8px;margin:10px 0 4px}
+.pontos b{width:9px;height:9px;border-radius:50%;background:#3a4658;transition:.25s}
+.pontos b.on{background:var(--ciano);box-shadow:0 0 8px rgba(0,229,255,.7)}
+
+/* status */
+.status{display:flex;align-items:center;gap:16px;background:var(--cartao);border:1px solid var(--borda);border-radius:18px;padding:16px;margin:14px 0}
+.radar{position:relative;width:62px;height:62px;flex:0 0 62px}
+.radar span{position:absolute;inset:0;border-radius:50%;border:2px solid var(--ciano);opacity:0;animation:onda 2.4s infinite}
+.radar span:nth-child(2){animation-delay:.8s}.radar span:nth-child(3){animation-delay:1.6s}
+.radar em{position:absolute;inset:22px;border-radius:50%;background:var(--ciano);box-shadow:0 0 16px var(--ciano)}
+@keyframes onda{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1);opacity:0}}
+.radar.ok span{border-color:#38e07b}.radar.ok em{background:#38e07b;box-shadow:0 0 16px #38e07b}
+.status h1{font-size:19px;margin:0 0 2px}
+.status p{margin:0;color:var(--sec);font-size:14px}
+.end{color:var(--ciano);font-weight:700}
+
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin:0 0 14px}
+.cartao h2{font-size:16px;margin:0 0 8px}
 ol{margin:0;padding-left:20px;color:#c0cad8;font-size:15px}
-ol li{margin:6px 0}
-button,.btn{display:block;width:100%;padding:16px;border-radius:14px;border:0;font:700 17px 'Bai',system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+ol li{margin:5px 0}
+button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:14px;border:0;
+  font:700 17px 'Bai',system-ui,sans-serif;cursor:pointer;color:#ebf0f8}
 .prim{background:linear-gradient(90deg,#288cff,#00b8ff);color:#fff;box-shadow:0 8px 30px rgba(40,140,255,.35)}
-.sec{background:#0e1a2c;color:#ebf0f8;border:1px solid #1b2740;margin-top:10px}
-.end{color:#00e5ff;font-weight:700}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #1b2740;background:#05080f;color:#ebf0f8;font:16px 'Bai',system-ui,sans-serif;margin:8px 0}
-.peq{color:#7d8ba0;font-size:13px;margin-top:14px}
-.esc{display:none}
+.sec{background:#0e1a2c;border:1px solid var(--borda);margin-top:10px}
+.lado{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lado .sec{margin:0;font-size:15px;padding:14px 8px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--borda);background:#05080f;color:#ebf0f8;font:16px 'Bai',system-ui,sans-serif;margin:8px 0}
+.oculto{display:none}
+details{background:var(--cartao);border:1px solid var(--borda);border-radius:14px;margin:0 0 10px;overflow:hidden}
+summary{padding:14px 16px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--ciano);font-size:20px;line-height:1}
+details[open] summary::after{content:'–'}
+details div{padding:0 16px 14px;color:#c0cad8;font-size:14px;line-height:1.55}
+h3{font-size:14px;color:var(--sec);letter-spacing:2px;margin:20px 4px 10px;font-weight:600}
+.cam{position:fixed;inset:0;background:#000;z-index:20;display:none;flex-direction:column}
+.cam video{flex:1;width:100%;object-fit:cover}
+.cam .mira{position:absolute;left:50%;top:45%;width:64vw;max-width:300px;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--ciano);border-radius:22px;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+.cam .rodape{position:absolute;left:0;right:0;bottom:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.cam p{margin:0 0 12px}
+.rod{text-align:center;color:#5d6b80;font-size:12px;margin-top:18px}
 </style>
 </head>
 <body>
 <div class="c">
-  <img class="logo" src="../assets/cockpit_logo.png" alt="Nexus Cockpit">
+  <div class="topo"><img src="../assets/cockpit_logo.png" alt="Nexus Cockpit"></div>
+</div>
 
-  <div id="esperando">
-    <h1><span class="pulso"></span>Aguardando o PC</h1>
-    <p class="sub">Assim que o programa do computador estiver aberto, toque em Conectar.</p>
+<div class="banner" id="banner"><div class="trilho" id="trilho"></div></div>
+<div class="pontos" id="pontos"></div>
 
-    <div class="cartao">
-      <h2>Antes de conectar</h2>
-      <ol>
-        <li>Ligue o computador e abra o programa <b>Nexus Cockpit</b>.</li>
-        <li>Deixe este aparelho no <b>mesmo Wi-Fi</b> do computador (não use dados móveis).</li>
-        <li>Toque em <b>Conectar</b>.</li>
-      </ol>
+<div class="c">
+  <div class="status">
+    <div class="radar" id="radar"><span></span><span></span><span></span><em></em></div>
+    <div>
+      <h1 id="st1">Procurando o PC...</h1>
+      <p id="st2">Abra o programa Nexus Cockpit no computador.</p>
     </div>
-
-    <button class="prim" id="conectar">Conectar</button>
-    <p class="peq" id="info"></p>
-    <button class="sec" id="trocar">Mudar o endereço do PC</button>
-
-    <div class="cartao esc" id="caixa" style="margin-top:16px">
-      <h2>Endereço do PC</h2>
-      <div style="color:#96a5b9;font-size:14px">Está no programa do computador, na página Conexão (ex.: 192.168.1.171:31416). Ou escaneie o QR code de lá de novo.</div>
-      <input id="campo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.171:31416">
-      <button class="prim" id="salvar">Salvar e conectar</button>
-    </div>
-
-    <p class="peq">Se aparecer "O Safari não pode abrir a página", o programa do PC ainda não está aberto ou o endereço mudou: volte aqui e confira.</p>
   </div>
 
-  <div id="sem" class="esc">
-    <h1>Vamos conectar ao seu PC</h1>
-    <p class="sub">Abra o programa Nexus Cockpit no computador, vá em <b>Conexão</b> e escaneie o QR code com a câmera.</p>
-    <div class="cartao">
-      <h2>Ou digite o endereço</h2>
-      <input id="campo2" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.171:31416">
-      <button class="prim" id="salvar2">Salvar e conectar</button>
+  <div id="comPc">
+    <button class="prim" id="conectar">Conectar</button>
+    <div class="lado">
+      <button class="sec" id="escanear">📷 Escanear QR</button>
+      <button class="sec" id="trocar">✏️ Mudar endereço</button>
     </div>
+  </div>
+
+  <div class="cartao oculto" id="caixa" style="margin-top:14px">
+    <h2>Endereço do PC</h2>
+    <div style="color:var(--sec);font-size:14px">Está no programa do computador, na página <b>Conexão</b> (ex.: 192.168.1.24:31416).</div>
+    <input id="campo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.24:31416">
+    <button class="prim" id="salvar">Salvar e conectar</button>
+  </div>
+
+  <h3>ANTES DE CONECTAR</h3>
+  <div class="cartao">
+    <ol>
+      <li>Ligue o computador e abra o programa <b>Nexus Cockpit</b>.</li>
+      <li>Deixe este aparelho no <b>mesmo Wi-Fi</b> do computador (não use dados móveis).</li>
+      <li>Toque em <b>Conectar</b>.</li>
+    </ol>
+  </div>
+
+  <h3>SE NÃO CONECTAR</h3>
+  <details><summary>"O Safari não pode abrir a página"</summary><div>
+    O programa do PC ainda não está aberto, o computador está desligado ou o endereço do PC mudou.
+    Abra o programa e confira o endereço na página <b>Conexão</b>. Se mudou, toque em <b>Escanear QR</b> de novo.
+    Para o endereço nunca mudar: no roteador, faça uma "reserva de IP" (DHCP estático) para o PC.</div></details>
+  <details><summary>"Esta conexão não é privada"</summary><div>
+    É a Retransmissão Privada do iPhone. Toque em <b>Mostrar Endereço IP</b>. Para não aparecer mais:
+    Ajustes &gt; Wi-Fi &gt; (i) da sua rede &gt; desligue <b>Limitar Rastreamento de Endereço IP</b>.</div></details>
+  <details><summary>Fica carregando e não abre</summary><div>
+    O Firewall do Windows pode estar bloqueando. Quando o Windows perguntar, permita o Nexus Cockpit em
+    <b>Redes privadas</b>. Se a sua rede estiver como "Pública" no Windows, mude para "Privada".</div></details>
+  <details><summary>Wi-Fi de visitante / outro Wi-Fi</summary><div>
+    Redes de visitante (ou roteadores com "isolamento de clientes") não deixam os aparelhos se verem.
+    Use a mesma rede principal do computador. No celular, desligue os dados móveis para testar.</div></details>
+  <details><summary>Onde acho o endereço do PC?</summary><div>
+    No programa Nexus Cockpit do computador, página <b>Conexão</b>: o endereço fica embaixo do QR code
+    (algo como 192.168.1.24:31416). O QR code já leva direto para cá com o endereço certo.</div></details>
+  <details><summary>Deixar como app na tela de início</summary><div>
+    No Safari, toque em <b>Compartilhar</b> &gt; <b>Adicionar à Tela de Início</b>. O ícone do Nexus abre sempre
+    esta tela, já lembrando o endereço do seu PC.</div></details>
+
+  <div class="rod">Nexus Cockpit · Nexus Works Digital</div>
+</div>
+
+<div class="cam" id="cam">
+  <video id="video" playsinline muted></video>
+  <div class="mira"></div>
+  <div class="rodape">
+    <p>Aponte para o QR code do programa do PC</p>
+    <button class="sec" id="fecharCam" style="margin:0">Cancelar</button>
   </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script>
-// Pagina de entrada da versao de navegador (iPhone, iPad, navegador).
+// Pagina de entrada da versao de navegador (iPhone, iPad e navegador).
 // O QR code do programa do PC traz ?pc=IP:PORTA. A pagina guarda o endereco e:
-//  - tenta ver se o PC responde (carregando um icone dele); se responder, entra sozinha;
-//  - se o navegador nao deixar testar (pagina https x endereco da rede de casa), mostra o botao Conectar.
-// Assim, com o PC desligado, a pessoa ve esta tela (e nao o erro do Safari).
+//  - procura o PC (carregando um icone dele); se achar, entra sozinha;
+//  - se o navegador nao deixar procurar (pagina segura x rede de casa), fica o botao Conectar.
+// Assim, com o PC desligado, a pessoa ve esta tela e nao o erro do Safari.
 (function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------------- banner (os mesmos slides do app)
+  var SLIDES = [
+    ['NEXUS', 'COCKPIT', 'O PRÓXIMO NÍVEL DA\nSIMULAÇÃO DE CAMINHÕES', 'caminhao', 55],
+    ['PAINÉIS', 'NOVOS', 'BAIXE PAINÉIS DA\nCOMUNIDADE COM UM TOQUE', 'paineis', 20],
+    ['MAPA', 'AO VIVO', 'SUA ROTA E O CAMINHÃO\nNO MAPA, EM TEMPO REAL', 'mapa', 10],
+    ['MULTI', 'MÍDIA', 'YOUTUBE, SPOTIFY E RÁDIO\nNA TELA DO CAMINHÃO', 'espera', 55, '▶', '#ff4b6e'],
+    ['BUTTON', 'BOX', 'TODOS OS COMANDOS DO\nCAMINHÃO NA PALMA DA MÃO', 'buttonbox', 0],
+    ['CUIDE DO', 'CAMINHÃO', 'MANUTENÇÃO E DESGASTE\nCOMO NA VIDA REAL', 'espera', 55, '🔧', '#ffa630'],
+    ['DIÁRIO DE', 'BORDO', 'SUAS VIAGENS, GANHOS E\nQUILÔMETROS ANOTADOS', 'espera', 55, '📖', '#38e07b'],
+    ['PAINEL NO', 'CAMINHÃO', 'SEU PAINEL ATRÁS DO\nVOLANTE, DENTRO DO JOGO', 'painel_caminhao', 50],
+    ['COPILOTO', 'DE VOZ', 'PERGUNTE, PEÇA MÚSICA\nE RECEBA AVISOS FALADOS', 'espera', 55, '🎙', '#a66bff']
+  ];
+  var trilho = $('trilho'), pontos = $('pontos');
+  SLIDES.forEach(function (s, i) {
+    var d = document.createElement('div');
+    d.className = 'slide';
+    var cor = s[6] || '#00e5ff';
+    d.innerHTML = '<div class="arte" style="background-image:url(conectar-img/' + s[3] + '.jpg);background-position:' + ((s[4] + 100) / 2) + '% 50%"></div>' +
+      (s[5] ? '<div class="ic" style="border-color:' + cor + '8c;background:radial-gradient(' + cor + '4d,' + cor + '00);box-shadow:0 0 30px ' + cor + '59">' + s[5] + '</div>' : '') +
+      '<div class="esc"></div><div class="txt"><div class="marca"><i></i><i></i><i></i>' + s[0] + '<br>' + s[1] + '</div><div class="sub">' + s[2] + '</div></div>';
+    trilho.appendChild(d);
+    var p = document.createElement('b');
+    if (!i) p.className = 'on';
+    pontos.appendChild(p);
+  });
+  var atual = 0;
+  function marca(i) {
+    atual = i;
+    [].forEach.call(pontos.children, function (p, j) { p.className = j === i ? 'on' : ''; });
+  }
+  trilho.addEventListener('scroll', function () {
+    var i = Math.round(trilho.scrollLeft / trilho.clientWidth);
+    if (i !== atual) marca(i);
+  }, { passive: true });
+  setInterval(function () {
+    if (document.hidden) return;
+    var i = (atual + 1) % SLIDES.length;
+    trilho.scrollTo({ left: i * trilho.clientWidth, behavior: i ? 'smooth' : 'auto' });
+    marca(i);
+  }, 7000);
+
+  // ---------------- endereco do PC
   var CHAVE = 'nexus_pc';
   function limpa(v) {
-    v = (v || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    v = (v || '').trim();
+    var m = v.match(/[?&]pc=([^&#]+)/);   // QR novo: .../conectar.html?pc=IP:PORTA
+    if (m) v = decodeURIComponent(m[1]);
+    v = v.replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
     if (!v) return '';
     if (!/:\d+$/.test(v)) v += ':31416';
     return /^[a-z0-9.\-]+:\d+$/i.test(v) ? v : '';
@@ -96,45 +224,106 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #1b2740;backgr
   function guarda(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
   function lido() { try { return localStorage.getItem(CHAVE) || ''; } catch (e) { return ''; } }
   var q = new URLSearchParams(location.search);
-  var pc = limpa(q.get('pc'));
+  var pc = limpa(q.get('pc') ? '?pc=' + q.get('pc') : '');
   if (pc) {
     guarda(pc);
-    history.replaceState(null, '', location.pathname);   // o icone da tela de inicio fica sem o endereco (le o guardado)
+    history.replaceState(null, '', location.pathname);   // o icone da tela de inicio fica sem o endereco (usa o guardado)
   } else {
     pc = limpa(lido());
   }
-  var $ = function (id) { return document.getElementById(id); };
-  function entrar() { location.href = 'http://' + pc + '/'; }
-  function salvarDe(id) {
-    var v = limpa($(id).value);
-    if (!v) { $(id).style.borderColor = '#e24b4a'; return; }
-    pc = v; guarda(v); entrar();
+
+  function mostraStatus() {
+    if (!pc) {
+      $('st1').textContent = 'Vamos conectar ao seu PC';
+      $('st2').innerHTML = 'Toque em <b>Escanear QR</b> e aponte para o QR code da página Conexão do programa.';
+      $('conectar').classList.add('oculto');
+    } else {
+      $('st1').textContent = 'Procurando o PC...';
+      $('st2').innerHTML = 'em <span class="end"></span> · abra o programa no computador';
+      $('st2').querySelector('.end').textContent = pc;
+      $('conectar').classList.remove('oculto');
+    }
   }
-  if (!pc) {
-    $('esperando').style.display = 'none';
-    $('sem').style.display = 'block';
-  } else {
-    $('info').innerHTML = 'PC: <span class="end"></span>';
-    $('info').querySelector('.end').textContent = pc;
+  mostraStatus();
+
+  function entrar() { location.href = 'http://' + pc + '/'; }
+  function usar(v) {
+    pc = v; guarda(v); mostraStatus(); entrar();
   }
   $('conectar').onclick = entrar;
-  $('trocar').onclick = function () { $('caixa').style.display = 'block'; $('campo').value = pc; $('campo').focus(); };
-  $('salvar').onclick = function () { salvarDe('campo'); };
-  $('salvar2').onclick = function () { salvarDe('campo2'); };
+  $('trocar').onclick = function () {
+    $('caixa').classList.toggle('oculto');
+    $('campo').value = pc;
+    if (!$('caixa').classList.contains('oculto')) $('campo').focus();
+  };
+  $('salvar').onclick = function () {
+    var v = limpa($('campo').value);
+    if (!v) { $('campo').style.borderColor = '#e24b4a'; return; }
+    usar(v);
+  };
+  $('campo').oninput = function () { $('campo').style.borderColor = ''; };
 
-  // Teste automatico (quando o navegador permite): se o icone do PC carregar, entra sozinho.
+  // ---------------- procura o PC (quando o navegador deixa): se o icone dele carregar, entra sozinho
   var tentando = false;
-  function testar() {
+  function procurar() {
     if (!pc || tentando || document.hidden) return;
     tentando = true;
     var img = new Image(), fim = false;
     var t = setTimeout(function () { if (!fim) { fim = true; tentando = false; } }, 2500);
-    img.onload = function () { if (!fim) { fim = true; clearTimeout(t); entrar(); } };
+    img.onload = function () {
+      if (fim) return;
+      fim = true; clearTimeout(t);
+      $('radar').classList.add('ok');
+      $('st1').textContent = 'PC encontrado!';
+      $('st2').textContent = 'Entrando...';
+      setTimeout(entrar, 500);
+    };
     img.onerror = function () { if (!fim) { fim = true; clearTimeout(t); tentando = false; } };
     img.src = 'http://' + pc + '/favicon.png?t=' + Date.now();
   }
-  testar();
-  setInterval(testar, 4000);
+  procurar();
+  setInterval(procurar, 4000);
+
+  // ---------------- escanear o QR do programa com a camera
+  var fluxo = null, lendo = false;
+  var tela = document.createElement('canvas'), ctx = tela.getContext('2d', { willReadFrequently: true });
+  function fecharCam() {
+    lendo = false;
+    $('cam').style.display = 'none';
+    if (fluxo) { fluxo.getTracks().forEach(function (t) { t.stop(); }); fluxo = null; }
+  }
+  function ler() {
+    if (!lendo) return;
+    var v = $('video');
+    if (v.readyState >= 2 && v.videoWidth) {
+      var w = 480, h = Math.round(v.videoHeight * w / v.videoWidth);
+      tela.width = w; tela.height = h;
+      ctx.drawImage(v, 0, 0, w, h);
+      var r = window.jsQR && jsQR(ctx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
+      if (r && r.data) {
+        var achado = limpa(r.data);
+        if (achado) { fecharCam(); usar(achado); return; }
+      }
+    }
+    requestAnimationFrame(ler);
+  }
+  $('escanear').onclick = function () {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert('Este navegador não abre a câmera aqui. Use a câmera do iPhone para ler o QR code do programa.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (s) {
+      fluxo = s;
+      $('video').srcObject = s;
+      $('video').play();
+      $('cam').style.display = 'flex';
+      lendo = true;
+      requestAnimationFrame(ler);
+    }).catch(function () {
+      alert('Sem permissão para a câmera. Você pode usar a câmera do iPhone para ler o QR code do programa.');
+    });
+  };
+  $('fecharCam').onclick = fecharCam;
 })();
 </script>
 </body>
