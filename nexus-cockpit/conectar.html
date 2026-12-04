@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nexus Cockpit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05080f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nexus Cockpit">
+<link rel="apple-touch-icon" href="../assets/cockpit_logo.png">
+<link rel="icon" href="../assets/cockpit_logo.png">
+<style>
+@font-face { font-family: 'Bai'; src: url('../assets/BaiJamjuree-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Bai'; src: url('../assets/BaiJamjuree-Bold.ttf'); font-weight: 700; }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Bai',system-ui,sans-serif;color:#ebf0f8;background:radial-gradient(900px 500px at 50% -10%,rgba(40,140,255,.25),transparent 60%),#05080f;
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+.c{width:100%;max-width:420px;text-align:center}
+.logo{width:min(220px,60vw);filter:drop-shadow(0 0 30px rgba(40,140,255,.45))}
+h1{font-size:24px;margin:18px 0 6px}
+.sub{color:#96a5b9;margin:0 0 22px;font-size:16px}
+.pulso{display:inline-block;width:12px;height:12px;border-radius:50%;background:#00e5ff;margin-right:8px;vertical-align:middle;animation:p 1.4s infinite}
+@keyframes p{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.cartao{background:#0c1220;border:1px solid #1b2740;border-radius:16px;padding:18px;text-align:left;margin:0 0 16px}
+.cartao h2{font-size:16px;margin:0 0 10px}
+ol{margin:0;padding-left:20px;color:#c0cad8;font-size:15px}
+ol li{margin:6px 0}
+button,.btn{display:block;width:100%;padding:16px;border-radius:14px;border:0;font:700 17px 'Bai',system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.prim{background:linear-gradient(90deg,#288cff,#00b8ff);color:#fff;box-shadow:0 8px 30px rgba(40,140,255,.35)}
+.sec{background:#0e1a2c;color:#ebf0f8;border:1px solid #1b2740;margin-top:10px}
+.end{color:#00e5ff;font-weight:700}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #1b2740;background:#05080f;color:#ebf0f8;font:16px 'Bai',system-ui,sans-serif;margin:8px 0}
+.peq{color:#7d8ba0;font-size:13px;margin-top:14px}
+.esc{display:none}
+</style>
+</head>
+<body>
+<div class="c">
+  <img class="logo" src="../assets/cockpit_logo.png" alt="Nexus Cockpit">
+
+  <div id="esperando">
+    <h1><span class="pulso"></span>Aguardando o PC</h1>
+    <p class="sub">Assim que o programa do computador estiver aberto, toque em Conectar.</p>
+
+    <div class="cartao">
+      <h2>Antes de conectar</h2>
+      <ol>
+        <li>Ligue o computador e abra o programa <b>Nexus Cockpit</b>.</li>
+        <li>Deixe este aparelho no <b>mesmo Wi-Fi</b> do computador (não use dados móveis).</li>
+        <li>Toque em <b>Conectar</b>.</li>
+      </ol>
+    </div>
+
+    <button class="prim" id="conectar">Conectar</button>
+    <p class="peq" id="info"></p>
+    <button class="sec" id="trocar">Mudar o endereço do PC</button>
+
+    <div class="cartao esc" id="caixa" style="margin-top:16px">
+      <h2>Endereço do PC</h2>
+      <div style="color:#96a5b9;font-size:14px">Está no programa do computador, na página Conexão (ex.: 192.168.1.171:31416). Ou escaneie o QR code de lá de novo.</div>
+      <input id="campo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.171:31416">
+      <button class="prim" id="salvar">Salvar e conectar</button>
+    </div>
+
+    <p class="peq">Se aparecer "O Safari não pode abrir a página", o programa do PC ainda não está aberto ou o endereço mudou: volte aqui e confira.</p>
+  </div>
+
+  <div id="sem" class="esc">
+    <h1>Vamos conectar ao seu PC</h1>
+    <p class="sub">Abra o programa Nexus Cockpit no computador, vá em <b>Conexão</b> e escaneie o QR code com a câmera.</p>
+    <div class="cartao">
+      <h2>Ou digite o endereço</h2>
+      <input id="campo2" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.171:31416">
+      <button class="prim" id="salvar2">Salvar e conectar</button>
+    </div>
+  </div>
+</div>
+<script>
+// Pagina de entrada da versao de navegador (iPhone, iPad, navegador).
+// O QR code do programa do PC traz ?pc=IP:PORTA. A pagina guarda o endereco e:
+//  - tenta ver se o PC responde (carregando um icone dele); se responder, entra sozinha;
+//  - se o navegador nao deixar testar (pagina https x endereco da rede de casa), mostra o botao Conectar.
+// Assim, com o PC desligado, a pessoa ve esta tela (e nao o erro do Safari).
+(function () {
+  var CHAVE = 'nexus_pc';
+  function limpa(v) {
+    v = (v || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    if (!v) return '';
+    if (!/:\d+$/.test(v)) v += ':31416';
+    return /^[a-z0-9.\-]+:\d+$/i.test(v) ? v : '';
+  }
+  function guarda(v) { try { localStorage.setItem(CHAVE, v); } catch (e) {} }
+  function lido() { try { return localStorage.getItem(CHAVE) || ''; } catch (e) { return ''; } }
+  var q = new URLSearchParams(location.search);
+  var pc = limpa(q.get('pc'));
+  if (pc) {
+    guarda(pc);
+    history.replaceState(null, '', location.pathname);   // o icone da tela de inicio fica sem o endereco (le o guardado)
+  } else {
+    pc = limpa(lido());
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function entrar() { location.href = 'http://' + pc + '/'; }
+  function salvarDe(id) {
+    var v = limpa($(id).value);
+    if (!v) { $(id).style.borderColor = '#e24b4a'; return; }
+    pc = v; guarda(v); entrar();
+  }
+  if (!pc) {
+    $('esperando').style.display = 'none';
+    $('sem').style.display = 'block';
+  } else {
+    $('info').innerHTML = 'PC: <span class="end"></span>';
+    $('info').querySelector('.end').textContent = pc;
+  }
+  $('conectar').onclick = entrar;
+  $('trocar').onclick = function () { $('caixa').style.display = 'block'; $('campo').value = pc; $('campo').focus(); };
+  $('salvar').onclick = function () { salvarDe('campo'); };
+  $('salvar2').onclick = function () { salvarDe('campo2'); };
+
+  // Teste automatico (quando o navegador permite): se o icone do PC carregar, entra sozinho.
+  var tentando = false;
+  function testar() {
+    if (!pc || tentando || document.hidden) return;
+    tentando = true;
+    var img = new Image(), fim = false;
+    var t = setTimeout(function () { if (!fim) { fim = true; tentando = false; } }, 2500);
+    img.onload = function () { if (!fim) { fim = true; clearTimeout(t); entrar(); } };
+    img.onerror = function () { if (!fim) { fim = true; clearTimeout(t); tentando = false; } };
+    img.src = 'http://' + pc + '/favicon.png?t=' + Date.now();
+  }
+  testar();
+  setInterval(testar, 4000);
+})();
+</script>
+</body>
+</html>
