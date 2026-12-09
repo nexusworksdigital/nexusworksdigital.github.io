@@ -3,36 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nexus Drum Trigger – Sua bateria, outro som</title>
-  <meta name="description" content="Nexus Drum Trigger: transforme microfones ou triggers em sons de bateria ao vivo. Trigger, bateria eletrônica de até 8 canais e modo EAD com 2 microfones. Windows e Mac.">
+  <title>Nexus MDK1 – Hybrid Drum Module</title>
+  <meta name="description" content="Nexus MDK1: módulo de bateria híbrido. Microfone + trigger no bumbo (Modo HX, como o EAD10) ou bateria eletrônica de 16 canais, com mixer, mixagens prontas e gravação. Windows, Mac e Android.">
   <link rel="canonical" href="https://nexusworksdigital.github.io/nexus-drum-trigger/">
-  <meta name="keywords" content="drum trigger, trigger de bateria, bateria eletrônica, módulo de bateria, ead10, substituição de bateria, sample de bateria, bateria ao vivo">
+  <meta name="keywords" content="nexus mdk1, módulo de bateria híbrido, drum trigger, trigger de bateria, bateria eletrônica, módulo de bateria, ead10, substituição de bateria, sample de bateria, bateria ao vivo">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nexus Drum Trigger – Sua bateria, outro som">
+  <meta property="og:title" content="Nexus MDK1 – Hybrid Drum Module">
   <meta property="og:description" content="Microfones ou triggers viram sons de bateria prontos, ao vivo.">
   <meta property="og:url" content="https://nexusworksdigital.github.io/nexus-drum-trigger/">
-  <meta property="og:image" content="https://nexusworksdigital.github.io/assets/compartilhar_trigger.jpg">
+  <meta property="og:image" content="https://nexusworksdigital.github.io/nexus-drum-trigger/img/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/favicon.png">
+  <link rel="icon" href="img/icone.png">
+  <link rel="apple-touch-icon" href="img/icone.png">
   <link rel="stylesheet" href="../assets/nexus.css?v=2">
   
   <style>
-    /* tema do Nexus Drum Trigger: verde */
-    :root { --azul:#39e639; --ciano:#16b9e9; }
+    /* tema do Nexus MDK1: âmbar */
+    :root { --azul:#ffb020; --ciano:#16b9e9; }
     body { background:
-      radial-gradient(1100px 560px at 15% -10%, rgba(57,230,57,.20), transparent 60%),
-      radial-gradient(900px 500px at 100% 10%, rgba(34,209,99,.07), transparent 60%), #07090c; }
-    .hero img.logo { width:min(170px,42vw); filter: drop-shadow(0 16px 50px rgba(57,230,57,.45)); }
+      radial-gradient(1100px 560px at 15% -10%, rgba(255,176,32,.20), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, rgba(255,140,0,.07), transparent 60%), #07090c; }
+    .hero img.logo { width:min(170px,42vw); filter: drop-shadow(0 16px 50px rgba(255,176,32,.45)); }
     .hero .wm { margin-top:18px; line-height:1 }
     .hero h1 { max-width:760px; margin-left:auto; margin-right:auto }
     .hero .wm b { display:block; font-family: Inter, system-ui, sans-serif; font-weight:800; font-size:clamp(38px,6vw,56px); letter-spacing:6px;
       background: linear-gradient(180deg,#fff 20%,#b9c0c9 60%,#7d8692); -webkit-background-clip:text; background-clip:text; color:transparent }
-    .hero .wm span { display:block; color:#39e639; font-weight:700; letter-spacing:12px; font-size:16px; margin-top:8px; padding-left:12px }
-    .botao { background: linear-gradient(135deg, #5cf05c, #1fa82a); box-shadow: 0 8px 30px rgba(57,230,57,.35); }
-    .botao:hover { box-shadow: 0 12px 36px rgba(57,230,57,.5); }
+    .hero .wm span { display:block; color:#ffb020; font-weight:700; letter-spacing:12px; font-size:16px; margin-top:8px; padding-left:12px }
+    .botao { background: linear-gradient(135deg, #ffc44d, #e08a00); box-shadow: 0 8px 30px rgba(255,176,32,.35); }
+    .botao:hover { box-shadow: 0 12px 36px rgba(255,176,32,.5); }
     .botao.desligado { background: var(--cartao); border:1px solid var(--borda); box-shadow:none; color: var(--sec); cursor: default; }
     .botao.desligado:hover { transform:none; }
     .telas { display:flex; gap:18px; overflow-x:auto; padding:6px 4px 18px; scroll-snap-type:x mandatory; justify-content:flex-start }
@@ -40,22 +41,22 @@
     .telas figure { margin:0; flex:none; width:420px; scroll-snap-align:center; text-align:center }
     .telas img { width:100%; border-radius:14px; display:block; box-shadow: 0 0 0 5px #161a20, 0 20px 50px rgba(0,0,0,.6) }
     .telas figcaption { color: var(--sec); font-size:14px; margin-top:12px }
-    ol.passos li::before { background: linear-gradient(135deg, #5cf05c, #1fa82a); }
+    ol.passos li::before { background: linear-gradient(135deg, #ffc44d, #e08a00); }
     .duas { display:grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:16px }
-    .destaque { border-left-color: #39e639; }
-    /* verde Nexus Drum Trigger (sobrepõe o tema laranja) */
-    body.laranja { --ciano:#39e639; --ciano2:#1fa82a; --borda: rgba(57,230,57,.30); }
-    .laranja .topo, .laranja footer { border-color: rgba(57,230,57,.18); }
-    .laranja .marca img, .laranja .wordmark img { filter: drop-shadow(0 0 10px rgba(57,230,57,.45)); }
-    .laranja .lema::before, .laranja .passos li::before { box-shadow: 0 0 12px rgba(57,230,57,.7); }
-    .laranja .bt.cheio { background: linear-gradient(180deg,#6af26a,#22b02a); color:#031a03; box-shadow: 0 0 22px rgba(57,230,57,.5); }
-    .laranja .bt:hover { box-shadow: 0 0 26px rgba(57,230,57,.5); }
-    .laranja .cartao:hover { box-shadow: 0 0 18px rgba(57,230,57,.22); }
-    .laranja .cartao .ic, .laranja .faixa svg { filter: drop-shadow(0 0 8px rgba(57,230,57,.5)); }
-    .laranja .titulo h2::before { filter: drop-shadow(0 0 8px rgba(57,230,57,.6)); }
-    .laranja .dl { background: linear-gradient(180deg, rgba(10,40,12,.7), rgba(6,10,6,.9)); box-shadow: 0 0 22px rgba(57,230,57,.22); }
+    .destaque { border-left-color: #ffb020; }
+    /* âmbar Nexus MDK1 */
+    body.laranja { --ciano:#ffb020; --ciano2:#e08a00; --borda: rgba(255,176,32,.30); }
+    .laranja .topo, .laranja footer { border-color: rgba(255,176,32,.18); }
+    .laranja .marca img, .laranja .wordmark img { filter: drop-shadow(0 0 10px rgba(255,176,32,.45)); }
+    .laranja .lema::before, .laranja .passos li::before { box-shadow: 0 0 12px rgba(255,176,32,.7); }
+    .laranja .bt.cheio { background: linear-gradient(180deg,#ffc85a,#e89400); color:#1a0f00; box-shadow: 0 0 22px rgba(255,176,32,.5); }
+    .laranja .bt:hover { box-shadow: 0 0 26px rgba(255,176,32,.5); }
+    .laranja .cartao:hover { box-shadow: 0 0 18px rgba(255,176,32,.22); }
+    .laranja .cartao .ic, .laranja .faixa svg { filter: drop-shadow(0 0 8px rgba(255,176,32,.5)); }
+    .laranja .titulo h2::before { filter: drop-shadow(0 0 8px rgba(255,176,32,.6)); }
+    .laranja .dl { background: linear-gradient(180deg, rgba(40,26,6,.7), rgba(10,8,4,.9)); box-shadow: 0 0 22px rgba(255,176,32,.22); }
     .laranja .dl.ios { border-color:#cfd8e6; background: linear-gradient(180deg, rgba(30,36,48,.8), rgba(8,10,16,.9)); box-shadow:none; }
-    .hero h1 em { color:#39e639; }
+    .hero h1 em { color:#ffb020; }
     .telas { display:grid !important; grid-template-columns: repeat(3,1fr); gap:16px; overflow:visible }
     .telas figure { width:auto !important }
     .telas img { aspect-ratio: 1280/860 !important; object-fit: cover; border-radius:12px !important }
@@ -118,9 +119,9 @@
 </div></header>
 <main>
 <div class="c hero"><div>
-<div class="wm"><b>NEXUS</b><span>DRUM TRIGGER · MDK1</span></div>
+<div class="wm"><b>NEXUS</b><span>MDK1 · HYBRID DRUM MODULE</span></div>
 <h1 style="margin-top:22px">Sua bateria,<br><em>outro som.</em></h1>
-<p class="sub">Visual novo Nexus MDK1: um módulo de bateria na tela do computador. Trigger no bumbo + microfone (Modo HX) ou bateria eletrônica de 16 canais, ao vivo e com baixa latência.</p>
+<p class="sub">Nexus MDK1: um módulo de bateria híbrido na tela do computador ou do tablet. Trigger no bumbo + microfone (Modo HX) ou bateria eletrônica de 16 canais, ao vivo e com baixa latência.</p>
 <div class="botoes"><a class="bt cheio" href="#baixar"><svg><use href="#i-download"/></svg><span>Baixar<br><small style="font-weight:500">Windows, Mac e Android</small></span></a></div>
 <div class="check-l"><span><svg><use href="#i-check"/></svg>Trigger + 1 microfone</span><span><svg><use href="#i-check"/></svg>Triggers piezo (ex.: Roland)</span><span><svg><use href="#i-check"/></svg>Até 16 canais</span></div>
 </div><div class="arte"><img src="img/hero-mdk1.jpg" alt="Nexus MDK1 – Modo HX" style="border-radius:16px"></div></div>
@@ -137,20 +138,22 @@
 <figure><a href="img/tela-hx.jpg" target="_blank"><img src="img/tela-hx.jpg" alt="Modo HX" loading="lazy"></a><figcaption>Modo HX</figcaption></figure>
 <figure><a href="img/tela-modulo.jpg" target="_blank"><img src="img/tela-modulo.jpg" alt="Módulo de bateria eletrônica" loading="lazy"></a><figcaption>Módulo · 16 canais</figcaption></figure>
 <figure><a href="img/tela-mixer.jpg" target="_blank"><img src="img/tela-mixer.jpg" alt="Mixer" loading="lazy"></a><figcaption>Mixer</figcaption></figure>
-<figure><a href="img/tela-setup.jpg" target="_blank"><img src="img/tela-setup.jpg" alt="Setup, LED e cores" loading="lazy"></a><figcaption>Setup · LED e cores</figcaption></figure>
+<figure><a href="img/tela-gravar.jpg" target="_blank"><img src="img/tela-gravar.jpg" alt="Gravar" loading="lazy"></a><figcaption>Gravar · mini DAW</figcaption></figure>
+<figure><a href="img/tela-setup.jpg" target="_blank"><img src="img/tela-setup.jpg" alt="Setup" loading="lazy"></a><figcaption>Setup · entradas da interface</figcaption></figure>
 </div></section>
-<section class="c" id="novidades"><div class="titulo"><div><h2>Novidades da versão 0.9.4 · Nexus MDK1</h2><p>Atualize pelo link abaixo ou pelo botão de atualizações no Setup › Sistema.</p></div></div>
+<section class="c" id="novidades"><div class="titulo"><div><h2>Novidades da versão 0.9.5 · Nexus MDK1</h2><p>Atualize pelo link abaixo ou pelo botão de atualizações no Setup › Sistema.</p></div></div>
 <div class="destaques">
+<div class="cartao"><svg class=ic><use href="#i-info"/></svg><div><h3>Novo nome: Nexus MDK1</h3><p>O app agora se chama Nexus MDK1, com ícone novo. Seus kits e ajustes continuam os mesmos. No Mac, apague o app antigo (Nexus Drum Trigger) depois de instalar o novo.</p></div></div>
 <div class="cartao"><svg class=ic><use href="#i-musica"/></svg><div><h3>Kit Nexus e biblioteca de sons</h3><p>Novo Kit Nexus (bumbo Muldjord com caixa, tons e pratos Naked Drums), além de Naked Drums, DRS Kit e Muldjord Kit para baixar pelo app. Toque numa peça e use TROCAR SOM para mudar o som dela; a afinação fica na própria peça. No Módulo, cada peça escolhe a entrada da interface por uma lista ou pelo DETECTAR: é só tocar a peça.</p></div></div>
 <div class="cartao"><svg class=ic><use href="#i-micro"/></svg><div><h3>Modo HX profissional</h3><p>Funciona como o EAD10: microfone para o kit todo, trigger no bumbo e triggers extras opcionais para caixa e tons (botão + AUX). Alinhamento automático entre microfone e trigger, fase do microfone, reverb de sala (estúdio, sala, salão, igreja e plate), realce de ataque, compressão paralela, saturação e limitador.</p></div></div>
 <div class="cartao"><svg class=ic><use href="#i-camadas"/></svg><div><h3>Mixagens prontas</h3><p>Botão CENA no Modo HX e MIXAGENS PRONTAS no Mixer. Natural, Rock, Pop, Gospel/Worship, Jazz, Metal, Estúdio seco e Ao vivo: um toque e a mixagem já sai pronta.</p></div></div>
 <div class="cartao"><svg class=ic><use href="#i-grade"/></svg><div><h3>Aba GRAVAR</h3><p>Mini DAW: grava o mix pronto, as faixas separadas e o MIDI, com click e contagem, e exporta em WAV ou OGG. TESTAR ARQUIVO passa uma gravação pelo app para testar sem estar na bateria.</p></div></div>
 </div></section>
-<section class="c" id="baixar"><div class="titulo"><div><h2>Baixar · versão 0.9.4</h2><p>Versão de teste. No Windows, execute o instalador; no Mac, arraste o app para Aplicativos; no Android, abra o APK e confirme a instalação.</p></div></div>
+<section class="c" id="baixar"><div class="titulo"><div><h2>Baixar · versão 0.9.5</h2><p>Versão de teste. No Windows, execute o instalador; no Mac, arraste o app para Aplicativos; no Android, abra o APK e confirme a instalação.</p></div></div>
 <div class="plataf3">
-<a class="dl" href="https://github.com/cildojuniorbt-cmd/NEXUS-DRUM-TRIGGER/releases/download/latest/NexusDrumTrigger-Setup.exe"><svg><use href="#i-windows"/></svg><span><b>Windows</b><small>Instalador · Windows 10 ou 11 (64 bits).</small></span><svg class=seta><use href="#i-download"/></svg></a>
-<a class="dl ios" href="https://github.com/cildojuniorbt-cmd/NEXUS-DRUM-TRIGGER/releases/download/latest/NexusDrumTrigger-macOS.dmg"><svg><use href="#i-apple"/></svg><span><b>Mac</b><small>Abra o DMG e arraste para Aplicativos. Na 1ª vez: botão direito › Abrir.</small></span><svg class=seta><use href="#i-download"/></svg></a>
-<a class="dl" href="https://github.com/cildojuniorbt-cmd/NEXUS-DRUM-TRIGGER/releases/download/latest/NexusDrumTrigger-Android.apk"><svg><use href="#i-android"/></svg><span><b>Android</b><small>APK para tablet · Android 7 ou superior. Permita instalar de fontes desconhecidas.</small></span><svg class=seta><use href="#i-download"/></svg></a>
+<a class="dl" href="https://github.com/cildojuniorbt-cmd/NEXUS-DRUM-TRIGGER/releases/download/latest/NexusMDK1-Setup.exe"><svg><use href="#i-windows"/></svg><span><b>Windows</b><small>Instalador · Windows 10 ou 11 (64 bits).</small></span><svg class=seta><use href="#i-download"/></svg></a>
+<a class="dl ios" href="https://github.com/cildojuniorbt-cmd/NEXUS-DRUM-TRIGGER/releases/download/latest/NexusMDK1-macOS.dmg"><svg><use href="#i-apple"/></svg><span><b>Mac</b><small>Abra o DMG e arraste para Aplicativos. Na 1ª vez: botão direito › Abrir.</small></span><svg class=seta><use href="#i-download"/></svg></a>
+<a class="dl" href="https://github.com/cildojuniorbt-cmd/NEXUS-DRUM-TRIGGER/releases/download/latest/NexusMDK1-Android.apk"><svg><use href="#i-android"/></svg><span><b>Android</b><small>APK para tablet · Android 7 ou superior. Permita instalar de fontes desconhecidas.</small></span><svg class=seta><use href="#i-download"/></svg></a>
 </div>
 <ol class="passos">
 <li>Ligue os microfones ou triggers na interface de áudio. Triggers piezo vão na entrada de instrumento (Hi-Z), com o phantom power desligado.</li>
@@ -163,10 +166,10 @@
     <div class="c">
       <div class="linha">
         <a class="marca" href="../"><img src="../assets/nwd_simbolo_ciano.png" alt=""><span class="txt" style="display:block"><b>NEXUS</b><small>WORKS DIGITAL</small></span></a>
-        <span class="lema-r" style="font-style:normal;letter-spacing:1px">NEXUS DRUM TRIGGER · Bateria ao vivo</span>
+        <span class="lema-r" style="font-style:normal;letter-spacing:1px">NEXUS MDK1 · Hybrid Drum Module</span>
         <nav><a href="../privacidade.html"><svg><use href="#i-escudo2"/></svg>Política de Privacidade</a><a href="../suporte.html"><svg><use href="#i-envelope"/></svg>Suporte</a></nav>
       </div>
-      <div class="legal"><span>© 2026 Nexus Works Digital · Nexus Drum Trigger</span><a href="../suporte.html">Suporte</a></div>
+      <div class="legal"><span>© 2026 Nexus Works Digital · Nexus MDK1</span><a href="../suporte.html">Suporte</a></div>
     </div>
   </footer>
 </body>
