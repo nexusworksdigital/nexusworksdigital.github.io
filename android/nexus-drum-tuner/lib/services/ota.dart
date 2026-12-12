@@ -8,7 +8,7 @@ typedef OtaProgress = ({String status, String? value});
 
 Future<String> otaAbi() async => '${await OtaUpdate().getAbi()}';
 
-Stream<OtaProgress> otaExecute(String url, String fileName, String sha256) =>
+Stream<OtaProgress> otaExecute(String url, String fileName, String? sha256) =>
     OtaUpdate()
         .execute(url, destinationFilename: fileName, sha256checksum: sha256)
         .map((e) => (status: e.status.toString().toUpperCase(), value: e.value));

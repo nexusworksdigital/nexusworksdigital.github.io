@@ -6,5 +6,5 @@ typedef OtaProgress = ({String status, String? value});
 
 Future<String> otaAbi() async => 'arm64-v8a';
 
-Stream<OtaProgress> otaExecute(String url, String fileName, String sha256) =>
+Stream<OtaProgress> otaExecute(String url, String fileName, String? sha256) =>
     const Stream.empty();
