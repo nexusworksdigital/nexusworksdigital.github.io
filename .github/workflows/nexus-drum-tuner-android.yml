@@ -32,6 +32,8 @@ jobs:
         working-directory: android/nexus-drum-tuner
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # histórico completo: o push do feed precisa rebasear
 
       - uses: actions/setup-java@v5
         with:
@@ -218,4 +220,8 @@ jobs:
           git config user.email "actions@github.com"
           git add nexus-drum-tuner/feed.json nexus-drum-tuner/app
           git commit -m "Nexus Drum Tuner: nova versão (feed + app de navegador)" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "::error::Não foi possível enviar o feed para a main"; exit 1
