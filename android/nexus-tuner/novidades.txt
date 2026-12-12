@@ -1,2 +1,2 @@
-Painel do microfone fixo na tela do afinador, com medidor de nível, volume e sensibilidade
-O app agora ocupa a tela inteira do celular (sem faixas pretas nas laterais)
+Funciona com placas de som de PC a 96 e 192 kHz
+Detecção de notas mais leve no celular (afinador responde mais rápido)
