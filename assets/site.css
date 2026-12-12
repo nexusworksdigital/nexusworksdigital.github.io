@@ -32,3 +32,4 @@ a{color:#E2B57E}a:hover{color:#F0CFA3}
 .bn:hover{border-color:#E2B57E;transform:translateY(-3px)}
 .bn-img{position:absolute;right:0;top:0;height:100%;width:64%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%);mask-image:linear-gradient(to right,transparent 0%,#000 40%)}
 .ft a{color:#A7A39B;text-decoration:none}.ft a:hover{color:#E2B57E}
+.plm a{transition:border-color .15s,background .15s}.plm a:hover{border-color:#E2B57E;background:#1C1915}
