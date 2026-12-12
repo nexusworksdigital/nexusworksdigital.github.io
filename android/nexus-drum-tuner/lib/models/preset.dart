@@ -70,7 +70,10 @@ class Preset {
     this.favorite = false,
   });
 
-  static const styles = ['rock', 'metal', 'pop', 'forro', 'sertanejo'];
+  static const styles = ['rock', 'metal', 'pop', 'forro', 'sertanejo', 'samba'];
+
+  /// Estilos que têm foto própria em assets/img.
+  static const _withImage = {'rock', 'metal', 'pop', 'forro', 'sertanejo'};
 
   static String styleLabel(String s) => switch (s) {
         'rock' => 'Rock',
@@ -78,6 +81,7 @@ class Preset {
         'pop' => 'Pop',
         'forro' => 'Forró',
         'sertanejo' => 'Sertanejo',
+        'samba' => 'Samba / Percussão',
         _ => 'Personalizado',
       };
 
@@ -88,6 +92,7 @@ class Preset {
         'pop' => 'Equilibrado',
         'forro' => 'Caixa aguda · Tom 8"',
         'sertanejo' => 'Caixa 14" x 8"',
+        'samba' => 'Surdos, repique e timbal',
         _ => 'Seu preset',
       };
 
@@ -118,11 +123,17 @@ class Preset {
             'Tons 10" e 12"',
             'Surdo 16"',
           ],
+        'samba' => [
+            'Surdo de 1ª (marcação): o mais grave',
+            'Surdo de 2ª (resposta): um pouco mais agudo',
+            'Surdo de 3ª (corte): o mais agudo dos surdos',
+            'Repique e caixa bem agudos, timbal médio',
+          ],
         _ => ['Preset criado por você'],
       };
 
   String get image =>
-      'assets/img/preset_${styles.contains(style) ? style : 'rock'}.jpg';
+      'assets/img/preset_${_withImage.contains(style) ? style : 'rock'}.jpg';
 
   String get summary => drums
       .where((d) => d.type != DrumType.kick)
@@ -197,6 +208,14 @@ class Preset {
           PresetDrum(DrumType.tom, 'Tom 2', 12, 9, 147),
           PresetDrum(DrumType.floor, 'Surdo', 16, 16, 104),
           PresetDrum(DrumType.kick, 'Bumbo', 22, 18, 55),
+        ]),
+        Preset(id: 'samba', name: 'Samba - Percussão', style: 'samba', subtitle: 'Surdos, repique e timbal', builtIn: true, drums: [
+          PresetDrum(DrumType.surdoSamba, 'Surdo de 1ª', 22, 24, 55),
+          PresetDrum(DrumType.surdoSamba, 'Surdo de 2ª', 20, 22, 65),
+          PresetDrum(DrumType.surdoSamba, 'Surdo de 3ª', 18, 20, 82),
+          PresetDrum(DrumType.repique, 'Repique', 12, 12, 330),
+          PresetDrum(DrumType.snare, 'Caixa', 12, 6, 350),
+          PresetDrum(DrumType.timbal, 'Timbal', 14, 30, 220),
         ]),
       ];
 }

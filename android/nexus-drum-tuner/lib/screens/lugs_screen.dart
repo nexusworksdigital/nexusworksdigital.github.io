@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../audio/music.dart';
 import '../models/drum.dart';
+import '../models/lug_order.dart';
 import '../state/services.dart';
 import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
@@ -80,7 +81,9 @@ class LugsScreen extends StatelessWidget {
               armed: armed,
               onTap: app.setCurrentLug,
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 4),
+            _OrderHint(lugs: d.lugs, current: i, values: values),
+            const SizedBox(height: 8),
             // parafuso atual
             Row(children: [
               _Arrow(icon: Icons.chevron_left, onTap: () => app.setCurrentLug(i - 1 + d.lugs)),
@@ -151,6 +154,7 @@ class LugsScreen extends StatelessWidget {
               );
             }),
             const SizedBox(height: 12),
+            _HeadRelation(drum: d),
             _BeforeAfter(drum: d),
           ],
         );
@@ -374,6 +378,113 @@ class _BeforeAfter extends StatelessWidget {
             ]),
           ),
       ]),
+    );
+  }
+}
+
+/// Mostra a ordem de aperto (em estrela ou horário) e destaca o parafuso atual.
+class _OrderHint extends StatelessWidget {
+  final int lugs;
+  final int current;
+  final List<double?> values;
+  const _OrderHint({required this.lugs, required this.current, required this.values});
+
+  @override
+  Widget build(BuildContext context) {
+    final star = app.starOrder;
+    final order = lugOrder(lugs, star: star);
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 2,
+      runSpacing: 2,
+      children: [
+        Text(star ? 'Ordem em estrela: ' : 'Ordem: ', style: NX.inter(12, c: NX.metal)),
+        for (var k = 0; k < order.length; k++) ...[
+          if (k > 0) Text('›', style: NX.inter(12, c: NX.dim)),
+          Text(
+            '${order[k] + 1}',
+            style: NX.inter(13,
+                w: order[k] == current ? FontWeight.w800 : FontWeight.w500,
+                c: order[k] == current
+                    ? NX.accent
+                    : (order[k] < values.length && values[order[k]] != null ? NX.ok : NX.silver)),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Relação entre a pele de cima (batedor) e a de baixo (resposta).
+class _HeadRelation extends StatelessWidget {
+  final Drum drum;
+  const _HeadRelation({required this.drum});
+
+  @override
+  Widget build(BuildContext context) {
+    double? avg(List<double?> l) {
+      final v = l.whereType<double>().toList();
+      return v.isEmpty ? null : v.reduce((a, b) => a + b) / v.length;
+    }
+
+    final top = avg(drum.lugTop), bottom = avg(drum.lugBottom);
+    if (top == null || bottom == null) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: NxCard(
+          child: Row(children: [
+            Icon(Icons.swap_vert, color: NX.accent, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Meça as duas peles (Topo e Fundo) para ver a relação entre elas e o efeito no som.',
+                style: NX.inter(12, c: NX.metal),
+              ),
+            ),
+          ]),
+        ),
+      );
+    }
+    final st = app.settings;
+    final semis = centsBetween(bottom, top) / 100;
+    final String title;
+    final String text;
+    if (semis.abs() < 0.5) {
+      title = 'Mesma nota nas duas peles';
+      text = 'Máximo sustain e ressonância. Bom para som aberto e cheio.';
+    } else if (semis > 0) {
+      title = 'Resposta ${semis.toStringAsFixed(1)} semitons acima';
+      text = semis <= 4
+          ? 'A nota cai depois da batida (pitch bend), com ataque definido e sustain médio. Muito usado em rock e estúdio.'
+          : 'Diferença grande: som curto e nota caindo bastante. Diminua a diferença se quiser mais sustain.';
+    } else {
+      title = 'Resposta ${(-semis).toStringAsFixed(1)} semitons abaixo';
+      text = semis >= -4
+          ? 'Som mais gordo e grave, com a nota subindo um pouco depois da batida.'
+          : 'Diferença grande: a pele de baixo pode ficar frouxa e sem definição.';
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: NxCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const SectionLabel('Relação das Peles'),
+          Row(children: [
+            Expanded(
+              child: Text('Topo ${st.hz(top)} Hz · ${noteFromFreq(top, a4: st.a4, notation: st.notation).label}',
+                  style: NX.inter(12.5, c: NX.white)),
+            ),
+            Expanded(
+              child: Text('Fundo ${st.hz(bottom)} Hz · ${noteFromFreq(bottom, a4: st.a4, notation: st.notation).label}',
+                  textAlign: TextAlign.right, style: NX.inter(12.5, c: NX.white)),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          Text(title, style: NX.inter(14, w: FontWeight.w700, c: NX.accent)),
+          const SizedBox(height: 2),
+          Text(text, style: NX.inter(12.5, c: NX.silver)),
+        ]),
+      ),
     );
   }
 }

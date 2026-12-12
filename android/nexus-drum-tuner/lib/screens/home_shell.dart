@@ -8,9 +8,11 @@ import '../state/services.dart';
 import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/nexus_logo.dart';
+import 'interval_screen.dart';
 import 'kit_screen.dart';
 import 'lugs_screen.dart';
 import 'presets_screen.dart';
+import 'pro_screen.dart';
 import 'settings_screen.dart';
 import 'spectrum_screen.dart';
 import 'tuner_screen.dart';
@@ -70,6 +72,18 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     super.dispose();
   }
 
+  /// Tuner e Ajustes são grátis; as outras abas precisam do Pro (ou do teste).
+  Widget _page(int tab) {
+    if (pro.isPro || tab == 0 || tab == 5) return _pages[tab];
+    final (title, text) = switch (tab) {
+      1 => ('Afinação parafuso a parafuso', 'Meça cada parafuso, siga a ordem em estrela e deixe a pele por igual.'),
+      2 => ('Analisador profissional', 'Espectro, cascata, espectrograma e os modos da pele de cada batida.'),
+      3 => ('Kit completo', 'Monte seu kit com todos os tambores, medidas e alvos, e use a Calculadora de Intervalos.'),
+      _ => ('Presets por estilo', 'Rock, Metal, Pop, Forró, Sertanejo e Samba, prontos e editáveis.'),
+    };
+    return ProLocked(title: title, text: text);
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
     // (o diálogo de permissão não conta: só "paused" desliga)
@@ -90,7 +104,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: app,
+      listenable: Listenable.merge([app, pro]),
       builder: (context, _) {
         final tab = app.tab.clamp(0, _pages.length - 1);
         return Scaffold(
@@ -119,7 +133,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 return Center(
                   child: SizedBox(
                     width: maxW,
-                    child: KeyedSubtree(key: ValueKey(tab), child: _pages[tab]),
+                    child: KeyedSubtree(key: ValueKey(tab), child: _page(tab)),
                   ),
                 );
               }),
@@ -229,9 +243,12 @@ class _NexusDrawer extends StatelessWidget {
           item(Icons.bar_chart, 'Analysis', 'Espectro e modos da pele', () => app.goTab(2)),
           item(Icons.album_outlined, 'Studio', 'Kit, presets e calibração', () => app.goTab(3)),
           const Divider(),
-          item(Icons.balance, 'Drum Balance', 'Compare a afinação de todo o kit', () => _balance(context)),
+          item(Icons.balance, 'Drum Balance', 'Compare a afinação de todo o kit', () => ifPro(context, () => _balance(context))),
+          item(Icons.calculate_outlined, 'Calculadora de Intervalos', 'Toms e surdos em escala musical', () => ifPro(context, () => openIntervals(context))),
           item(Icons.compare_arrows, 'Antes & Depois', 'Medições salvas por tambor', () => app.goTab(1)),
-          item(Icons.library_music_outlined, 'Sound Library', 'Rock, Metal, Pop, Forró, Sertanejo', () => app.goTab(4)),
+          item(Icons.library_music_outlined, 'Sound Library', 'Rock, Metal, Pop, Forró, Sertanejo, Samba', () => app.goTab(4)),
+          item(Icons.workspace_premium_outlined, pro.owned ? 'Pro ativo' : 'Nexus Drum Tuner Pro',
+              pro.owned ? 'Obrigado por apoiar a Nexus!' : 'Pagamento único · ${pro.price}', () => openPro(context)),
           item(Icons.system_update, 'Atualizações', 'Novidades e nova versão do app',
               () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UpdateScreen()))),
           const Divider(),
