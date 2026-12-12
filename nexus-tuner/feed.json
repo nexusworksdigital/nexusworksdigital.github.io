@@ -10,14 +10,14 @@
     }
   ],
   "latest": {
-    "versionCode": 8,
-    "versionName": "1.0.8",
-    "date": "2026-11-11",
+    "versionCode": 9,
+    "versionName": "1.0.9",
+    "date": "2026-12-12",
     "notes": [
-      "Painel do microfone fixo na tela do afinador, com medidor de nível, volume e sensibilidade",
-      "O app agora ocupa a tela inteira do celular (sem faixas pretas nas laterais)"
+      "Funciona com placas de som de PC a 96 e 192 kHz",
+      "Detecção de notas mais leve no celular (afinador responde mais rápido)"
     ],
     "apk": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-tuner/NexusTuner.apk",
-    "sha256": "8c0e25e0b7ee8b896ba844437e89ee41c6476ce3a8d00d5d0fe5b2e33a18d9fc"
+    "sha256": "01d81aae1f3a332d0c770bb4cdc4086b80ddc2d2b722d6524214183df3af19d0"
   }
 }
