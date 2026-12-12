@@ -10,17 +10,19 @@
     }
   ],
   "latest": {
-    "versionCode": 9,
-    "versionName": "1.2.3",
-    "date": "2026-11-11",
+    "versionCode": 11,
+    "versionName": "1.4.0",
+    "date": "2026-12-12",
     "notes": [
-      "Tela de abertura centralizada e ajustada para iPhone e navegador",
-      "O app já abre com o microfone ligado",
-      "Medidor do Tuner se ajusta ao tamanho da tela"
+      "Nexus Drum Tuner Pro: 7 dias grátis com tudo liberado e compra única vitalícia",
+      "Calculadora de Intervalos: toms e surdos em escala musical, com sugestões por estilo",
+      "Ordem em estrela na afinação dos parafusos, com vibração a cada parafuso medido",
+      "Relação entre a pele de cima e a de baixo, com o efeito no som",
+      "Percussão brasileira: surdo de samba, repique, timbal, conga, bongô e rototom, e preset de Samba"
     ],
     "apk_arm64": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/NexusDrumTuner-arm64.apk",
     "apk_armv7": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/NexusDrumTuner-armv7.apk",
-    "sha256_arm64": "7c47d46f820800510bccb896b5909aaba10befbfa927ee6dd33396d191e0866f",
-    "sha256_armv7": "1a20ffa75c98ce99382b2e46b0aa3497246cb58bac37490a82c15c412864f2ec"
+    "sha256_arm64": "d3ee3029e14abf1362bebab6dc76202015ae3e3fdc0fd89da609c3928693a666",
+    "sha256_armv7": "135e40b423fb259a2ea9286f1dd5528360766882b7012df5ce7fc27200126a2e"
   }
 }
