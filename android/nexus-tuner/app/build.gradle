@@ -68,6 +68,8 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     // Nexus Tuner Pro (compra única). A Play exige a versão 8 ou mais nova.
     implementation 'com.android.billingclient:billing:8.0.0'
+    // alinha as versões do Kotlin trazidas pela biblioteca de pagamentos
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
 }
 
 // Copia o app do site (/nexus-tuner/app) para dentro do APK antes de compilar.
