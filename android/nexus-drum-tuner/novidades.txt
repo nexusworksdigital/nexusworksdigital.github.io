@@ -1,3 +1,4 @@
-Tela de abertura centralizada e ajustada para iPhone e navegador
-O app já abre com o microfone ligado
-Medidor do Tuner se ajusta ao tamanho da tela
+Leitura mais precisa: o estalo da baqueta não entra mais na medição (caixa bem mais estável)
+Mais precisão nos graves do bumbo e do surdo
+Ignora o zumbido de 60 Hz da rede elétrica e de amplificadores
+Analisador mostra os modos reais da pele (1,59×, 2,14×…) no lugar dos harmônicos de corda

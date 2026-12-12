@@ -1,13 +1,17 @@
-name: Nexus Drum Tuner – Android (APK)
+name: Nexus Drum Tuner – Android (APK + AAB)
 
 # Roda sozinho quando o app (android/nexus-drum-tuner) muda,
 # ou manualmente em Actions › "Nexus Drum Tuner – Android" › Run workflow.
-# Gera os APKs, assina com a chave da Nexus (segredos NT_KEYSTORE_*),
-# publica na release "nexus-drum-tuner" e atualiza o feed do app
-# (nexus-drum-tuner/feed.json), que dispara o aviso no sino de notificações.
+# Gera os APKs do site (com atualização pelo sino) e o AAB da Google Play
+# (sem atualização automática, que a Play não permite), assina com a chave
+# da Nexus (segredos NT_KEYSTORE_*), publica na release "nexus-drum-tuner"
+# e atualiza o feed do app (nexus-drum-tuner/feed.json), que dispara o aviso
+# no sino de notificações.
+# Em branches fix/** só compila e testa (baixe os arquivos em Artifacts):
+# não publica nada nem mexe no site.
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
     paths:
       - 'android/nexus-drum-tuner/**'
       - '.github/workflows/nexus-drum-tuner-android.yml'
@@ -73,16 +77,25 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons
 
-      - name: Análise e testes
-        continue-on-error: true
-        run: |
-          flutter analyze --no-fatal-infos || true
-          flutter test
+      - name: Análise
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
+
+      - name: Testes
+        run: flutter test
 
       - name: Compilar
-        run: flutter build apk --release --split-per-abi
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter build apk --release --split-per-abi 2>&1 | tee build.log; then
+            # mostra o erro como anotação (visível sem abrir o log)
+            msg=$(grep -iE "error|exception|what went wrong|failed|could not|unresolved" -A4 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar o APK::${msg}"
+            exit 1
+          fi
 
       - name: Compilar versão de navegador (iPhone/iPad/PC)
+        if: github.ref == 'refs/heads/main'
         run: |
           sed -i 's#<title>.*</title>#<title>Nexus Drum Tuner</title>#' web/index.html
           sed -i 's#"name": "nexus_drum_tuner"#"name": "Nexus Drum Tuner"#; s#"short_name": "nexus_drum_tuner"#"short_name": "Drum Tuner"#' web/manifest.json
@@ -117,25 +130,58 @@ jobs:
           done
           ls -la dist
 
+      - name: Compilar versão da Google Play (AAB, sem atualização automática)
+        env:
+          NT_KEYSTORE_PASSWORD: ${{ secrets.NT_KEYSTORE_PASSWORD }}
+          NT_KEY_ALIAS: ${{ secrets.NT_KEY_ALIAS }}
+          NT_KEY_PASSWORD: ${{ secrets.NT_KEY_PASSWORD }}
+        run: |
+          # tira o pacote ota_update e a permissão de instalar apps
+          sed -i '/^  ota_update:/d' pubspec.yaml
+          cp lib/services/ota_play.dart lib/services/ota.dart
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i '/REQUEST_INSTALL_PACKAGES/d; /OtaUpdateFileProvider/d' $M
+          if grep -rq "REQUEST_INSTALL_PACKAGES\|OtaUpdate\|package:ota_update" $M lib; then
+            echo "::error::Ainda há atualização automática na versão da Play"; exit 1
+          fi
+          flutter pub get
+          flutter build appbundle --release --dart-define=PLAY_STORE=true
+          AAB=build/app/outputs/bundle/release/app-release.aab
+          # troca a assinatura de teste pela chave da Nexus
+          zip -q -d $AAB 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.DSA' 'META-INF/MANIFEST.MF' || true
+          ALIAS="${NT_KEY_ALIAS:-nexustuner}"
+          KP="${NT_KEY_PASSWORD:-$NT_KEYSTORE_PASSWORD}"
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$RUNNER_TEMP/nexus.jks" -storepass:env NT_KEYSTORE_PASSWORD \
+            -keypass "$KP" -signedjar dist/NexusDrumTuner.aab "$AAB" "$ALIAS"
+          jarsigner -verify dist/NexusDrumTuner.aab | tail -1
+          # confere que a permissão de instalar apps não entrou no pacote
+          if unzip -p dist/NexusDrumTuner.aab base/manifest/AndroidManifest.xml | strings | grep -q REQUEST_INSTALL_PACKAGES; then
+            echo "::error::REQUEST_INSTALL_PACKAGES no AAB"; exit 1
+          fi
+          ls -la dist
+
       - uses: actions/upload-artifact@v5
         with:
           name: NexusDrumTuner-${{ github.run_number }}
           path: android/nexus-drum-tuner/dist/
 
       - name: Publicar (release "nexus-drum-tuner")
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
-          NOTES="Nexus Drum Tuner $V — afinador de bateria profissional. Instale o NexusDrumTuner-arm64.apk (celulares atuais) ou o -armv7 (aparelhos antigos)."
+          NOTES="Nexus Drum Tuner $V — afinador de bateria profissional. Instale o NexusDrumTuner-arm64.apk (celulares atuais) ou o -armv7 (aparelhos antigos). O NexusDrumTuner.aab é o pacote para a Google Play."
           if gh release view nexus-drum-tuner >/dev/null 2>&1; then
-            gh release upload nexus-drum-tuner dist/*.apk --clobber
+            gh release upload nexus-drum-tuner dist/*.apk dist/NexusDrumTuner.aab --clobber
             gh release edit nexus-drum-tuner --title "Nexus Drum Tuner $V" --notes "$NOTES"
           else
-            gh release create nexus-drum-tuner dist/*.apk --title "Nexus Drum Tuner $V" --notes "$NOTES"
+            gh release create nexus-drum-tuner dist/*.apk dist/NexusDrumTuner.aab --title "Nexus Drum Tuner $V" --notes "$NOTES"
           fi
 
       - name: Atualizar o feed do app (aviso no sino)
+        if: github.ref == 'refs/heads/main'
         run: |
           python3 - <<'EOF'
           import json, hashlib, re, datetime, pathlib

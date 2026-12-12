@@ -657,8 +657,14 @@ async function pluck(midi, dur=2.2){
 
 // ================= Afinador: motor =================
 let analyser = null, buf = null, yinD = null, micStream = null, micNode = null, demo = null, source = null, refUntil = 0;
+// nota mais grave que o afinador procura (Hz)
+const fMinNow = () => S.instrument === 'cromatico' ? 27 : group() === 'bass' ? 28 : 55;
 function setupAnalyser(){
-  const size = group() === 'bass' && S.instrument !== 'cromatico' ? 8192 : 4096;
+  // o buffer precisa caber 3 períodos da nota mais grave; em placas de som
+  // a 96/192 kHz (PC) o tamanho fixo de antes não cabia e a leitura falhava
+  const need = 3 * Math.ceil(ctx.sampleRate / fMinNow()) + 4;
+  let size = group() === 'bass' && S.instrument !== 'cromatico' ? 8192 : 4096;
+  while (size < need && size < 32768) size *= 2;
   if (!analyser) analyser = ctx.createAnalyser();
   if (analyser.fftSize !== size || !buf) { analyser.fftSize = size; buf = new Float32Array(size); yinD = new Float32Array(size / 2); }
 }
@@ -667,13 +673,16 @@ function yin(x, sr, fMin, Wset){
   const tauMax = Math.min(x.length - W - 2, Math.floor(sr / fMin));
   const tauMin = Math.max(2, Math.floor(sr / 1400));
   const d = yinD; d[0] = 1; let run = 0;
-  for (let tau = 1; tau <= tauMax; tau++) {
-    let s = 0;
-    for (let i = 0; i < W; i++) { const v = x[i] - x[i + tau]; s += v * v; }
-    run += s; d[tau] = run ? s * tau / run : 1;
-  }
+  // calcula d[] só até achar o primeiro vale abaixo de 0,15 (+1 ponto para a
+  // interpolação): o resultado é o mesmo e as notas agudas ficam bem mais leves
   let tau = -1;
-  for (let t = tauMin; t <= tauMax; t++) if (d[t] < 0.15) { while (t + 1 <= tauMax && d[t + 1] < d[t]) t++; tau = t; break; }
+  for (let t = 1; t <= tauMax; t++) {
+    let s = 0;
+    for (let i = 0; i < W; i++) { const v = x[i] - x[i + t]; s += v * v; }
+    run += s; d[t] = run ? s * t / run : 1;
+    if (tau < 0 && t > tauMin && d[t - 1] < 0.15 && d[t] >= d[t - 1]) { tau = t - 1; break; }
+  }
+  if (tau < 0) { for (let t = tauMin; t <= tauMax; t++) if (d[t] < 0.15) { while (t + 1 <= tauMax && d[t + 1] < d[t]) t++; tau = t; break; } }
   if (tau < 0) return null;
   let bt = tau;
   if (tau > 1 && tau < tauMax) { const a = d[tau-1], b = d[tau], c = d[tau+1], den = a - 2*b + c; if (den) bt = tau + (a - c) / (2 * den); }

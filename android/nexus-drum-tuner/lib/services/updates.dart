@@ -3,10 +3,12 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:ota_update/ota_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import 'ota.dart';
+import 'store.dart';
 
 /// Endereço do feed (site da Nexus Works Digital).
 const feedUrl = 'https://nexusworksdigital.github.io/nexus-drum-tuner/feed.json';
@@ -79,11 +81,13 @@ class UpdateService extends ChangeNotifier {
   UpdatePhase phase = UpdatePhase.idle;
   double progress = 0; // 0..1
   String? error;
-  StreamSubscription<OtaEvent>? _ota;
+  StreamSubscription<OtaProgress>? _ota;
   SharedPreferences? _prefs;
 
-  /// Na versão de navegador o app já é sempre o mais recente.
-  bool get hasUpdate => !kIsWeb && latest != null && latest!.versionCode > currentCode;
+  /// Na versão de navegador o app já é sempre o mais recente, e na versão
+  /// da Google Play quem atualiza é a própria loja.
+  bool get hasUpdate =>
+      !kIsWeb && !kPlayStore && latest != null && latest!.versionCode > currentCode;
 
   /// Notificações (a atualização disponível vem primeiro).
   List<NxNotification> get notifications {
@@ -170,8 +174,7 @@ class UpdateService extends ChangeNotifier {
 
   Future<String> _abi() async {
     try {
-      final abi = await OtaUpdate().getAbi();
-      return '$abi';
+      return await otaAbi();
     } catch (_) {
       return 'arm64-v8a';
     }
@@ -179,6 +182,10 @@ class UpdateService extends ChangeNotifier {
 
   /// Baixa a nova versão e abre o instalador do Android.
   Future<void> startUpdate() async {
+    if (kPlayStore) {
+      await openLink(playStoreUrl);
+      return;
+    }
     final r = latest;
     if (r == null || phase == UpdatePhase.downloading) return;
     final abi = await _abi();
@@ -191,10 +198,8 @@ class UpdateService extends ChangeNotifier {
     notifyListeners();
     try {
       await _ota?.cancel();
-      _ota = OtaUpdate()
-          .execute(url, destinationFilename: 'NexusDrumTuner-${r.versionName}.apk', sha256checksum: sha)
-          .listen((e) {
-        final s = e.status.toString().toUpperCase();
+      _ota = otaExecute(url, 'NexusDrumTuner-${r.versionName}.apk', sha).listen((e) {
+        final s = e.status;
         if (s.contains('DOWNLOADING')) {
           phase = UpdatePhase.downloading;
           progress = (double.tryParse(e.value ?? '') ?? 0) / 100;
@@ -224,6 +229,7 @@ class UpdateService extends ChangeNotifier {
 
   /// Alternativa: baixar pelo navegador.
   Future<void> openInBrowser() async {
+    if (kPlayStore) return openLink(playStoreUrl);
     final r = latest;
     final url = r?.apkArm64 ?? 'https://nexusworksdigital.github.io/nexus-drum-tuner/#baixar';
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
