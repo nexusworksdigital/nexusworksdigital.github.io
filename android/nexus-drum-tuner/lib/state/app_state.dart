@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../audio/audio_engine.dart';
 import '../models/drum.dart';
+import '../models/lug_order.dart';
 import '../models/preset.dart';
 import '../models/settings.dart';
 import '../theme/nexus_theme.dart';
@@ -42,7 +44,10 @@ class AppState extends ChangeNotifier {
       orElse: () => presets.first);
 
   String drumName(Drum d) =>
-      settings.bilingual && d.type != DrumType.other && d.type != DrumType.tom
+      settings.bilingual &&
+              d.type != DrumType.other &&
+              d.type != DrumType.tom &&
+              d.type.english.toLowerCase() != d.type.label.toLowerCase()
           ? '${d.name} (${d.type.english})'
           : d.name;
 
@@ -253,6 +258,13 @@ class AppState extends ChangeNotifier {
     touch();
   }
 
+  /// Troca os alvos de vários tambores (Calculadora de Intervalos).
+  void applyTargets(Map<Drum, double> targets) {
+    targets.forEach((d, hz) => d.targetHz = double.parse(hz.toStringAsFixed(1)));
+    _applyDrumToEngine();
+    touch();
+  }
+
   /// Aplica um preset ao kit (sugestão inicial; tudo continua editável).
   void applyPreset(Preset p) {
     activePreset = p.id;
@@ -395,6 +407,8 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get starOrder => settings.lugOrder == 'star';
+
   /// Recalibrar: limpa a pele atual e começa pelo parafuso 1.
   void recalibrate() {
     final l = drum.lugsFor(headTop);
@@ -429,7 +443,14 @@ class AppState extends ChangeNotifier {
     final l = drum.lugsFor(headTop);
     if (lug != null && lug < l.length) {
       l[lug] = r.hz;
-      final next = (lug + 1) % drum.lugs;
+      if (settings.vibrate) HapticFeedback.mediumImpact();
+      // próximo parafuso na ordem escolhida (estrela ou horário),
+      // pulando os que já foram medidos
+      final star = settings.lugOrder == 'star';
+      var next = nextLug(lug, drum.lugs, star: star);
+      for (var k = 0; k < drum.lugs && l[next] != null; k++) {
+        next = nextLug(next, drum.lugs, star: star);
+      }
       currentLug = next;
       armedLug = l.every((v) => v != null) ? null : next;
     }

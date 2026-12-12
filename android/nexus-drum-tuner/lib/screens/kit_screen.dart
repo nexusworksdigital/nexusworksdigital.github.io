@@ -6,6 +6,7 @@ import '../models/preset.dart';
 import '../state/services.dart';
 import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
+import 'interval_screen.dart';
 
 /// Página 04 · My Kit — gerenciador da bateria.
 class KitScreen extends StatefulWidget {
@@ -44,12 +45,14 @@ class _KitScreenState extends State<KitScreen> {
                   icon: const Icon(Icons.more_vert, color: NX.white),
                   onSelected: (v) async {
                     if (v == 'order') reorderKit(context);
+                    if (v == 'intervals') openIntervals(context);
                     if (v == 'sizes') {
                       app.restoreSizes();
                       toast(context, 'Tamanhos do preset restaurados.');
                     }
                   },
                   itemBuilder: (_) => const [
+                    PopupMenuItem(value: 'intervals', child: Text('Calculadora de intervalos')),
                     PopupMenuItem(value: 'order', child: Text('Ordem de exibição')),
                     PopupMenuItem(value: 'sizes', child: Text('Restaurar tamanhos padrão')),
                   ],
@@ -209,7 +212,7 @@ class _KitPicture extends StatelessWidget {
           key = 'kick';
         case DrumType.tom:
           if (tom < 3) key = 'tom${tom++}';
-        case DrumType.other:
+        default:
           key = null;
       }
       if (key != null && !placed.containsKey(key)) placed[key] = i;

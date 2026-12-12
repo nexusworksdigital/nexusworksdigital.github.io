@@ -63,6 +63,25 @@ public class NexusBridge {
         return i == null || i.versionName == null ? "" : i.versionName;
     }
 
+    // ---------- Nexus Tuner Pro (compra única pela Google Play) ----------
+    ProBilling pro;
+
+    /** JSON {owned, price, available, state}. */
+    @JavascriptInterface
+    public String proStatus() {
+        return pro == null ? "{}" : pro.statusJson();
+    }
+
+    @JavascriptInterface
+    public void buyPro() {
+        if (pro != null) pro.buy();
+    }
+
+    @JavascriptInterface
+    public void restorePro() {
+        if (pro != null) pro.startRestore();
+    }
+
     @JavascriptInterface
     public boolean canSelfUpdate() {
         return BuildConfig.SELF_UPDATE;

@@ -1,6 +1,19 @@
 import 'dart:math' as math;
 
-enum DrumType { snare, tom, floor, kick, other }
+enum DrumType {
+  snare,
+  tom,
+  floor,
+  kick,
+  // percussão (inclui a brasileira)
+  surdoSamba,
+  repique,
+  timbal,
+  conga,
+  bongo,
+  rototom,
+  other,
+}
 
 extension DrumTypeInfo on DrumType {
   String get label => switch (this) {
@@ -8,6 +21,12 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => 'Tom',
         DrumType.floor => 'Surdo',
         DrumType.kick => 'Bumbo',
+        DrumType.surdoSamba => 'Surdo de samba',
+        DrumType.repique => 'Repique',
+        DrumType.timbal => 'Timbal',
+        DrumType.conga => 'Conga',
+        DrumType.bongo => 'Bongô',
+        DrumType.rototom => 'Rototom',
         DrumType.other => 'Outro',
       };
 
@@ -16,6 +35,12 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => 'Tom',
         DrumType.floor => 'Floor',
         DrumType.kick => 'Kick',
+        DrumType.surdoSamba => 'Samba surdo',
+        DrumType.repique => 'Repique',
+        DrumType.timbal => 'Timbal',
+        DrumType.conga => 'Conga',
+        DrumType.bongo => 'Bongo',
+        DrumType.rototom => 'Rototom',
         DrumType.other => 'Other',
       };
 
@@ -25,6 +50,12 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => (60.0, 450.0),
         DrumType.floor => (45.0, 250.0),
         DrumType.kick => (30.0, 160.0),
+        DrumType.surdoSamba => (35.0, 200.0),
+        DrumType.repique => (150.0, 800.0),
+        DrumType.timbal => (100.0, 700.0),
+        DrumType.conga => (110.0, 700.0),
+        DrumType.bongo => (200.0, 1100.0),
+        DrumType.rototom => (80.0, 900.0),
         DrumType.other => (30.0, 1200.0),
       };
 
@@ -34,6 +65,12 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => [8, 10, 12, 13, 14],
         DrumType.floor => [14, 16, 18],
         DrumType.kick => [18, 20, 22, 24],
+        DrumType.surdoSamba => [16, 18, 20, 22, 24],
+        DrumType.repique => [10, 12],
+        DrumType.timbal => [13, 14],
+        DrumType.conga => [11, 11.75, 12.5],
+        DrumType.bongo => [6, 7, 8, 8.5],
+        DrumType.rototom => [6, 8, 10, 12, 14, 16],
         DrumType.other => [6, 8, 10, 12, 14, 16],
       };
 
@@ -42,6 +79,12 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => [6, 7, 8, 9, 10, 11],
         DrumType.floor => [12, 14, 16],
         DrumType.kick => [14, 16, 18, 20],
+        DrumType.surdoSamba => [18, 20, 22, 24],
+        DrumType.repique => [10, 12, 14],
+        DrumType.timbal => [26, 28, 30, 32],
+        DrumType.conga => [28, 30],
+        DrumType.bongo => [5, 6, 7],
+        DrumType.rototom => [3, 4, 5],
         DrumType.other => [4, 6, 8, 10, 12],
       };
 
@@ -51,6 +94,12 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => [5, 6, 8],
         DrumType.floor => [6, 8, 10],
         DrumType.kick => [8, 10, 12],
+        DrumType.surdoSamba => [6, 8, 10],
+        DrumType.repique => [6, 8, 10],
+        DrumType.timbal => [6, 8],
+        DrumType.conga => [4, 5, 6],
+        DrumType.bongo => [4],
+        DrumType.rototom => [5, 6],
         DrumType.other => [4, 6, 8, 10],
       };
 
@@ -59,8 +108,31 @@ extension DrumTypeInfo on DrumType {
         DrumType.tom => 6,
         DrumType.floor => 8,
         DrumType.kick => 10,
+        DrumType.surdoSamba => 8,
+        DrumType.repique => 8,
+        DrumType.timbal => 6,
+        DrumType.conga => 6,
+        DrumType.bongo => 4,
+        DrumType.rototom => 6,
         DrumType.other => 6,
       };
+}
+
+/// Percussão de mão ou de escola de samba (não faz parte da bateria).
+extension DrumTypeGroup on DrumType {
+  bool get isPercussion => switch (this) {
+        DrumType.surdoSamba ||
+        DrumType.repique ||
+        DrumType.timbal ||
+        DrumType.conga ||
+        DrumType.bongo ||
+        DrumType.rototom =>
+          true,
+        _ => false,
+      };
+
+  /// Toms e surdos (os tambores ligados por intervalos no kit).
+  bool get isMelodicTom => this == DrumType.tom || this == DrumType.floor || this == DrumType.rototom;
 }
 
 String fmtInch(double v) =>

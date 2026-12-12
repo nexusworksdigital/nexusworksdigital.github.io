@@ -27,6 +27,8 @@ class Settings {
 
   // Gerenciamento do Kit
   bool bilingual = true; // "Caixa (Snare)"
+  String lugOrder = 'star'; // star (em estrela) · clock (sentido horário)
+  bool vibrate = true; // vibra ao gravar cada parafuso
 
   // Geral
   String startWith = 'last'; // last · rock
@@ -53,6 +55,8 @@ class Settings {
         'notation': notation.index,
         'unit': unit,
         'bilingual': bilingual,
+        'lugOrder': lugOrder,
+        'vibrate': vibrate,
         'startWith': startWith,
         'proMode': proMode,
       };
@@ -78,6 +82,8 @@ class Settings {
     s.notation = Notation.values[n.clamp(0, Notation.values.length - 1)];
     s.unit = v('unit', s.unit);
     s.bilingual = v('bilingual', s.bilingual);
+    s.lugOrder = v('lugOrder', s.lugOrder);
+    s.vibrate = v('vibrate', s.vibrate);
     s.startWith = v('startWith', s.startWith);
     s.proMode = v('proMode', s.proMode);
     return s;

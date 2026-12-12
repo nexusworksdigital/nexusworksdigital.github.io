@@ -24,6 +24,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   Future<void> _boot() async {
     updates.init(); // verifica novidades em segundo plano
+    pro.init(); // teste de 7 dias e compra do Pro
     await Future.wait([
       app.load(),
       Future.delayed(const Duration(milliseconds: 1900)),

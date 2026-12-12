@@ -10,6 +10,7 @@ import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/nexus_logo.dart';
 import 'kit_screen.dart';
+import 'pro_screen.dart';
 import 'updates_screen.dart';
 
 /// Página 06 · Ajustes — central de configurações.
@@ -191,6 +192,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (ok) app.applyPreset(Preset.builtIns().first);
         }),
         _Switch(Icons.label_outline, 'Nomes com inglês (Snare, Kick…)', s.bilingual, (v) => _set(() => s.bilingual = v)),
+        _Row(
+          icon: Icons.star_outline,
+          label: 'Ordem dos Parafusos',
+          trailing: _Drop<String>(
+            value: s.lugOrder,
+            items: const [('star', 'Em estrela'), ('clock', 'Sentido horário')],
+            onChanged: (v) => _set(() => s.lugOrder = v),
+          ),
+        ),
+        _Switch(Icons.vibration, 'Vibrar ao medir cada parafuso', s.vibrate, (v) => _set(() => s.vibrate = v)),
         _Link(Icons.format_list_numbered, 'Ordem de Exibição no Kit', () => reorderKit(context)),
         _Link(Icons.history, 'Restaurar Tamanhos Padrão', () {
           app.restoreSizes();
@@ -208,7 +219,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onChanged: (v) => _set(() => s.startWith = v),
           ),
         ),
-        _Switch(Icons.workspace_premium_outlined, 'Modo Profissional', s.proMode, (v) => _set(() => s.proMode = v)),
+        _Link(Icons.workspace_premium_outlined,
+            pro.owned
+                ? 'Nexus Drum Tuner Pro · ativo'
+                : pro.trialActive
+                    ? 'Pro: teste grátis (${pro.trialDaysLeft} dias) · ${pro.price}'
+                    : 'Liberar o Pro · ${pro.price}',
+            () => openPro(context)),
+        _Switch(Icons.insights_outlined, 'Analisador Avançado', s.proMode, (v) => _set(() => s.proMode = v)),
         _Link(Icons.system_update, updates.hasUpdate ? 'Atualizar para ${updates.latest!.versionName}' : 'Verificar Atualizações',
             () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UpdateScreen()))),
         _Link(Icons.info_outline, 'Sobre o Nexus Drum Tuner  ·  v${updates.currentName}', () {

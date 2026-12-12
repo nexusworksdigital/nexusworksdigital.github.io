@@ -4,9 +4,9 @@ import 'package:nexus_drum_tuner/models/preset.dart';
 import 'package:nexus_drum_tuner/models/settings.dart';
 
 void main() {
-  test('presets de fábrica: 5 estilos com tambores', () {
+  test('presets de fábrica: 6 estilos com tambores', () {
     final p = Preset.builtIns();
-    expect(p.length, 5);
+    expect(p.length, 6);
     expect(p.every((x) => x.drums.isNotEmpty), true);
     final forro = p.firstWhere((x) => x.style == 'forro');
     expect(forro.drums.any((d) => d.type == DrumType.tom && d.diameter == 8), true);

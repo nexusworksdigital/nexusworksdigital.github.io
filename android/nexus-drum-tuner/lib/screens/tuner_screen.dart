@@ -9,6 +9,7 @@ import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/meters.dart';
 import '../widgets/nexus_logo.dart';
+import 'pro_screen.dart';
 
 /// Página 01 · Tuner — afinador principal.
 class TunerScreen extends StatelessWidget {
@@ -58,6 +59,7 @@ class TunerScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 150),
               children: [
                 const NexusHeader(),
+                const ProBanner(),
                 const SizedBox(height: 4),
                 const DrumSelector(),
                 const SizedBox(height: 10),

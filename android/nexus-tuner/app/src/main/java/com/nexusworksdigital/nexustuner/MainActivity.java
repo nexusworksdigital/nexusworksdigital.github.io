@@ -81,6 +81,8 @@ public class MainActivity extends Activity {
         // Ponte com o JavaScript: versão instalada e atualização pelo sino
         bridge = new NexusBridge(this, web);
         web.addJavascriptInterface(bridge, "NexusAndroid");
+        bridge.pro = new ProBilling(this, web);
+        bridge.pro.start();
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .setDomain(HOST)
@@ -201,6 +203,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (bridge != null && bridge.pro != null) bridge.pro.end();
         if (web != null) {
             web.destroy();
             web = null;

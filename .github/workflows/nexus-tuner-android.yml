@@ -6,9 +6,10 @@ name: Nexus Tuner – Android (APK + AAB)
 # publica na release "nexus-tuner" e atualiza nexus-tuner/feed.json — é isso
 # que faz aparecer "Nova versão disponível" no sino do app.
 # As novidades da versão vêm de android/nexus-tuner/novidades.txt (uma por linha).
+# Em branches fix/** só compila (baixe em Artifacts): não publica nada.
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
     paths:
       - 'nexus-tuner/app/**'
       - 'android/nexus-tuner/**'
@@ -61,10 +62,12 @@ jobs:
           NT_VERSION_CODE: ${{ github.run_number }}
         run: |
           chmod +x gradlew
-          if [ "$SIGNED" = "1" ]; then
-            ./gradlew --no-daemon --stacktrace assembleSiteRelease bundlePlayRelease
-          else
-            ./gradlew --no-daemon --stacktrace assembleSiteDebug assembleSiteRelease bundlePlayRelease
+          set -o pipefail
+          if [ "$SIGNED" = "1" ]; then T="assembleSiteRelease bundlePlayRelease"; else T="assembleSiteDebug assembleSiteRelease bundlePlayRelease"; fi
+          if ! ./gradlew --no-daemon $T 2>&1 | tee build.log; then
+            msg=$(grep -iE "error|exception|what went wrong|failed|cannot find|incompatible" -A3 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar::${msg}"
+            exit 1
           fi
 
       - name: Separar arquivos
@@ -85,7 +88,7 @@ jobs:
           path: dist/
 
       - name: Publicar no site (release "nexus-tuner")
-        if: env.SIGNED == '1'
+        if: env.SIGNED == '1' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -99,7 +102,7 @@ jobs:
           fi
 
       - name: Atualizar o feed do app (aviso no sino)
-        if: env.SIGNED == '1'
+        if: env.SIGNED == '1' && github.ref == 'refs/heads/main'
         run: |
           python3 - <<'PY'
           import json, hashlib, datetime, pathlib
