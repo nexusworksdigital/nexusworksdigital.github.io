@@ -10,8 +10,8 @@
     }
   ],
   "latest": {
-    "versionCode": 13,
-    "versionName": "1.0.13",
+    "versionCode": 14,
+    "versionName": "1.0.14",
     "date": "2026-12-12",
     "notes": [
       "Nexus Tuner Pro: cavaquinho, violão 7 cordas, viola caipira, ukulele, bandolim, banjo e violino",
@@ -20,6 +20,6 @@
       "Afinações ilimitadas no Pro (no grátis, até 3 criadas)"
     ],
     "apk": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-tuner/NexusTuner.apk",
-    "sha256": "3e27380de84c81ae9a30930f787d014365bcd179e3300c09630625ccb20b4152"
+    "sha256": "f79bd99cd71f85672f782d140735ca15aeb2434fa2228a5dd88bef5909e02525"
   }
 }
