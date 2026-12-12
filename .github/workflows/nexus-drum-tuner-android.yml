@@ -84,7 +84,15 @@ jobs:
         run: flutter test
 
       - name: Compilar
-        run: flutter build apk --release --split-per-abi
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter build apk --release --split-per-abi 2>&1 | tee build.log; then
+            # mostra o erro como anotação (visível sem abrir o log)
+            msg=$(grep -iE "error|exception|what went wrong|failed|could not|unresolved" -A4 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar o APK::${msg}"
+            exit 1
+          fi
 
       - name: Compilar versão de navegador (iPhone/iPad/PC)
         if: github.ref == 'refs/heads/main'
