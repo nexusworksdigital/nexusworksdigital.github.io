@@ -62,10 +62,12 @@ jobs:
           NT_VERSION_CODE: ${{ github.run_number }}
         run: |
           chmod +x gradlew
-          if [ "$SIGNED" = "1" ]; then
-            ./gradlew --no-daemon --stacktrace assembleSiteRelease bundlePlayRelease
-          else
-            ./gradlew --no-daemon --stacktrace assembleSiteDebug assembleSiteRelease bundlePlayRelease
+          set -o pipefail
+          if [ "$SIGNED" = "1" ]; then T="assembleSiteRelease bundlePlayRelease"; else T="assembleSiteDebug assembleSiteRelease bundlePlayRelease"; fi
+          if ! ./gradlew --no-daemon $T 2>&1 | tee build.log; then
+            msg=$(grep -iE "error|exception|what went wrong|failed|cannot find|incompatible" -A3 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar::${msg}"
+            exit 1
           fi
 
       - name: Separar arquivos
