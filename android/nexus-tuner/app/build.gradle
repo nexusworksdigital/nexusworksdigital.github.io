@@ -66,6 +66,8 @@ android {
 dependencies {
     implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.webkit:webkit:1.11.0'
+    // Nexus Tuner Pro (compra única). A Play exige a versão 8 ou mais nova.
+    implementation 'com.android.billingclient:billing:8.0.0'
 }
 
 // Copia o app do site (/nexus-tuner/app) para dentro do APK antes de compilar.

@@ -1,2 +1,4 @@
-Funciona com placas de som de PC a 96 e 192 kHz
-Detecção de notas mais leve no celular (afinador responde mais rápido)
+Nexus Tuner Pro: cavaquinho, violão 7 cordas, viola caipira, ukulele, bandolim, banjo e violino
+Modo estrobo para afinação de precisão
+Treino de andamento no metrônomo (o BPM sobe sozinho)
+Afinações ilimitadas no Pro (no grátis, até 3 criadas)
