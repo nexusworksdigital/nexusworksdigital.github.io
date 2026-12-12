@@ -10,14 +10,16 @@
     }
   ],
   "latest": {
-    "versionCode": 9,
-    "versionName": "1.0.9",
+    "versionCode": 13,
+    "versionName": "1.0.13",
     "date": "2026-12-12",
     "notes": [
-      "Funciona com placas de som de PC a 96 e 192 kHz",
-      "Detecção de notas mais leve no celular (afinador responde mais rápido)"
+      "Nexus Tuner Pro: cavaquinho, violão 7 cordas, viola caipira, ukulele, bandolim, banjo e violino",
+      "Modo estrobo para afinação de precisão",
+      "Treino de andamento no metrônomo (o BPM sobe sozinho)",
+      "Afinações ilimitadas no Pro (no grátis, até 3 criadas)"
     ],
     "apk": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-tuner/NexusTuner.apk",
-    "sha256": "01d81aae1f3a332d0c770bb4cdc4086b80ddc2d2b722d6524214183df3af19d0"
+    "sha256": "3e27380de84c81ae9a30930f787d014365bcd179e3300c09630625ccb20b4152"
   }
 }
