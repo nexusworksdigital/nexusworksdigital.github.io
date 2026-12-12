@@ -1,7 +1,12 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-/// FFT radix-2 iterativa com janela Hann pré-calculada.
+/// FFT radix-2 iterativa com janela Hann.
+///
+/// [magnitudeDb] analisa um bloco de exatamente [n] amostras (janela
+/// pré-calculada). [magnitudeDbSegment] analisa um trecho mais curto, com a
+/// janela Hann no tamanho do trecho e o resto preenchido com zeros
+/// (zero-padding), o que deixa a leitura do pico bem mais fina.
 class FFT {
   final int n;
   late final Float64List _cos;
@@ -45,6 +50,32 @@ class FFT {
       re[_rev[i]] = input[i] * window[i];
       im[i] = 0;
     }
+    _transform();
+    return _toDb(n / 4);
+  }
+
+  /// Igual a [magnitudeDb], mas para [len] amostras de [src] a partir de
+  /// [start] (índice circular: [src] é um buffer em anel). Usa janela Hann
+  /// de tamanho [len] e completa com zeros até [n].
+  Float64List magnitudeDbSegment(Float64List src, int start, int len) {
+    assert(len > 1 && len <= n);
+    final re = _re, im = _im;
+    final m = src.length;
+    for (var i = 0; i < n; i++) {
+      im[i] = 0;
+      re[i] = 0;
+    }
+    final k = 2 * math.pi / (len - 1);
+    for (var i = 0; i < len; i++) {
+      final w = 0.5 - 0.5 * math.cos(k * i);
+      re[_rev[i]] = src[(start + i) % m] * w;
+    }
+    _transform();
+    return _toDb(len / 4);
+  }
+
+  void _transform() {
+    final re = _re, im = _im;
     for (var size = 2; size <= n; size <<= 1) {
       final half = size >> 1;
       final step = n ~/ size;
@@ -62,8 +93,11 @@ class FFT {
         }
       }
     }
+  }
+
+  Float64List _toDb(double norm) {
+    final re = _re, im = _im;
     final out = Float64List(n ~/ 2 + 1);
-    final norm = n / 4;
     for (var i = 0; i <= n ~/ 2; i++) {
       final m = math.sqrt(re[i] * re[i] + im[i] * im[i]) / norm;
       out[i] = 20 * math.log(m + 1e-9) / math.ln10;

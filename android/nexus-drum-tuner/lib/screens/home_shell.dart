@@ -226,7 +226,7 @@ class _NexusDrawer extends StatelessWidget {
             child: Text('NEXUS DRUM LAB', style: NX.inter(11, w: FontWeight.w700, c: NX.metal, ls: 2)),
           ),
           item(Icons.speed, 'Tuning', 'Afinador e parafusos', () => app.goTab(0)),
-          item(Icons.bar_chart, 'Analysis', 'Espectro e harmônicos', () => app.goTab(2)),
+          item(Icons.bar_chart, 'Analysis', 'Espectro e modos da pele', () => app.goTab(2)),
           item(Icons.album_outlined, 'Studio', 'Kit, presets e calibração', () => app.goTab(3)),
           const Divider(),
           item(Icons.balance, 'Drum Balance', 'Compare a afinação de todo o kit', () => _balance(context)),

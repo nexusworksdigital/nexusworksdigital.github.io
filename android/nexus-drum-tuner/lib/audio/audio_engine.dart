@@ -32,13 +32,32 @@ class AudioEngine extends ChangeNotifier {
   static const sampleRate = 44100;
   static const fftSize = 8192; // ~186 ms, 5,4 Hz por bin (+ interpolação)
 
+  /// FFT da detecção: trecho de até [fftSize] amostras completado com zeros
+  /// até 32768 (1,35 Hz por bin antes da interpolação).
+  static const pitchFftSize = 32768;
+
+  /// Espera depois do início da batida antes de medir (pula o estalo da
+  /// baqueta). A janela de análise nunca começa antes disso.
+  static const attackSkipMs = 25;
+
+  /// Menor trecho analisado durante a batida: precisa ser longo o bastante
+  /// para separar a fundamental do 2º modo da pele (1,59×) na nota mais
+  /// grave da faixa. ~70 ms na caixa, ~150 ms no surdo, 186 ms no bumbo.
+  static int minSegmentFor(double fmin) =>
+      math.min(fftSize, math.max(3072, (4 * sampleRate / (0.594 * fmin)).ceil()));
+
+  /// Buffer em anel (~0,74 s): guarda o começo da batida para a análise.
+  static const _ringSize = 32768;
+
   final AudioRecorder _rec = AudioRecorder();
   StreamSubscription<Uint8List>? _sub;
   final FFT _fft = FFT(fftSize);
-  final Float64List _ring = Float64List(fftSize);
+  final FFT _pitchFft = FFT(pitchFftSize);
+  final Float64List _ring = Float64List(_ringSize);
   final Float64List _ordered = Float64List(fftSize);
   int _write = 0;
   int _filled = 0;
+  int _total = 0; // amostras recebidas desde o início
 
   MicState state = MicState.off;
   String? error;
@@ -80,6 +99,8 @@ class AudioEngine extends ChangeNotifier {
   double _hitPeakDb = -100;
   int _samplesSinceHit = 0;
   int _samplesSinceAnalysis = 0;
+  int _onsetAt = 0; // índice (em _total) do início da batida
+  NoiseProfile? _noise; // espectro do ambiente entre as batidas
   final List<double> _hitHz = [];
   final List<double> _hitProm = [];
   Peak? _lastPeak;
@@ -211,18 +232,19 @@ class AudioEngine extends ChangeNotifier {
     for (var i = 0; i < count; i++) {
       final s = bd.getInt16(i * 2, Endian.little) / 32768.0;
       _ring[_write] = s;
-      _write = (_write + 1) % fftSize;
+      _write = (_write + 1) % _ringSize;
       sum += s * s;
       final a = s.abs();
       if (a > peak) peak = a;
     }
-    _filled = math.min(fftSize, _filled + count);
+    _total += count;
+    _filled = math.min(_ringSize, _filled + count);
     levelDb = 20 * math.log(math.sqrt(sum / count) + 1e-9) / math.ln10;
 
     wave.removeAt(0);
     wave.add(math.min(1.0, peak * 1.6));
 
-    _process(count);
+    _process(count, peak);
     _levelHist.add((levelDb, count));
     var total = 0;
     for (final e in _levelHist) {
@@ -236,17 +258,65 @@ class AudioEngine extends ChangeNotifier {
   }
 
   Float64List _snapshot() {
+    final start = _write - fftSize + _ringSize;
     for (var i = 0; i < fftSize; i++) {
-      _ordered[i] = _ring[(_write + i) % fftSize];
+      _ordered[i] = _ring[(start + i) % _ringSize];
     }
     return _ordered;
   }
 
-  void _process(int count) {
+  /// Posição no anel da amostra de índice absoluto [abs].
+  int _ringPos(int abs) => ((abs % _ringSize) + _ringSize) % _ringSize;
+
+  /// Início da batida dentro do último bloco: primeira amostra que passa
+  /// de 30% do pico do bloco.
+  int _findOnset(int count, double peak) {
+    final from = _total - count;
+    final thr = peak * 0.3;
+    for (var i = 0; i < count; i++) {
+      if (_ring[_ringPos(from + i)].abs() >= thr) return from + i;
+    }
+    return from;
+  }
+
+  /// Analisa a parte da batida que soa: no máximo [fftSize] amostras, sem
+  /// nunca incluir os primeiros [attackSkipMs] ms após o ataque.
+  Peak? _analyzeHit({required int minLen, required double minProminence}) {
+    final anchor = _onsetAt + attackSkipMs * sampleRate ~/ 1000;
+    final avail = _total - anchor;
+    if (avail < minLen) return null;
+    final len = math.min(avail, fftSize);
+    final db = _pitchFft.magnitudeDbSegment(_ring, _ringPos(_total - len), len);
+    final (lo, hi) = _searchRange();
+    final p = findFundamental(db, sampleRate, pitchFftSize,
+        fmin: lo, fmax: hi, noise: ambientFilter ? _noise : null);
+    if (p == null || p.prominence <= minProminence) return null;
+    _hitHz.add(p.hz);
+    _hitProm.add(p.prominence);
+    _lastPeak = p;
+    _lastPeakSpectrum = db;
+    return p;
+  }
+
+  /// Atualiza o perfil de ruído do ambiente (média em dB) com o espectro
+  /// de um momento sem batida.
+  void _learnNoise(Float64List db) {
+    const binHz = sampleRate / fftSize;
+    final n = _noise;
+    if (n == null || n.db.length != db.length) {
+      _noise = NoiseProfile(Float64List.fromList(db), binHz);
+      return;
+    }
+    for (var i = 0; i < db.length; i++) {
+      n.db[i] = n.db[i] * 0.9 + db[i] * 0.1;
+    }
+  }
+
+  void _process(int count, double peak) {
     _samplesSinceAnalysis += count;
     final gate = math.max(
         _noiseDb + 14 - (sensitivity - 6) + (noiseReduction ? 4 : 0), -66.0);
-    final ready = _filled == fftSize && _samplesSinceAnalysis >= hopSamples;
+    final ready = _filled >= fftSize && _samplesSinceAnalysis >= hopSamples;
 
     if (!hitActive) {
       // Filtro de ruído: piso adaptativo enquanto não há batida
@@ -262,13 +332,17 @@ class AudioEngine extends ChangeNotifier {
       final onset = levelDb > gate && levelDb - recentMin > 9;
       if (onset) {
         hitActive = true;
-        _samplesSinceHit = 0;
+        _onsetAt = _findOnset(count, peak);
+        _samplesSinceHit = _total - _onsetAt;
+        _samplesSinceAnalysis = 0;
         _hitPeakDb = levelDb;
         _hitHz.clear();
         _hitProm.clear();
       } else if (ready) {
         _samplesSinceAnalysis = 0;
-        _setSpectrum(_fft.magnitudeDb(_snapshot()));
+        final db = _fft.magnitudeDb(_snapshot());
+        _setSpectrum(db);
+        if (levelDb < gate) _learnNoise(db);
       }
       return;
     }
@@ -277,18 +351,13 @@ class AudioEngine extends ChangeNotifier {
     if (levelDb > _hitPeakDb) _hitPeakDb = levelDb;
     final ms = _samplesSinceHit * 1000 / sampleRate;
 
-    // Ignora o ataque da baqueta; analisa a parte que soa
-    if (ms >= 60 && ready) {
+    // Analisa só a parte que soa: a janela começa depois do estalo da
+    // baqueta (antes, a janela pegava o ataque e o silêncio anterior).
+    if (ready) {
       _samplesSinceAnalysis = 0;
-      final db = _fft.magnitudeDb(_snapshot());
-      _setSpectrum(db);
-      final (lo, hi) = _searchRange();
-      final p = findFundamental(db, sampleRate, fftSize, fmin: lo, fmax: hi);
-      if (p != null && p.prominence > 12) {
-        _hitHz.add(p.hz);
-        _hitProm.add(p.prominence);
-        _lastPeak = p;
-        _lastPeakSpectrum = db;
+      _setSpectrum(_fft.magnitudeDb(_snapshot()));
+      final minLen = minSegmentFor(_searchRange().$1);
+      if (_analyzeHit(minLen: minLen, minProminence: 12) != null) {
         _updateReading(isFinal: false);
       }
     }
@@ -298,18 +367,10 @@ class AudioEngine extends ChangeNotifier {
         ms > 2500;
     if (ended) {
       hitActive = false;
-      // batida curta (pele abafada): faz pelo menos uma análise
-      if (_hitHz.isEmpty && _filled == fftSize) {
-        final db = _fft.magnitudeDb(_snapshot());
-        _setSpectrum(db);
-        final (lo, hi) = _searchRange();
-        final p = findFundamental(db, sampleRate, fftSize, fmin: lo, fmax: hi);
-        if (p != null && p.prominence > 8) {
-          _hitHz.add(p.hz);
-          _hitProm.add(p.prominence);
-          _lastPeak = p;
-          _lastPeakSpectrum = db;
-        }
+      // batida curta (pele abafada): faz pelo menos uma análise com o
+      // trecho que houver (mínimo ~23 ms)
+      if (_hitHz.isEmpty) {
+        _analyzeHit(minLen: 1024, minProminence: 8);
       }
       _updateReading(isFinal: true);
     }
@@ -370,7 +431,7 @@ class AudioEngine extends ChangeNotifier {
         .clamp(0.0, 1.0);
 
     final harmonics = (_lastPeak != null && _lastPeakSpectrum != null)
-        ? measureHarmonics(_lastPeakSpectrum!, sampleRate, fftSize,
+        ? measureHarmonics(_lastPeakSpectrum!, sampleRate, pitchFftSize,
             Peak(med, _lastPeak!.db, _lastPeak!.prominence),
             maxOrder: maxHarmonic)
         : <Harmonic>[];

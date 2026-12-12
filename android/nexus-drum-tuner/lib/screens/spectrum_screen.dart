@@ -109,7 +109,7 @@ class SpectrumScreen extends StatelessWidget {
             const SizedBox(height: 16),
             LayoutBuilder(builder: (context, c) {
               final table = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SectionLabel('Harmônicos Detectados'),
+                const SectionLabel('Modos da Pele'),
                 if (r == null)
                   Padding(
                     padding: const EdgeInsets.all(8),
@@ -135,11 +135,16 @@ class SpectrumScreen extends StatelessWidget {
                             color: h.order == 1 ? NX.accent.withOpacity(0.25) : NX.cardHi,
                             borderRadius: BorderRadius.circular(5),
                           ),
-                          child: Text('H${h.order}',
+                          child: Text('M${h.order}',
                               style: NX.inter(12, w: FontWeight.w700, c: h.order == 1 ? NX.accent : NX.white)),
                         ),
                         const SizedBox(width: 8),
-                        Expanded(child: Text('${st.hz(h.hz)} Hz', style: NX.inter(13, c: NX.white))),
+                        Expanded(
+                            child: Text(
+                                h.order == 1
+                                    ? '${st.hz(h.hz)} Hz'
+                                    : '${st.hz(h.hz)} Hz  ×${h.ratioTo(r.hz).toStringAsFixed(2)}',
+                                style: NX.inter(13, c: NX.white))),
                         Text('(${noteFromFreq(h.hz, a4: st.a4, notation: st.notation).label})',
                             style: NX.inter(12, c: NX.silver)),
                         const SizedBox(width: 8),

@@ -15,7 +15,7 @@ double _xOf(double hz, double left, double width, bool log) {
   return left + t.clamp(0.0, 1.0) * width;
 }
 
-/// Analisador de espectro com marcação da fundamental e harmônicos.
+/// Analisador de espectro com marcação da fundamental e dos modos da pele.
 class SpectrumView extends StatelessWidget {
   final Float64List? db;
   final int sampleRate, fftSize;
@@ -172,7 +172,7 @@ class _SpecPainter extends CustomPainter {
           ..strokeWidth = 1.5);
         _bubble(canvas, Offset(x, math.max(y, top + 8)), '${hm.hz.toStringAsFixed(1)} Hz', big: true);
       } else {
-        _bubble(canvas, Offset(x, math.max(y, top + 8)), 'H${hm.order}');
+        _bubble(canvas, Offset(x, math.max(y, top + 8)), 'M${hm.order}');
       }
     }
   }
