@@ -17,6 +17,8 @@ dependencies:
   ota_update: ^7.1.0
   url_launcher: ^6.3.0
   in_app_purchase: ^3.2.0
+  # força a biblioteca de pagamentos da Google 8 ou mais nova (exigida pela Play)
+  in_app_purchase_android: ">=0.5.0 <1.0.0"
 
 dev_dependencies:
   flutter_test:
