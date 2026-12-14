@@ -227,7 +227,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     : 'Liberar o Pro · ${pro.price}',
             () => openPro(context)),
         _Switch(Icons.insights_outlined, 'Analisador Avançado', s.proMode, (v) => _set(() => s.proMode = v)),
-        _Link(Icons.system_update, updates.hasUpdate ? 'Atualizar para ${updates.latest!.versionName}' : 'Verificar Atualizações',
+        _Link(Icons.system_update, updates.hasUpdate ? 'Atualizar para ${updates.storeVersion}' : 'Verificar Atualizações',
             () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const UpdateScreen()))),
         _Link(Icons.info_outline, 'Sobre o Nexus Drum Tuner  ·  v${updates.currentName}', () {
           showAboutDialog(

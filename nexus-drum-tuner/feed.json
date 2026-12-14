@@ -10,7 +10,6 @@
     }
   ],
   "latest": {
-    "versionCode": 11,
     "versionName": "1.4.0",
     "date": "2026-12-12",
     "notes": [
@@ -19,10 +18,6 @@
       "Ordem em estrela na afinação dos parafusos, com vibração a cada parafuso medido",
       "Relação entre a pele de cima e a de baixo, com o efeito no som",
       "Percussão brasileira: surdo de samba, repique, timbal, conga, bongô e rototom, e preset de Samba"
-    ],
-    "apk_arm64": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/NexusDrumTuner-arm64.apk",
-    "apk_armv7": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/NexusDrumTuner-armv7.apk",
-    "sha256_arm64": "d3ee3029e14abf1362bebab6dc76202015ae3e3fdc0fd89da609c3928693a666",
-    "sha256_armv7": "135e40b423fb259a2ea9286f1dd5528360766882b7012df5ce7fc27200126a2e"
+    ]
   }
 }

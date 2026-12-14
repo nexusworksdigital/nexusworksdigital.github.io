@@ -55,7 +55,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     _updateShown = true;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       duration: const Duration(seconds: 8),
-      content: Text('Nova versão ${updates.latest!.versionName} disponível!'),
+      content: Text('Nova versão ${updates.storeVersion} disponível!'),
       action: SnackBarAction(
         label: 'VER',
         textColor: NX.accent,

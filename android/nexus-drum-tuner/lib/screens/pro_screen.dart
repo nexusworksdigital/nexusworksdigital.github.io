@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/pro.dart';
+import '../services/store.dart';
 import '../state/services.dart';
 import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
@@ -66,13 +67,13 @@ class ProScreen extends StatelessWidget {
             const SizedBox(height: 18),
             if (!pro.owned) ...[
               PrimaryButton(
-                label: pro.busy ? 'Abrindo a Google Play…' : 'Liberar para sempre · ${pro.price}',
+                label: pro.busy ? 'Abrindo a $storeName…' : 'Liberar para sempre · ${pro.price}',
                 icon: Icons.workspace_premium_outlined,
                 height: 54,
                 onPressed: pro.busy ? null : pro.buy,
               ),
               const SizedBox(height: 6),
-              Text('Pagamento único pela Google Play. Sem assinatura, sem anúncios.',
+              Text('Pagamento único pela $storeName. Sem assinatura, sem anúncios.',
                   textAlign: TextAlign.center, style: NX.inter(12, c: NX.metal)),
               const SizedBox(height: 10),
               TextButton(

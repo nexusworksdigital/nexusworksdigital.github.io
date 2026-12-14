@@ -1,7 +1,7 @@
 name: nexus_drum_tuner
 description: Nexus Drum Tuner - Afinador de Bateria Profissional (Nexus Works Digital).
 publish_to: 'none'
-version: 1.4.0+11
+version: 1.5.0+12
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -14,7 +14,6 @@ dependencies:
   shared_preferences: ^2.3.2
   http: ^1.2.2
   package_info_plus: ^8.1.0
-  ota_update: ^7.1.0
   url_launcher: ^6.3.0
   in_app_purchase: ^3.2.0
   # força a biblioteca de pagamentos da Google 8 ou mais nova (exigida pela Play)
@@ -37,8 +36,3 @@ flutter_launcher_icons:
   image_path: assets/icon/icon_square.png
   adaptive_icon_background: "#08080A"
   adaptive_icon_foreground: assets/icon/foreground.png
-  web:
-    generate: true
-    image_path: assets/icon/icon_square.png
-    background_color: "#060607"
-    theme_color: "#FF7A1A"

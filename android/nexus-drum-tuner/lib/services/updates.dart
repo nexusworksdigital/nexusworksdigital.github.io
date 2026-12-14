@@ -7,10 +7,10 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'ota.dart';
 import 'store.dart';
 
-/// Endereço do feed (site da Nexus Works Digital).
+/// Endereço do feed (site da Nexus Works Digital): novidades do sino e
+/// notas da versão mais recente.
 const feedUrl = 'https://nexusworksdigital.github.io/nexus-drum-tuner/feed.json';
 
 /// Item do sino de notificações.
@@ -33,73 +33,75 @@ class NxNotification {
       );
 }
 
-/// Versão publicada no site.
+/// Versão mais recente e suas novidades.
 class Release {
-  final int versionCode;
   final String versionName;
   final DateTime date;
   final List<String> notes;
-  final String apkArm64;
-  final String apkArmv7;
-  final String? sha256Arm64;
-  final String? sha256Armv7;
-  const Release({
-    required this.versionCode,
-    required this.versionName,
-    required this.date,
-    required this.notes,
-    required this.apkArm64,
-    required this.apkArmv7,
-    this.sha256Arm64,
-    this.sha256Armv7,
-  });
+  const Release({required this.versionName, required this.date, required this.notes});
 
   factory Release.fromJson(Map<String, dynamic> j) => Release(
-        versionCode: (j['versionCode'] as num).toInt(),
         versionName: j['versionName'] as String,
         date: DateTime.tryParse(j['date'] as String? ?? '') ?? DateTime.now(),
         notes: ((j['notes'] as List?) ?? const []).map((e) => '$e').toList(),
-        apkArm64: j['apk_arm64'] as String,
-        apkArmv7: (j['apk_armv7'] as String?) ?? j['apk_arm64'] as String,
-        sha256Arm64: j['sha256_arm64'] as String?,
-        sha256Armv7: j['sha256_armv7'] as String?,
       );
 }
 
-enum UpdatePhase { idle, checking, downloading, installing, error }
+/// Compara versões "1.4.0" > "1.3.2" (número a número).
+int compareVersions(String a, String b) {
+  List<int> parse(String v) =>
+      v.split('+').first.split('.').map((p) => int.tryParse(p.trim()) ?? 0).toList();
+  final x = parse(a), y = parse(b);
+  for (var i = 0; i < 3; i++) {
+    final d = (i < x.length ? x[i] : 0) - (i < y.length ? y[i] : 0);
+    if (d != 0) return d.sign;
+  }
+  return 0;
+}
 
-/// Atualização automática + central de notificações.
+enum UpdatePhase { idle, checking }
+
+/// Central de notificações + aviso de versão nova. A atualização em si é
+/// sempre feita pela loja (Google Play ou App Store).
 class UpdateService extends ChangeNotifier {
-  int currentCode = 0;
   String currentName = '';
   Release? latest;
   List<NxNotification> news = [];
   Set<String> _read = {};
   DateTime? lastCheck;
   bool offline = false;
-
   UpdatePhase phase = UpdatePhase.idle;
-  double progress = 0; // 0..1
-  String? error;
-  StreamSubscription<OtaProgress>? _ota;
   SharedPreferences? _prefs;
 
-  /// Na versão de navegador o app já é sempre o mais recente, e na versão
-  /// da Google Play quem atualiza é a própria loja.
-  bool get hasUpdate =>
-      !kIsWeb && !kPlayStore && latest != null && latest!.versionCode > currentCode;
+  /// Versão publicada na App Store (consultada na própria Apple, então só
+  /// aparece depois que a revisão aprovou) e o endereço da página do app.
+  String? _appStoreVersion;
+  String? _appStoreUrl;
+
+  /// Versão disponível na loja deste aparelho.
+  /// - iPhone: a que a App Store informa (já aprovada e publicada).
+  /// - Android: a do feed, que o workflow atualiza quando envia a versão
+  ///   para a Google Play (a Play costuma liberar em algumas horas).
+  String? get storeVersion => kIsWeb ? null : (isIOS ? _appStoreVersion : latest?.versionName);
+
+  bool get hasUpdate {
+    final v = storeVersion;
+    return v != null && currentName.isNotEmpty && compareVersions(v, currentName) > 0;
+  }
 
   /// Notificações (a atualização disponível vem primeiro).
   List<NxNotification> get notifications {
     final l = <NxNotification>[];
-    final r = latest;
-    if (r != null && hasUpdate) {
+    final v = storeVersion;
+    if (hasUpdate && v != null) {
+      final r = latest;
+      final notes = r != null && r.versionName == v ? r.notes : const <String>[];
       l.add(NxNotification(
-        'update-${r.versionCode}',
+        'update-$v',
         'update',
-        'Nova versão ${r.versionName} disponível',
-        r.notes.isEmpty ? 'Toque para ver as novidades e atualizar.' : r.notes.first,
-        r.date,
+        'Nova versão $v disponível',
+        notes.isEmpty ? 'Toque para atualizar pela $storeName.' : notes.first,
+        r?.date ?? DateTime.now(),
         null,
       ));
     }
@@ -116,7 +118,6 @@ class UpdateService extends ChangeNotifier {
     _read = (_prefs!.getStringList('readNotifs') ?? const []).toSet();
     try {
       final info = await PackageInfo.fromPlatform();
-      currentCode = int.tryParse(info.buildNumber) ?? 0;
       currentName = info.version;
     } catch (_) {}
     // mostra o último feed salvo enquanto busca o novo
@@ -127,7 +128,7 @@ class UpdateService extends ChangeNotifier {
   }
 
   Future<void> check() async {
-    if (phase == UpdatePhase.downloading) return;
+    if (phase == UpdatePhase.checking) return;
     phase = UpdatePhase.checking;
     notifyListeners();
     try {
@@ -143,9 +144,26 @@ class UpdateService extends ChangeNotifier {
     } catch (_) {
       offline = true;
     }
+    if (isIOS) await _checkAppStore();
     lastCheck = DateTime.now();
     phase = UpdatePhase.idle;
     notifyListeners();
+  }
+
+  /// Pergunta à Apple qual versão está publicada na App Store.
+  Future<void> _checkAppStore() async {
+    try {
+      final res = await http
+          .get(Uri.parse('https://itunes.apple.com/lookup?bundleId=$iosBundleId&country=br'
+              '&t=${DateTime.now().millisecondsSinceEpoch}'))
+          .timeout(const Duration(seconds: 12));
+      if (res.statusCode != 200) return;
+      final results = (jsonDecode(utf8.decode(res.bodyBytes))['results'] as List?) ?? const [];
+      if (results.isEmpty) return; // ainda não publicado
+      final app = results.first as Map<String, dynamic>;
+      _appStoreVersion = app['version'] as String?;
+      _appStoreUrl = app['trackViewUrl'] as String?;
+    } catch (_) {}
   }
 
   void _parse(String body) {
@@ -172,68 +190,8 @@ class UpdateService extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String> _abi() async {
-    try {
-      return await otaAbi();
-    } catch (_) {
-      return 'arm64-v8a';
-    }
-  }
-
-  /// Baixa a nova versão e abre o instalador do Android.
-  Future<void> startUpdate() async {
-    if (kPlayStore) {
-      await openLink(playStoreUrl);
-      return;
-    }
-    final r = latest;
-    if (r == null || phase == UpdatePhase.downloading) return;
-    final abi = await _abi();
-    final v7 = abi.contains('armeabi');
-    final url = v7 ? r.apkArmv7 : r.apkArm64;
-    final sha = v7 ? r.sha256Armv7 : r.sha256Arm64;
-    phase = UpdatePhase.downloading;
-    progress = 0;
-    error = null;
-    notifyListeners();
-    try {
-      await _ota?.cancel();
-      _ota = otaExecute(url, 'NexusDrumTuner-${r.versionName}.apk', sha).listen((e) {
-        final s = e.status;
-        if (s.contains('DOWNLOADING')) {
-          phase = UpdatePhase.downloading;
-          progress = (double.tryParse(e.value ?? '') ?? 0) / 100;
-        } else if (s.contains('INSTALL') && !s.contains('ERROR')) {
-          phase = UpdatePhase.installing;
-          progress = 1;
-        } else if (s.contains('ERROR') || s.contains('CANCEL')) {
-          phase = UpdatePhase.error;
-          error = s.contains('PERMISSION')
-              ? 'Permita "instalar apps desconhecidos" para o Nexus Drum Tuner e tente de novo.'
-              : s.contains('CHECKSUM')
-                  ? 'O arquivo baixado veio corrompido. Tente de novo.'
-                  : 'Não foi possível baixar a atualização (${e.value ?? s}).';
-        }
-        notifyListeners();
-      }, onError: (Object e) {
-        phase = UpdatePhase.error;
-        error = 'Falha no download: $e';
-        notifyListeners();
-      });
-    } catch (e) {
-      phase = UpdatePhase.error;
-      error = 'Falha ao iniciar a atualização: $e';
-      notifyListeners();
-    }
-  }
-
-  /// Alternativa: baixar pelo navegador.
-  Future<void> openInBrowser() async {
-    if (kPlayStore) return openLink(playStoreUrl);
-    final r = latest;
-    final url = r?.apkArm64 ?? 'https://nexusworksdigital.github.io/nexus-drum-tuner/#baixar';
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  }
+  /// Abre a página do app na loja (Google Play ou App Store).
+  Future<void> openStore() => openLink(storeUrl(appStoreLookupUrl: _appStoreUrl));
 
   Future<void> openLink(String url) async {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
