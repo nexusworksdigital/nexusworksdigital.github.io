@@ -1,14 +1,12 @@
-name: Nexus Drum Tuner – Android (APK + AAB)
+name: Nexus Drum Tuner – Android (Google Play)
 
 # Roda sozinho quando o app (android/nexus-drum-tuner) muda,
 # ou manualmente em Actions › "Nexus Drum Tuner – Android" › Run workflow.
-# Gera os APKs do site (com atualização pelo sino) e o AAB da Google Play
-# (sem atualização automática, que a Play não permite), assina com a chave
-# da Nexus (segredos NT_KEYSTORE_*), publica na release "nexus-drum-tuner"
-# e atualiza o feed do app (nexus-drum-tuner/feed.json), que dispara o aviso
-# no sino de notificações.
-# Em branches fix/** só compila e testa (baixe os arquivos em Artifacts):
-# não publica nada nem mexe no site.
+# Gera o AAB da Google Play, assina com a chave da Nexus (segredos NT_KEYSTORE_*)
+# e, na main, atualiza as notas da versão no feed do app
+# (nexus-drum-tuner/feed.json), que aparecem no sino.
+# O app é distribuído só pelas lojas: não há mais APK no site.
+# Em branches fix/** só compila e testa (baixe o AAB em Artifacts).
 on:
   push:
     branches: [main, 'fix/**']
@@ -47,18 +45,15 @@ jobs:
 
       - name: Preparar projeto Android
         run: |
-          flutter create --org com.nexusworksdigital --project-name nexus_drum_tuner --platforms android,web .
+          flutter create --org com.nexusworksdigital --project-name nexus_drum_tuner --platforms android .
           M=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n    <application#' $M
+          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.INTERNET"/>\n    <application#' $M
           sed -i 's/android:label="nexus_drum_tuner"/android:label="Nexus Drum Tuner"/' $M
-          sed -i 's#</application>#    <provider android:name="sk.fourq.otaupdate.OtaUpdateFileProvider" android:authorities="${applicationId}.ota_update_provider" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/filepaths"/></provider>\n    </application>#' $M
           sed -i 's#</manifest>#    <queries><intent><action android:name="android.intent.action.VIEW"/><data android:scheme="https"/></intent></queries>\n</manifest>#' $M
-          mkdir -p android/app/src/main/res/xml
-          printf '<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n    <files-path name="internal_apk_storage" path="ota_update/"/>\n</paths>\n' > android/app/src/main/res/xml/filepaths.xml
           for G in android/app/build.gradle.kts android/app/build.gradle; do
             [ -f $G ] && sed -i -E 's/minSdk\s*=\s*flutter\.minSdkVersion/minSdk = 23/; s/minSdkVersion\s+flutter\.minSdkVersion/minSdkVersion 23/' $G
           done
-          # ota_update exige "core library desugaring"
+          # "core library desugaring" (exigido por bibliotecas como a de compras)
           python3 - <<'PY'
           import re, pathlib
           k = pathlib.Path('android/app/build.gradle.kts')
@@ -95,69 +90,23 @@ jobs:
             exit 1
           fi
 
-      - name: Compilar
-        shell: bash
-        run: |
-          set -o pipefail
-          if ! flutter build apk --release --split-per-abi 2>&1 | tee build.log; then
-            # mostra o erro como anotação (visível sem abrir o log)
-            msg=$(grep -iE "error|exception|what went wrong|failed|could not|unresolved" -A4 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
-            echo "::error title=Falha ao compilar o APK::${msg}"
-            exit 1
-          fi
-
-      - name: Compilar versão de navegador (iPhone/iPad/PC)
-        if: github.ref == 'refs/heads/main'
-        run: |
-          sed -i 's#<title>.*</title>#<title>Nexus Drum Tuner</title>#' web/index.html
-          sed -i 's#"name": "nexus_drum_tuner"#"name": "Nexus Drum Tuner"#; s#"short_name": "nexus_drum_tuner"#"short_name": "Drum Tuner"#' web/manifest.json
-          sed -i 's#<meta name="apple-mobile-web-app-title" content="[^"]*">#<meta name="apple-mobile-web-app-title" content="Drum Tuner">#' web/index.html
-          flutter build web --release --base-href /nexus-drum-tuner/app/
-          rm -rf ../../nexus-drum-tuner/app
-          cp -r build/web ../../nexus-drum-tuner/app
-          ls ../../nexus-drum-tuner/app
-
-      - name: Assinar com a chave da Nexus
+      - name: Compilar versão da Google Play (AAB)
         env:
           NT_KEYSTORE_B64: ${{ secrets.NT_KEYSTORE_B64 }}
           NT_KEYSTORE_PASSWORD: ${{ secrets.NT_KEYSTORE_PASSWORD }}
           NT_KEY_ALIAS: ${{ secrets.NT_KEY_ALIAS }}
           NT_KEY_PASSWORD: ${{ secrets.NT_KEY_PASSWORD }}
+        shell: bash
         run: |
+          set -o pipefail
+          if ! flutter build appbundle --release 2>&1 | tee build.log; then
+            msg=$(grep -iE "error|exception|what went wrong|failed|could not|unresolved" -A4 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar o AAB::${msg}"
+            exit 1
+          fi
           if [ -z "$NT_KEYSTORE_B64" ]; then echo "::error::Segredo NT_KEYSTORE_B64 ausente"; exit 1; fi
           echo "$NT_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/nexus.jks"
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          ALIAS="${NT_KEY_ALIAS:-nexustuner}"
-          KP="${NT_KEY_PASSWORD:-$NT_KEYSTORE_PASSWORD}"
           mkdir -p dist
-          OUT=build/app/outputs/flutter-apk
-          for pair in "arm64-v8a:arm64" "armeabi-v7a:armv7"; do
-            ABI=${pair%%:*}; NAME=${pair##*:}
-            "$BT/zipalign" -f -p 4 $OUT/app-$ABI-release.apk dist/tmp-$NAME.apk
-            "$BT/apksigner" sign --ks "$RUNNER_TEMP/nexus.jks" --ks-key-alias "$ALIAS" \
-              --ks-pass env:NT_KEYSTORE_PASSWORD --key-pass pass:"$KP" \
-              --out dist/NexusDrumTuner-$NAME.apk dist/tmp-$NAME.apk
-            rm dist/tmp-$NAME.apk
-            "$BT/apksigner" verify dist/NexusDrumTuner-$NAME.apk
-          done
-          ls -la dist
-
-      - name: Compilar versão da Google Play (AAB, sem atualização automática)
-        env:
-          NT_KEYSTORE_PASSWORD: ${{ secrets.NT_KEYSTORE_PASSWORD }}
-          NT_KEY_ALIAS: ${{ secrets.NT_KEY_ALIAS }}
-          NT_KEY_PASSWORD: ${{ secrets.NT_KEY_PASSWORD }}
-        run: |
-          # tira o pacote ota_update e a permissão de instalar apps
-          sed -i '/^  ota_update:/d' pubspec.yaml
-          cp lib/services/ota_play.dart lib/services/ota.dart
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i '/REQUEST_INSTALL_PACKAGES/d; /OtaUpdateFileProvider/d' $M
-          if grep -rq "REQUEST_INSTALL_PACKAGES\|OtaUpdate\|package:ota_update" $M lib; then
-            echo "::error::Ainda há atualização automática na versão da Play"; exit 1
-          fi
-          flutter pub get
-          flutter build appbundle --release --dart-define=PLAY_STORE=true
           AAB=build/app/outputs/bundle/release/app-release.aab
           # troca a assinatura de teste pela chave da Nexus
           zip -q -d $AAB 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.EC' 'META-INF/*.DSA' 'META-INF/MANIFEST.MF' || true
@@ -167,10 +116,6 @@ jobs:
             -keystore "$RUNNER_TEMP/nexus.jks" -storepass:env NT_KEYSTORE_PASSWORD \
             -keypass "$KP" -signedjar dist/NexusDrumTuner.aab "$AAB" "$ALIAS"
           jarsigner -verify dist/NexusDrumTuner.aab | tail -1
-          # confere que a permissão de instalar apps não entrou no pacote
-          if unzip -p dist/NexusDrumTuner.aab base/manifest/AndroidManifest.xml | strings | grep -q REQUEST_INSTALL_PACKAGES; then
-            echo "::error::REQUEST_INSTALL_PACKAGES no AAB"; exit 1
-          fi
           ls -la dist
 
       - uses: actions/upload-artifact@v5
@@ -178,51 +123,31 @@ jobs:
           name: NexusDrumTuner-${{ github.run_number }}
           path: android/nexus-drum-tuner/dist/
 
-      - name: Publicar (release "nexus-drum-tuner")
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          V=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
-          NOTES="Nexus Drum Tuner $V — afinador de bateria profissional. Instale o NexusDrumTuner-arm64.apk (celulares atuais) ou o -armv7 (aparelhos antigos). O NexusDrumTuner.aab é o pacote para a Google Play."
-          if gh release view nexus-drum-tuner >/dev/null 2>&1; then
-            gh release upload nexus-drum-tuner dist/*.apk dist/NexusDrumTuner.aab --clobber
-            gh release edit nexus-drum-tuner --title "Nexus Drum Tuner $V" --notes "$NOTES"
-          else
-            gh release create nexus-drum-tuner dist/*.apk dist/NexusDrumTuner.aab --title "Nexus Drum Tuner $V" --notes "$NOTES"
-          fi
-
       - name: Atualizar o feed do app (aviso no sino)
         if: github.ref == 'refs/heads/main'
         run: |
           python3 - <<'EOF'
-          import json, hashlib, re, datetime, pathlib
+          import json, re, datetime, pathlib
           ver = re.search(r'^version:\s*([\d.]+)\+(\d+)', open('pubspec.yaml').read(), re.M)
-          name, code = ver.group(1), int(ver.group(2))
-          sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
-          base = 'https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/'
           notes = [l.strip() for l in open('novidades.txt', encoding='utf-8') if l.strip()]
           p = pathlib.Path('../../nexus-drum-tuner/feed.json')
           feed = json.loads(p.read_text(encoding='utf-8')) if p.exists() else {'news': []}
+          if (feed.get('latest') or {}).get('versionName') == ver.group(1):
+              print('Versão já está no feed'); raise SystemExit
           feed['latest'] = {
-            'versionCode': code, 'versionName': name,
+            'versionName': ver.group(1),
             'date': datetime.date.today().isoformat(), 'notes': notes,
-            'apk_arm64': base + 'NexusDrumTuner-arm64.apk',
-            'apk_armv7': base + 'NexusDrumTuner-armv7.apk',
-            'sha256_arm64': sha('dist/NexusDrumTuner-arm64.apk'),
-            'sha256_armv7': sha('dist/NexusDrumTuner-armv7.apk'),
           }
           p.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-          print(json.dumps(feed['latest'], indent=2))
+          print(json.dumps(feed['latest'], ensure_ascii=False, indent=2))
           EOF
           cd ../..
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add nexus-drum-tuner/feed.json nexus-drum-tuner/app
-          git commit -m "Nexus Drum Tuner: nova versão (feed + app de navegador)" || exit 0
+          git add nexus-drum-tuner/feed.json
+          git commit -m "Nexus Drum Tuner: notas da versão no feed" || exit 0
           for i in 1 2 3 4 5; do
-            # --autostash: a compilação da Play mexe no pubspec e no ota.dart (não vão para a main)
-            git pull --rebase --autostash -q origin main && git push origin HEAD:main && exit 0
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
             sleep 10
           done
           echo "::error::Não foi possível enviar o feed para a main"; exit 1

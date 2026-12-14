@@ -1,0 +1,152 @@
+name: Nexus Drum Tuner – iPhone (App Store)
+
+# Compila o app de iPhone/iPad num Mac do GitHub e envia para o
+# App Store Connect (aparece no TestFlight; de lá vai para revisão da Apple).
+#
+# Roda sozinho quando o app (android/nexus-drum-tuner) muda na main,
+# ou manualmente em Actions › "Nexus Drum Tuner – iPhone" › Run workflow.
+# Em branches fix/** só compila, sem assinar e sem enviar nada.
+#
+# Segredos do repositório (Settings › Secrets and variables › Actions):
+#   ASC_KEY_ID       ID da chave da API do App Store Connect
+#   ASC_ISSUER_ID    Issuer ID (aparece na mesma tela das chaves)
+#   ASC_KEY_P8       conteúdo do arquivo AuthKey_XXXX.p8 (texto inteiro)
+#   APPLE_TEAM_ID    Team ID (developer.apple.com › Account › Membership)
+#   APP_STORE_ID     (opcional) "ID da Apple" do app, para o botão de atualizar
+#
+# A chave precisa da função "Admin" para o Xcode criar sozinho o
+# certificado de distribuição e o perfil (assinatura gerenciada pela Apple).
+on:
+  push:
+    branches: [main, 'fix/**']
+    paths:
+      - 'android/nexus-drum-tuner/**'
+      - '.github/workflows/nexus-drum-tuner-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-drum-tuner-ios
+  cancel-in-progress: true
+
+env:
+  BUNDLE_ID: com.nexusworksdigital.nexusdrumtuner
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: android/nexus-drum-tuner
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Preparar projeto iOS
+        run: |
+          flutter create --org com.nexusworksdigital --project-name nexus_drum_tuner --platforms ios .
+          # Bundle ID fixo (o mesmo cadastrado no App Store Connect)
+          sed -i '' -E "s/PRODUCT_BUNDLE_IDENTIFIER = com\.nexusworksdigital\.nexusDrumTuner(\.RunnerTests)?;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID\1;/" ios/Runner.xcodeproj/project.pbxproj
+          grep -m3 PRODUCT_BUNDLE_IDENTIFIER ios/Runner.xcodeproj/project.pbxproj
+          P=ios/Runner/Info.plist
+          PB=/usr/libexec/PlistBuddy
+          $PB -c "Set :CFBundleDisplayName Drum Tuner" $P
+          $PB -c "Add :NSMicrophoneUsageDescription string O microfone capta o som do tambor para medir a frequência e a nota. O áudio é processado só no aparelho e não é gravado nem enviado." $P
+          # app sem criptografia própria: dispensa a pergunta de exportação a cada envio
+          $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" $P
+          # afinador é usado com o celular em pé
+          $PB -c "Delete :UISupportedInterfaceOrientations" $P
+          $PB -c "Add :UISupportedInterfaceOrientations array" $P
+          $PB -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $P
+          plutil -lint $P
+          flutter pub get
+          dart run flutter_launcher_icons -f flutter_launcher_icons_ios.yaml
+
+      - name: Compilar (sem assinatura, para conferir)
+        if: github.ref != 'refs/heads/main' && github.event_name != 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! flutter build ios --release --no-codesign 2>&1 | tee build.log; then
+            msg=$(grep -iE "error|failed|could not" -A3 build.log | grep -v "^--$" | head -60 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar o iOS::${msg}"
+            exit 1
+          fi
+
+      - name: Chave da API do App Store Connect
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          for s in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            if [ -z "${!s}" ]; then echo "::error::Segredo $s ausente (veja o topo deste workflow)"; exit 1; fi
+          done
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8"
+          echo "ASC_KEY_PATH=$RUNNER_TEMP/asc/AuthKey_$ASC_KEY_ID.p8" >> "$GITHUB_ENV"
+
+      - name: Compilar, assinar e enviar para o App Store Connect
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APP_STORE_ID: ${{ secrets.APP_STORE_ID }}
+        run: |
+          set -o pipefail
+          # número do build: sempre maior que o anterior (exigência da Apple)
+          BUILD=$(( ${{ github.run_number }} + 100 ))
+          DEFINES=""
+          [ -n "$APP_STORE_ID" ] && DEFINES="--dart-define=APP_STORE_ID=$APP_STORE_ID"
+          flutter build ios --release --no-codesign --build-number=$BUILD $DEFINES
+
+          AUTH=(-allowProvisioningUpdates
+                -authenticationKeyPath "$ASC_KEY_PATH"
+                -authenticationKeyID "$ASC_KEY_ID"
+                -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+
+          if ! xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner \
+               -configuration Release -destination 'generic/platform=iOS' \
+               -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+               DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+               "${AUTH[@]}" archive > archive.log 2>&1 \
+             || [ ! -d "$RUNNER_TEMP/Runner.xcarchive" ]; then
+            tail -40 archive.log
+            msg=$(grep -iE "error" -A2 archive.log | head -40 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao gerar o arquivo do iOS::${msg}"
+            exit 1
+          fi
+
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+               -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+               -exportPath "$RUNNER_TEMP/export" "${AUTH[@]}" 2>&1 | tee export.log; then
+            msg=$(grep -iE "error" -A2 export.log | head -40 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao enviar para o App Store Connect::${msg}"
+            exit 1
+          fi
+          V=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "### Enviado: Nexus Drum Tuner $V (build $BUILD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Aparece no TestFlight em alguns minutos, depois que a Apple processar." >> "$GITHUB_STEP_SUMMARY"

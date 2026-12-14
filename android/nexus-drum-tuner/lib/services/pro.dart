@@ -3,12 +3,13 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import 'store.dart';
 
-/// Produto vitalício na Google Play (cadastrar com este ID no Play Console,
-/// em Monetizar › Produtos únicos, preço R$ 45,90).
+/// Produto vitalício (compra única), com o mesmo ID nas duas lojas:
+/// - Google Play: Play Console › Monetizar › Produtos únicos, R$ 45,90.
+/// - App Store: App Store Connect › o app › Compras dentro do app ›
+///   tipo "Não consumível", ID do produto nexus_drum_pro, R$ 45,90.
 const proProductId = 'nexus_drum_pro';
 
 /// Dias de teste com tudo liberado, contados a partir da primeira abertura.
@@ -40,7 +41,7 @@ class ProService extends ChangeNotifier {
 
   bool get isPro => owned || trialActive;
 
-  /// Preço vindo da Play (já na moeda do usuário) ou o padrão.
+  /// Preço vindo da loja (já na moeda do usuário) ou o padrão.
   String get price => product?.price ?? r'R$ 45,90';
 
   Future<void> init() async {
@@ -54,7 +55,11 @@ class ProService extends ChangeNotifier {
     owned = p.getBool('proOwned') ?? false;
     notifyListeners();
 
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb ||
+        (defaultTargetPlatform != TargetPlatform.android &&
+            defaultTargetPlatform != TargetPlatform.iOS)) {
+      return;
+    }
     try {
       final iap = InAppPurchase.instance;
       storeAvailable = await iap.isAvailable();
@@ -93,7 +98,7 @@ class ProService extends ChangeNotifier {
               ? 'Pro liberado para sempre. Obrigado por apoiar a Nexus!'
               : null;
         case PurchaseStatus.pending:
-          message = 'Pagamento pendente. O Pro é liberado assim que o Google confirmar.';
+          message = 'Pagamento pendente. O Pro é liberado assim que a $storeAccount confirmar.';
         case PurchaseStatus.error:
           busy = false;
           message = 'A compra não foi concluída. ${p.error?.message ?? ''}'.trim();
@@ -101,7 +106,7 @@ class ProService extends ChangeNotifier {
           busy = false;
           message = null;
       }
-      // confirma a compra na Play (sem isso o Google estorna em 3 dias)
+      // confirma a compra na loja (na Play, sem isso o Google estorna em 3 dias)
       if (p.pendingCompletePurchase) {
         await InAppPurchase.instance.completePurchase(p);
       }
@@ -109,12 +114,13 @@ class ProService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Abre a compra da Google Play (ou a página do app na Play, se a loja
-  /// não estiver disponível neste aparelho ou nesta versão).
+  /// Abre a compra da loja (Google Play ou App Store). Se a loja não
+  /// estiver disponível, avisa em vez de mandar para fora do app.
   Future<void> buy() async {
     final prod = product;
     if (!storeAvailable || prod == null) {
-      await launchUrl(Uri.parse(playStoreUrl), mode: LaunchMode.externalApplication);
+      message = 'A $storeName não respondeu. Verifique a conexão e tente de novo.';
+      notifyListeners();
       return;
     }
     busy = true;
@@ -130,10 +136,10 @@ class ProService extends ChangeNotifier {
     }
   }
 
-  /// Procura compras feitas com a mesma conta Google.
+  /// Procura compras feitas com a mesma conta (Google ou Apple).
   Future<void> restore() async {
     if (!storeAvailable) {
-      message = 'Para restaurar, use o app instalado pela Google Play.';
+      message = 'A $storeName não respondeu. Verifique a conexão e tente de novo.';
       notifyListeners();
       return;
     }
@@ -142,7 +148,7 @@ class ProService extends ChangeNotifier {
     await InAppPurchase.instance.restorePurchases();
     await Future<void>.delayed(const Duration(seconds: 4));
     if (message == 'Procurando sua compra…') {
-      message = owned ? null : 'Nenhuma compra encontrada nesta conta Google.';
+      message = owned ? null : 'Nenhuma compra encontrada nesta conta $storeAccount.';
       notifyListeners();
     }
   }

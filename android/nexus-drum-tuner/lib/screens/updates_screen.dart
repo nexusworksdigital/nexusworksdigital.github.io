@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../services/store.dart';
 import '../services/updates.dart';
 import '../state/services.dart';
 import '../theme/nexus_theme.dart';
@@ -140,9 +140,11 @@ class UpdateScreen extends StatelessWidget {
       body: ListenableBuilder(
         listenable: updates,
         builder: (context, _) {
-          final r = updates.latest;
           final has = updates.hasUpdate;
-          final busy = updates.phase == UpdatePhase.downloading || updates.phase == UpdatePhase.installing;
+          final v = updates.storeVersion;
+          final r = updates.latest;
+          // notas do feed só valem para a versão que a loja oferece
+          final rel = r != null && (v == null || r.versionName == v) ? r : null;
           return ListView(
             padding: const EdgeInsets.all(18),
             children: [
@@ -156,17 +158,17 @@ class UpdateScreen extends StatelessWidget {
               Center(
                 child: Text(
                   'Instalada: ${updates.currentName.isEmpty ? '—' : updates.currentName}'
-                  '${r == null ? '' : '   ·   Disponível: ${r.versionName}'}',
+                  '${has && v != null ? '   ·   Na $storeName: $v' : ''}',
                   style: NX.inter(13, c: NX.metal),
                 ),
               ),
               const SizedBox(height: 20),
-              if (r != null)
+              if (rel != null)
                 NxCard(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    SectionLabel('Novidades da versão ${r.versionName}',
-                        trailing: Text(_date(r.date), style: NX.inter(11.5, c: NX.metal))),
-                    for (final note in r.notes)
+                    SectionLabel('Novidades da versão ${rel.versionName}',
+                        trailing: Text(_date(rel.date), style: NX.inter(11.5, c: NX.metal))),
+                    for (final note in rel.notes)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 6),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -181,58 +183,23 @@ class UpdateScreen extends StatelessWidget {
                   ]),
                 ),
               const SizedBox(height: 18),
-              if (busy) ...[
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: LinearProgressIndicator(
-                    value: updates.phase == UpdatePhase.installing ? null : updates.progress,
-                    minHeight: 10,
-                    color: NX.accent,
-                    backgroundColor: NX.border,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Center(
-                  child: Text(
-                    updates.phase == UpdatePhase.installing
-                        ? 'Abrindo o instalador… toque em "Atualizar" na tela do Android.'
-                        : 'Baixando… ${(updates.progress * 100).round()}%',
-                    style: NX.inter(13, c: NX.silver),
-                  ),
-                ),
-              ] else if (kIsWeb)
-                Text('Você está usando a versão de navegador: ela é atualizada automaticamente '
-                    'sempre que você abre o app.',
-                    textAlign: TextAlign.center, style: NX.inter(13.5, c: NX.silver))
-              else if (has)
+              if (has) ...[
                 PrimaryButton(
-                  label: 'Atualizar agora',
+                  label: 'Atualizar pela $storeName',
                   icon: Icons.system_update,
                   height: 52,
-                  onPressed: updates.startUpdate,
-                )
-              else
+                  onPressed: updates.openStore,
+                ),
+                const SizedBox(height: 8),
+                Text('A atualização é feita pela própria $storeName.',
+                    textAlign: TextAlign.center, style: NX.inter(12.5, c: NX.metal)),
+              ] else
                 OutlineBtn(
                   label: updates.phase == UpdatePhase.checking ? 'Verificando…' : 'Verificar novamente',
                   icon: Icons.refresh,
                   height: 48,
                   onPressed: updates.phase == UpdatePhase.checking ? null : updates.check,
                 ),
-              if (updates.phase == UpdatePhase.error && updates.error != null) ...[
-                const SizedBox(height: 12),
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: NX.cardDeco(borderColor: NX.bad.withOpacity(0.6)),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(updates.error!, style: NX.inter(13)),
-                    const SizedBox(height: 8),
-                    Wrap(spacing: 8, runSpacing: 8, children: [
-                      OutlineBtn(label: 'Tentar de novo', icon: Icons.refresh, onPressed: updates.startUpdate),
-                      OutlineBtn(label: 'Baixar pelo navegador', icon: Icons.open_in_new, onPressed: updates.openInBrowser),
-                    ]),
-                  ]),
-                ),
-              ],
               const SizedBox(height: 18),
               Text(
                 updates.lastCheck == null
@@ -245,8 +212,8 @@ class UpdateScreen extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                'O app verifica novidades sempre que é aberto. As atualizações vêm do site oficial '
-                'nexusworksdigital.github.io e mantêm todos os seus kits, presets e medições.',
+                'O app verifica novidades sempre que é aberto. As atualizações vêm da $storeName '
+                'e mantêm todos os seus kits, presets e medições.',
                 textAlign: TextAlign.center,
                 style: NX.inter(11.5, c: NX.dim),
               ),

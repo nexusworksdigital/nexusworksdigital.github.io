@@ -1,0 +1,9 @@
+# Ícone do iPhone/iPad (usado pelo workflow do iOS:
+# dart run flutter_launcher_icons -f flutter_launcher_icons_ios.yaml).
+# A Apple não aceita ícone com transparência, por isso remove_alpha_ios.
+flutter_launcher_icons:
+  android: false
+  ios: true
+  remove_alpha_ios: true
+  background_color_ios: "#08080A"
+  image_path: assets/icon/icon_square.png
