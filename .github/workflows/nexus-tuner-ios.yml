@@ -1,0 +1,106 @@
+name: Nexus Tuner – iOS (App Store)
+
+# Gera o app de iPhone/iPad do Nexus Tuner num Mac do GitHub: o mesmo app
+# web (nexus-tuner/app) dentro de um app nativo (ios/nexus-tuner), com a
+# compra do Pro pela App Store (StoreKit 2).
+# - Sempre: compila sem assinatura (confere que o projeto fecha).
+# - Com os segredos da Apple (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8,
+#   APPLE_TEAM_ID) e na main ou rodando à mão (Actions › Run workflow):
+#   assina e envia a build para o App Store Connect (TestFlight/revisão).
+on:
+  push:
+    branches: [main, 'fix/**']
+    paths:
+      - 'nexus-tuner/app/**'
+      - 'ios/nexus-tuner/**'
+      - '.github/workflows/nexus-tuner-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-tuner-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: ios/nexus-tuner
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Preparar projeto
+        run: |
+          brew install xcodegen >/dev/null
+          rm -rf NexusTuner/www && mkdir -p NexusTuner/www
+          cp -R ../../nexus-tuner/app/. NexusTuner/www/
+          ls NexusTuner/www
+          BUILD=$((1000 + ${{ github.run_number }}))
+          echo "BUILD=$BUILD" >> $GITHUB_ENV
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"1\"/CURRENT_PROJECT_VERSION: \"$BUILD\"/" project.yml
+          xcodegen generate
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)" || true
+          xcodebuild -version
+
+      - name: Compilar (sem assinatura)
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! xcodebuild -project NexusTuner.xcodeproj -scheme NexusTuner -configuration Release \
+              -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/build.log" 2>&1; then
+            tail -40 "$RUNNER_TEMP/build.log"
+            msg=$(grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -30 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao compilar para iOS::${msg}"
+            exit 1
+          fi
+          tail -3 "$RUNNER_TEMP/build.log"
+
+      - name: Assinar e enviar ao App Store Connect
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$ASC_KEY_P8" ] || [ -z "$APPLE_TEAM_ID" ]; then
+            echo "::warning title=Sem os segredos da Apple::Cadastre ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 e APPLE_TEAM_ID para enviar à App Store."
+            exit 0
+          fi
+          KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          if ! xcodebuild -project NexusTuner.xcodeproj -scheme NexusTuner -configuration Release \
+              -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/NexusTuner.xcarchive" \
+              DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+              "${AUTH[@]}" archive > "$RUNNER_TEMP/archive.log" 2>&1; then
+            tail -40 "$RUNNER_TEMP/archive.log"
+            msg=$(grep -E "error:" "$RUNNER_TEMP/archive.log" | sort -u | head -30 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao assinar (archive)::${msg}"
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/export.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+          if ! xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/NexusTuner.xcarchive" \
+              -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+              "${AUTH[@]}" 2>&1 | tee "$RUNNER_TEMP/export.log"; then
+            msg=$(grep -iE "error" "$RUNNER_TEMP/export.log" | sort -u | head -30 | cut -c1-300 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::error title=Falha ao enviar ao App Store Connect::${msg}"
+            exit 1
+          fi
+          echo "::notice title=Enviado::Build $BUILD enviada ao App Store Connect (aparece no TestFlight em alguns minutos)."
