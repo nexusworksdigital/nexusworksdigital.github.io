@@ -12,7 +12,7 @@
   "latest": {
     "versionCode": 11,
     "versionName": "1.4.0",
-    "date": "2026-12-12",
+    "date": "2026-12-15",
     "notes": [
       "Nexus Drum Tuner Pro: 7 dias grátis com tudo liberado e compra única vitalícia",
       "Calculadora de Intervalos: toms e surdos em escala musical, com sugestões por estilo",
@@ -22,7 +22,7 @@
     ],
     "apk_arm64": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/NexusDrumTuner-arm64.apk",
     "apk_armv7": "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/NexusDrumTuner-armv7.apk",
-    "sha256_arm64": "d3ee3029e14abf1362bebab6dc76202015ae3e3fdc0fd89da609c3928693a666",
-    "sha256_armv7": "135e40b423fb259a2ea9286f1dd5528360766882b7012df5ce7fc27200126a2e"
+    "sha256_arm64": "d8338faff63e3184a3ca16fe60351486cb4ef5af2dbd2a52a1696ac13b1c12c3",
+    "sha256_armv7": "47750052d9b368331cfcb2352bb50e20bdafa887c7808364ae41d8946be5b00e"
   }
 }
