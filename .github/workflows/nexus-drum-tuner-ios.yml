@@ -41,7 +41,10 @@ jobs:
           cache: true
 
       - name: Preparar projeto iOS
+        shell: bash
         run: |
+          set -eE
+          trap 'echo "::error title=Falha ao preparar o projeto iOS::linha $LINENO: $BASH_COMMAND"' ERR
           flutter create --org com.nexusworksdigital --project-name nexus_drum_tuner --platforms ios .
           # versão de loja: sem o atualizador do Android
           sed -i '' '/^  ota_update:/d' pubspec.yaml
@@ -54,15 +57,12 @@ jobs:
           sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 13.0;/' $P
           grep -m3 "PRODUCT_BUNDLE_IDENTIFIER" $P
           PL=ios/Runner/Info.plist
-          B=/usr/libexec/PlistBuddy
-          $B -c "Set :CFBundleDisplayName Drum Tuner" $PL || $B -c "Add :CFBundleDisplayName string Drum Tuner" $PL
-          $B -c "Add :NSMicrophoneUsageDescription string O Nexus Drum Tuner usa o microfone para ouvir a batida e medir a afinação de cada tambor. O som é analisado na hora, no próprio aparelho, e nunca é gravado nem enviado." $PL
-          $B -c "Add :ITSAppUsesNonExemptEncryption bool false" $PL
-          $B -c "Add :CFBundleDevelopmentRegion string pt-BR" $PL 2>/dev/null || $B -c "Set :CFBundleDevelopmentRegion pt-BR" $PL
+          plutil -replace CFBundleDisplayName -string "Drum Tuner" $PL
+          plutil -replace NSMicrophoneUsageDescription -string "O Nexus Drum Tuner usa o microfone para ouvir a batida e medir a afinação de cada tambor. O som é analisado na hora, no próprio aparelho, e nunca é gravado nem enviado." $PL
+          plutil -replace ITSAppUsesNonExemptEncryption -bool NO $PL
+          plutil -replace CFBundleDevelopmentRegion -string pt-BR $PL
           # só em pé no iPhone (o layout foi feito para retrato)
-          $B -c "Delete :UISupportedInterfaceOrientations" $PL || true
-          $B -c "Add :UISupportedInterfaceOrientations array" $PL
-          $B -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $PL
+          plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' $PL
           sed -i '' "s/# platform :ios.*/platform :ios, '13.0'/" ios/Podfile 2>/dev/null || true
           flutter pub get
           dart run flutter_launcher_icons
