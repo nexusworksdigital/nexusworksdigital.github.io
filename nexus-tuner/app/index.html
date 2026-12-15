@@ -495,6 +495,8 @@ select.sel{appearance:none;width:100%;background:var(--graphite);border:1px soli
 (() => {
 'use strict';
 const NATIVE = /NexusTunerApp/.test(navigator.userAgent);
+const IOS_APP = /NexusTunerIOS/.test(navigator.userAgent);   // app da App Store (iPhone/iPad)
+const STORE = IOS_APP ? 'App Store' : 'Google Play';
 if (NATIVE) document.documentElement.classList.add('native');
 // ================= Ícones =================
 const IC = {
@@ -602,13 +604,13 @@ const instById = id => INSTR.find(i => i.id === id);
 // nota mais grave que o afinador procura, por grupo de instrumento (Hz)
 const GROUP_FMIN = {six:55, bass:28, sete:45, cava:55, viola:55, uke:55, bandolim:55, banjo:55, violino:55};
 
-// ================= Nexus Tuner Pro (compra única pela Google Play) =================
+// ================= Nexus Tuner Pro (compra única pela Google Play ou App Store) =================
 const PRO_NA = window.NexusAndroid && window.NexusAndroid.proStatus ? window.NexusAndroid : null;
 const PRO = {owned:false, price:'', available:false, state:''};
 try { if (PRO_NA) Object.assign(PRO, JSON.parse(PRO_NA.proStatus() || '{}')); } catch(e){}
 const isPro = () => !!PRO.owned;
 const proPrice = () => PRO.price || 'R$ 19,90';
-const PRO_PLAY = 'https://play.google.com/store/apps/details?id=com.nexusworksdigital.nexustuner';
+const PRO_PLAY = IOS_APP ? 'https://apps.apple.com/br/search?term=Nexus%20Tuner' : 'https://play.google.com/store/apps/details?id=com.nexusworksdigital.nexustuner';
 const PRO_FEATS = [
   ['Cavaquinho, violão 7 cordas e viola caipira', 'Cebolão em Ré e em Mi, Rio Abaixo, 7ª em Dó, Si e Lá…'],
   ['Ukulele, bandolim, banjo e violino', 'Com as afinações mais usadas de cada um'],
@@ -622,7 +624,7 @@ function openPro(why){
     <div class="prolist">${PRO_FEATS.map(([t, d]) => `<div class="pf"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
     ${owned ? '<p class="proOk">Você já tem o Pro. Obrigado! ★</p>'
       : `<button class="btn pri full" id="proBuy">Liberar para sempre · ${proPrice()}</button>
-         <p class="proNote">Pagamento único pela Google Play. Sem assinatura e sem anúncios.<br>Tudo o que já era grátis continua grátis.</p>
+         <p class="proNote">Pagamento único pela ${STORE}. Sem assinatura e sem anúncios.<br>Tudo o que já era grátis continua grátis.</p>
          <button class="btn sec full" id="proRestore">Já comprei: restaurar compra</button>`}`);
   if (owned) return;
   $('proBuy').onclick = () => {
@@ -631,18 +633,18 @@ function openPro(why){
   };
   $('proRestore').onclick = () => {
     if (PRO_NA) { PRO_NA.restorePro(); toast('Procurando sua compra…'); }
-    else toast('Use o app instalado pela Google Play.');
+    else toast('Use o app instalado pela ' + STORE + '.');
   };
 }
-// resposta da Google Play (vem do Android)
+// resposta da loja (vem do app Android ou do app de iPhone)
 window.nexusPro = o => {
   const was = PRO.owned;
   Object.assign(PRO, o || {});
   if (!was && PRO.owned) { toast('Nexus Tuner Pro liberado! Obrigado ★'); closeSheet(); }
-  else if (PRO.state === 'pending') toast('Pagamento pendente: o Pro é liberado quando o Google confirmar.');
-  else if (PRO.state === 'notfound') toast('Nenhuma compra encontrada nesta conta Google.');
+  else if (PRO.state === 'pending') toast('Pagamento pendente: o Pro é liberado quando ' + (IOS_APP ? 'a Apple' : 'o Google') + ' confirmar.');
+  else if (PRO.state === 'notfound') toast(IOS_APP ? 'Nenhuma compra encontrada nesta Apple ID.' : 'Nenhuma compra encontrada nesta conta Google.');
   else if (PRO.state === 'error') toast('A compra não foi concluída.');
-  else if (PRO.state === 'unavailable') toast('Google Play indisponível. Tente de novo em instantes.');
+  else if (PRO.state === 'unavailable') toast(STORE + ' indisponível. Tente de novo em instantes.');
   PRO.state = '';
   try { renderTuner(); renderSettings(); renderMetro(); } catch(e){}
 };
@@ -827,7 +829,8 @@ function micError(err){
   let msg;
   const inApp = /NexusTunerApp/.test(navigator.userAgent);
   if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError'))
-    msg = inApp ? 'O Nexus Tuner precisa do microfone para ouvir o instrumento. Toque em Ouvir de novo e permita, ou libere em <b>Configurações › Apps › Nexus Tuner › Permissões › Microfone</b>.'
+    msg = IOS_APP ? 'O Nexus Tuner precisa do microfone para ouvir o instrumento. Libere em <b>Ajustes › Nexus Tuner › Microfone</b> e toque em Ouvir de novo.'
+      : inApp ? 'O Nexus Tuner precisa do microfone para ouvir o instrumento. Toque em Ouvir de novo e permita, ou libere em <b>Configurações › Apps › Nexus Tuner › Permissões › Microfone</b>.'
       : embedded ? 'Nesta pré-visualização o microfone fica bloqueado. Abra o Nexus Tuner em <b>nexusworksdigital.github.io/nexus-tuner</b> para afinar de verdade.'
       : 'A permissão do microfone foi negada. Toque no cadeado ao lado do endereço do site, libere o microfone e tente de novo.';
   else if (err && err.name === 'NotFoundError') msg = 'Nenhum microfone foi encontrado neste aparelho.';
@@ -1709,11 +1712,11 @@ setTimeout(autoStart, 1800);
 const FEED_URL = 'https://nexusworksdigital.github.io/nexus-tuner/feed.json';
 const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.nexusworksdigital.nexustuner';
 const NA = window.NexusAndroid || null;                 // ponte com o app Android (versões 1.0.7+)
-const inAndroid = /NexusTunerApp/.test(navigator.userAgent);
+const inAndroid = /NexusTunerApp/.test(navigator.userAgent) && !IOS_APP;
 const curCode = () => { try { return NA ? NA.versionCode() : 0; } catch(e) { return 0; } };
 const curName = () => { try { return NA ? NA.versionName() : ''; } catch(e) { return ''; } };
 const selfUpdate = () => { try { return !!(NA && NA.canSelfUpdate()); } catch(e) { return false; } };
-const versionLabel = () => curName() ? 'versão ' + curName() : inAndroid ? 'app Android' : 'versão web (sempre atualizada)';
+const versionLabel = () => curName() ? 'versão ' + curName() + (IOS_APP ? ' · iPhone' : '') : inAndroid ? 'app Android' : 'versão web (sempre atualizada)';
 const UP = { feed:null, checking:false, offline:false, lastCheck:0, phase:'idle', progress:0, error:'' };
 if (!Array.isArray(S.readNotifs)) S.readNotifs = [];
 try { const c = localStorage.getItem('ntFeed'); if (c) UP.feed = JSON.parse(c); } catch(e) {}

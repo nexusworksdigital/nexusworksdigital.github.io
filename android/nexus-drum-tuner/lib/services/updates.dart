@@ -87,7 +87,7 @@ class UpdateService extends ChangeNotifier {
   /// Na versão de navegador o app já é sempre o mais recente, e na versão
   /// da Google Play quem atualiza é a própria loja.
   bool get hasUpdate =>
-      !kIsWeb && !kPlayStore && latest != null && latest!.versionCode > currentCode;
+      !kIsWeb && !kStoreBuild && latest != null && latest!.versionCode > currentCode;
 
   /// Notificações (a atualização disponível vem primeiro).
   List<NxNotification> get notifications {
@@ -182,8 +182,8 @@ class UpdateService extends ChangeNotifier {
 
   /// Baixa a nova versão e abre o instalador do Android.
   Future<void> startUpdate() async {
-    if (kPlayStore) {
-      await openLink(playStoreUrl);
+    if (kStoreBuild) {
+      await openLink(storeUrl);
       return;
     }
     final r = latest;
@@ -229,7 +229,7 @@ class UpdateService extends ChangeNotifier {
 
   /// Alternativa: baixar pelo navegador.
   Future<void> openInBrowser() async {
-    if (kPlayStore) return openLink(playStoreUrl);
+    if (kStoreBuild) return openLink(storeUrl);
     final r = latest;
     final url = r?.apkArm64 ?? 'https://nexusworksdigital.github.io/nexus-drum-tuner/#baixar';
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);

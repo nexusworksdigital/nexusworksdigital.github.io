@@ -54,7 +54,11 @@ class ProService extends ChangeNotifier {
     owned = p.getBool('proOwned') ?? false;
     notifyListeners();
 
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kIsWeb ||
+        (defaultTargetPlatform != TargetPlatform.android &&
+            defaultTargetPlatform != TargetPlatform.iOS)) {
+      return;
+    }
     try {
       final iap = InAppPurchase.instance;
       storeAvailable = await iap.isAvailable();
@@ -66,8 +70,12 @@ class ProService extends ChangeNotifier {
         });
         final r = await iap.queryProductDetails({proProductId});
         if (r.productDetails.isNotEmpty) product = r.productDetails.first;
-        // devolve a compra de quem já comprou (outro aparelho, reinstalação)
-        await iap.restorePurchases();
+        // devolve a compra de quem já comprou (outro aparelho, reinstalação).
+        // No iPhone isso pede a senha da Apple ID, então lá só acontece
+        // quando a pessoa toca em "Restaurar compra".
+        if (defaultTargetPlatform == TargetPlatform.android) {
+          await iap.restorePurchases();
+        }
       }
     } catch (_) {
       storeAvailable = false;
@@ -93,7 +101,9 @@ class ProService extends ChangeNotifier {
               ? 'Pro liberado para sempre. Obrigado por apoiar a Nexus!'
               : null;
         case PurchaseStatus.pending:
-          message = 'Pagamento pendente. O Pro é liberado assim que o Google confirmar.';
+          message = kAppStore
+              ? 'Pagamento pendente. O Pro é liberado assim que a Apple confirmar.'
+              : 'Pagamento pendente. O Pro é liberado assim que o Google confirmar.';
         case PurchaseStatus.error:
           busy = false;
           message = 'A compra não foi concluída. ${p.error?.message ?? ''}'.trim();
@@ -114,7 +124,7 @@ class ProService extends ChangeNotifier {
   Future<void> buy() async {
     final prod = product;
     if (!storeAvailable || prod == null) {
-      await launchUrl(Uri.parse(playStoreUrl), mode: LaunchMode.externalApplication);
+      await launchUrl(Uri.parse(storeUrl), mode: LaunchMode.externalApplication);
       return;
     }
     busy = true;
@@ -133,7 +143,7 @@ class ProService extends ChangeNotifier {
   /// Procura compras feitas com a mesma conta Google.
   Future<void> restore() async {
     if (!storeAvailable) {
-      message = 'Para restaurar, use o app instalado pela Google Play.';
+      message = 'Para restaurar, use o app instalado pela $storeName.';
       notifyListeners();
       return;
     }
@@ -142,7 +152,9 @@ class ProService extends ChangeNotifier {
     await InAppPurchase.instance.restorePurchases();
     await Future<void>.delayed(const Duration(seconds: 4));
     if (message == 'Procurando sua compra…') {
-      message = owned ? null : 'Nenhuma compra encontrada nesta conta Google.';
+      message = owned ? null : kAppStore
+          ? 'Nenhuma compra encontrada nesta Apple ID.'
+          : 'Nenhuma compra encontrada nesta conta Google.';
       notifyListeners();
     }
   }

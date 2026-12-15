@@ -1,0 +1,55 @@
+# Projeto do Nexus Tuner para iPhone/iPad, gerado pelo XcodeGen no Mac do
+# GitHub (workflow nexus-tuner-ios.yml). O app web vem de nexus-tuner/app e
+# é copiado para NexusTuner/www antes de gerar o projeto.
+name: NexusTuner
+options:
+  bundleIdPrefix: com.nexusworksdigital
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: pt-BR
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  NexusTuner:
+    type: application
+    platform: iOS
+    sources:
+      - path: NexusTuner
+        excludes:
+          - www
+      - path: NexusTuner/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nexusworksdigital.nexustuner
+        PRODUCT_NAME: NexusTuner
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: NexusTuner/Info.plist
+    info:
+      path: NexusTuner/Info.plist
+      properties:
+        CFBundleDisplayName: Nexus Tuner
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: pt-BR
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: O Nexus Tuner usa o microfone para ouvir o seu instrumento e mostrar a afinação. O som é analisado na hora, no próprio aparelho, e nunca é gravado nem enviado.
+        UILaunchScreen: {}
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
