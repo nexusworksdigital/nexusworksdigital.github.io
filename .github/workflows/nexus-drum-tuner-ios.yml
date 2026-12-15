@@ -50,7 +50,7 @@ jobs:
           sed -i '' '/^  ota_update:/d' pubspec.yaml
           cp lib/services/ota_play.dart lib/services/ota.dart
           # ícone também no iPhone (sem transparência, como a Apple exige)
-          python3 -c "import pathlib;p=pathlib.Path('pubspec.yaml');p.write_text(p.read_text().replace('  ios: false','  ios: true\n  remove_alpha_ios: true'))"
+          python3 -c "import pathlib;p=pathlib.Path('pubspec.yaml');t=p.read_text().replace('  ios: false','  ios: true\n  remove_alpha_ios: true').replace('  android: true','  android: false').replace('    generate: true','    generate: false');p.write_text(t)"
           grep -A1 "  ios:" pubspec.yaml
           P=ios/Runner.xcodeproj/project.pbxproj
           sed -i '' -E "s/PRODUCT_BUNDLE_IDENTIFIER = com\.nexusworksdigital\.nexusDrumTuner;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;/" $P
