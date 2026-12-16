@@ -5,6 +5,7 @@ import '../audio/audio_engine.dart';
 import '../audio/music.dart';
 import '../models/preset.dart';
 import '../models/settings.dart';
+import '../services/pro.dart';
 import '../state/services.dart';
 import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
