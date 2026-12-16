@@ -610,7 +610,7 @@ const PRO = {owned:false, price:'', available:false, state:''};
 try { if (PRO_NA) Object.assign(PRO, JSON.parse(PRO_NA.proStatus() || '{}')); } catch(e){}
 const isPro = () => !!PRO.owned;
 const proPrice = () => PRO.price || 'R$ 19,90';
-const PRO_PLAY = IOS_APP ? 'https://apps.apple.com/br/search?term=Nexus%20Tuner' : 'https://play.google.com/store/apps/details?id=com.nexusworksdigital.nexustuner';
+const PRO_PLAY = IOS_APP ? 'https://apps.apple.com/br/app/id6847891609' : 'https://play.google.com/store/apps/details?id=com.nexusworksdigital.nexustuner';
 const PRO_FEATS = [
   ['Cavaquinho, violão 7 cordas e viola caipira', 'Cebolão em Ré e em Mi, Rio Abaixo, 7ª em Dó, Si e Lá…'],
   ['Ukulele, bandolim, banjo e violino', 'Com as afinações mais usadas de cada um'],
