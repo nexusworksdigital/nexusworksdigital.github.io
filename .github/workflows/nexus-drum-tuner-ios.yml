@@ -30,12 +30,19 @@ env:
 
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     defaults:
       run:
         working-directory: android/nexus-drum-tuner
     steps:
       - uses: actions/checkout@v5
+
+      - name: Xcode 26 (exigido pela App Store)
+        working-directory: .
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
 
       - uses: subosito/flutter-action@v2
         with:
