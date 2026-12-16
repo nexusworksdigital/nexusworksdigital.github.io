@@ -1,5 +1,5 @@
 name: Nexus Tuner – iOS (App Store)
-# Envio ao App Store Connect ativado (chave de API "GitHub", dez/2026).
+# Envio ao App Store Connect ativado (chave de API "GitHub", segredos cadastrados em 15/12/2026).
 
 # Gera o app de iPhone/iPad do Nexus Tuner num Mac do GitHub: o mesmo app
 # web (nexus-tuner/app) dentro de um app nativo (ios/nexus-tuner), com a
