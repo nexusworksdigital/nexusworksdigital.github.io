@@ -1,4 +1,5 @@
 name: Nexus Drum Tuner – iOS (App Store)
+# Envio ao App Store Connect ativado (chave de API "GitHub", dez/2026).
 
 # Gera a versão de iPhone/iPad do Nexus Drum Tuner num Mac do GitHub.
 # - Sempre: compila sem assinatura (confere que o projeto iOS fecha).
