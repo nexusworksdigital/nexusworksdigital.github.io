@@ -5,6 +5,7 @@ import '../audio/audio_engine.dart';
 import '../audio/music.dart';
 import '../models/preset.dart';
 import '../models/settings.dart';
+import '../services/pro.dart';
 import '../state/services.dart';
 import '../theme/nexus_theme.dart';
 import '../widgets/common.dart';
@@ -222,7 +223,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _Link(Icons.workspace_premium_outlined,
             pro.owned
                 ? 'Nexus Drum Tuner Pro · ativo'
-                : pro.trialActive
+                : pro.canStartTrial
+                    ? 'Testar o Pro grátis por $proTrialDays dias'
+                    : pro.trialActive
                     ? 'Pro: teste grátis (${pro.trialDaysLeft} dias) · ${pro.price}'
                     : 'Liberar o Pro · ${pro.price}',
             () => openPro(context)),

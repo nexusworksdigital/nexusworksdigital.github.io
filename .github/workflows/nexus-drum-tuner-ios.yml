@@ -55,6 +55,8 @@ jobs:
           P=ios/Runner.xcodeproj/project.pbxproj
           sed -i '' -E "s/PRODUCT_BUNDLE_IDENTIFIER = com\.nexusworksdigital\.nexusDrumTuner;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;/" $P
           sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 13.0;/' $P
+          # só iPhone (no iPad roda em modo de compatibilidade)
+          sed -i '' -E 's/TARGETED_DEVICE_FAMILY = "1,2";/TARGETED_DEVICE_FAMILY = 1;/' $P
           grep -m3 "PRODUCT_BUNDLE_IDENTIFIER" $P
           PL=ios/Runner/Info.plist
           plutil -replace CFBundleDisplayName -string "Drum Tuner" $PL
