@@ -103,7 +103,14 @@ jobs:
             exit 0
           fi
           KEY="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
-          printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          # remonta o .p8 (tolera quebras de linha do Windows, espaços e
+          # colagem sem as linhas BEGIN/END)
+          B64=$(printf '%s' "$ASC_KEY_P8" | tr -d '\r' | sed -e '/-----/d' | tr -d ' \n\t')
+          { echo '-----BEGIN PRIVATE KEY-----'; printf '%s' "$B64" | fold -w 64; echo; echo '-----END PRIVATE KEY-----'; } > "$KEY"
+          if ! openssl pkey -in "$KEY" -noout 2>/dev/null; then
+            echo "::error title=Chave .p8 inválida::O segredo ASC_KEY_P8 não é uma chave válida (tamanho do conteúdo: ${#B64} caracteres; o normal é ~200). Cole de novo o conteúdo inteiro do arquivo AuthKey_*.p8."
+            exit 1
+          fi
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           cd ios
           if ! xcodebuild -workspace Runner.xcworkspace -scheme Runner -configuration Release \
