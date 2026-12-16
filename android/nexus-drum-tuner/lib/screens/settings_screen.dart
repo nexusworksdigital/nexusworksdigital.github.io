@@ -222,7 +222,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _Link(Icons.workspace_premium_outlined,
             pro.owned
                 ? 'Nexus Drum Tuner Pro · ativo'
-                : pro.trialActive
+                : pro.canStartTrial
+                    ? 'Testar o Pro grátis por $proTrialDays dias'
+                    : pro.trialActive
                     ? 'Pro: teste grátis (${pro.trialDaysLeft} dias) · ${pro.price}'
                     : 'Liberar o Pro · ${pro.price}',
             () => openPro(context)),

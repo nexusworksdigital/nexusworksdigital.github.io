@@ -11,8 +11,13 @@ import 'store.dart';
 /// em Monetizar › Produtos únicos, preço R$ 45,90).
 const proProductId = 'nexus_drum_pro';
 
-/// Dias de teste com tudo liberado, contados a partir da primeira abertura.
+/// Dias de teste com tudo liberado. No Android contam da primeira abertura;
+/// no iPhone, de quando a pessoa toca em "Começar teste grátis" (a Apple pede
+/// que o teste seja um item grátis da loja, o "Teste de 7 dias").
 const proTrialDays = 7;
+
+/// Item grátis (R\$ 0) da App Store que inicia o teste no iPhone.
+const proTrialProductId = 'nexus_drum_trial';
 
 /// Nexus Drum Tuner Pro: teste grátis de 7 dias + compra única vitalícia.
 class ProService extends ChangeNotifier {
@@ -23,6 +28,7 @@ class ProService extends ChangeNotifier {
   bool owned = false;
   bool storeAvailable = false;
   ProductDetails? product;
+  ProductDetails? trialProduct;
   bool busy = false;
   String? message;
 
@@ -40,6 +46,16 @@ class ProService extends ChangeNotifier {
 
   bool get isPro => owned || trialActive;
 
+  /// No iPhone o teste ainda não começou (mostra "Começar teste grátis").
+  bool get canStartTrial => kAppStore && trialStart == null && !owned;
+
+  Future<void> _setTrialStart(DateTime t) async {
+    // vale o início mais antigo (reinstalar não reinicia o teste)
+    if (trialStart != null && trialStart!.isBefore(t)) return;
+    trialStart = t;
+    await _prefs?.setString('proTrialStart', t.toIso8601String());
+  }
+
   /// Preço vindo da Play (já na moeda do usuário) ou o padrão.
   String get price => product?.price ?? r'R$ 45,90';
 
@@ -47,7 +63,7 @@ class ProService extends ChangeNotifier {
     _prefs = await SharedPreferences.getInstance();
     final p = _prefs!;
     trialStart = DateTime.tryParse(p.getString('proTrialStart') ?? '');
-    if (trialStart == null) {
+    if (trialStart == null && !kAppStore) {
       trialStart = DateTime.now();
       await p.setString('proTrialStart', trialStart!.toIso8601String());
     }
@@ -68,8 +84,11 @@ class ProService extends ChangeNotifier {
           message = 'Erro na compra: $e';
           notifyListeners();
         });
-        final r = await iap.queryProductDetails({proProductId});
-        if (r.productDetails.isNotEmpty) product = r.productDetails.first;
+        final r = await iap.queryProductDetails({proProductId, proTrialProductId});
+        for (final d in r.productDetails) {
+          if (d.id == proProductId) product = d;
+          if (d.id == proTrialProductId) trialProduct = d;
+        }
         // devolve a compra de quem já comprou (outro aparelho, reinstalação).
         // No iPhone isso pede a senha da Apple ID, então lá só acontece
         // quando a pessoa toca em "Restaurar compra".
@@ -90,6 +109,10 @@ class ProService extends ChangeNotifier {
 
   Future<void> _onPurchases(List<PurchaseDetails> list) async {
     for (final p in list) {
+      if (p.productID == proTrialProductId) {
+        await _onTrial(p);
+        continue;
+      }
       if (p.productID != proProductId) continue;
       switch (p.status) {
         case PurchaseStatus.purchased:
@@ -117,6 +140,43 @@ class ProService extends ChangeNotifier {
       }
     }
     notifyListeners();
+  }
+
+  Future<void> _onTrial(PurchaseDetails p) async {
+    if (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored) {
+      final ms = int.tryParse(p.transactionDate ?? '');
+      await _setTrialStart(ms != null ? DateTime.fromMillisecondsSinceEpoch(ms) : DateTime.now());
+      busy = false;
+      message = p.status == PurchaseStatus.purchased
+          ? 'Teste grátis ativado: $proTrialDays dias com tudo liberado.'
+          : null;
+    } else if (p.status == PurchaseStatus.error || p.status == PurchaseStatus.canceled) {
+      busy = false;
+      message = p.status == PurchaseStatus.error ? 'Não foi possível iniciar o teste.' : null;
+    }
+    if (p.pendingCompletePurchase) await InAppPurchase.instance.completePurchase(p);
+  }
+
+  /// iPhone: inicia o teste grátis de 7 dias pelo item grátis da App Store.
+  Future<void> startTrial() async {
+    final prod = trialProduct;
+    if (!storeAvailable || prod == null) {
+      // sem a loja (ex.: simulador), o teste começa direto no aparelho
+      await _setTrialStart(DateTime.now());
+      notifyListeners();
+      return;
+    }
+    busy = true;
+    message = null;
+    notifyListeners();
+    try {
+      await InAppPurchase.instance
+          .buyNonConsumable(purchaseParam: PurchaseParam(productDetails: prod));
+    } catch (e) {
+      busy = false;
+      message = 'Não foi possível iniciar o teste: $e';
+      notifyListeners();
+    }
   }
 
   /// Abre a compra da Google Play (ou a página do app na Play, se a loja

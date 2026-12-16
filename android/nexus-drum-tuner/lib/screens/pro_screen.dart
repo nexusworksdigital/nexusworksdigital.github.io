@@ -40,11 +40,13 @@ class ProScreen extends StatelessWidget {
             Text(
               pro.owned
                   ? 'Você já tem o Pro. Obrigado!'
-                  : pro.trialActive
+                  : pro.canStartTrial
+                      ? 'Experimente tudo grátis por $proTrialDays dias'
+                      : pro.trialActive
                       ? 'Teste grátis: ${pro.trialDaysLeft} ${pro.trialDaysLeft == 1 ? 'dia restante' : 'dias restantes'}'
                       : 'Seu teste grátis de $proTrialDays dias terminou',
               textAlign: TextAlign.center,
-              style: NX.inter(14, w: FontWeight.w600, c: pro.owned || pro.trialActive ? NX.ok : NX.warn),
+              style: NX.inter(14, w: FontWeight.w600, c: pro.owned || pro.trialActive || pro.canStartTrial ? NX.ok : NX.warn),
             ),
             const SizedBox(height: 18),
             for (final f in proFeatures)
@@ -65,6 +67,21 @@ class ProScreen extends StatelessWidget {
             Text('O afinador básico (leitura em Hz e nota) continua grátis para sempre.',
                 textAlign: TextAlign.center, style: NX.inter(12, c: NX.dim)),
             const SizedBox(height: 18),
+            if (pro.canStartTrial) ...[
+              PrimaryButton(
+                label: pro.busy ? 'Abrindo a $storeName…' : 'Começar teste grátis de $proTrialDays dias',
+                icon: Icons.timer_outlined,
+                height: 54,
+                onPressed: pro.busy ? null : pro.startTrial,
+              ),
+              const SizedBox(height: 6),
+              Text(
+                  'O teste é grátis e não renova nem cobra nada. Depois de $proTrialDays dias, os recursos acima '
+                  'ficam bloqueados e podem ser liberados para sempre com um pagamento único de ${pro.price}.',
+                  textAlign: TextAlign.center,
+                  style: NX.inter(12, c: NX.metal)),
+              const SizedBox(height: 14),
+            ],
             if (!pro.owned) ...[
               PrimaryButton(
                 label: pro.busy ? 'Abrindo a $storeName…' : 'Liberar para sempre · ${pro.price}',
@@ -119,7 +136,7 @@ class ProLocked extends StatelessWidget {
         Text(text, textAlign: TextAlign.center, style: NX.inter(13.5, c: NX.metal)),
         const SizedBox(height: 22),
         PrimaryButton(
-          label: 'Conhecer o Pro · ${pro.price}',
+          label: pro.canStartTrial ? 'Testar grátis por $proTrialDays dias' : 'Conhecer o Pro · ${pro.price}',
           icon: Icons.workspace_premium_outlined,
           onPressed: () => openPro(context),
         ),
@@ -141,7 +158,9 @@ class ProBanner extends StatelessWidget {
       listenable: pro,
       builder: (context, _) {
         if (pro.owned) return const SizedBox.shrink();
-        final text = pro.trialActive
+        final text = pro.canStartTrial
+            ? 'Teste o Pro grátis por $proTrialDays dias'
+            : pro.trialActive
             ? 'Pro grátis por mais ${pro.trialDaysLeft} ${pro.trialDaysLeft == 1 ? 'dia' : 'dias'}'
             : 'Desbloqueie Lugs, kits, presets e mais';
         return Padding(
