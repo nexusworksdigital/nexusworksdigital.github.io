@@ -45,8 +45,15 @@ async function entrar(provedor) {
   try {
     msg("Abrindo o login...");
     const r = await signInWithPopup(auth, provedor);
-    const refresh = r.user.refreshToken;
     msg("Pronto! Voltando ao programa...");
+    if (q.get("modo") === "credencial") {
+      // Nexus Control Center: devolve a credencial do Google (vale 1 hora) para o programa entrar no Firebase
+      const cred = GoogleAuthProvider.credentialFromResult(r);
+      if (!cred || !cred.idToken) throw new Error("Entre com o Google para usar o Control Center.");
+      location.href = `http://127.0.0.1:${porta}/entrar?estado=${encodeURIComponent(estado)}&google=${encodeURIComponent(cred.idToken)}`;
+      return;
+    }
+    const refresh = r.user.refreshToken;
     location.href = `http://127.0.0.1:${porta}/entrar?estado=${encodeURIComponent(estado)}&refresh=${encodeURIComponent(refresh)}`;
   } catch (e) {
     msg("Não foi possível entrar: " + (e.code || e.message));
