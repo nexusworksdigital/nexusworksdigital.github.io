@@ -2,12 +2,12 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nexus Works Digital – Apps e plugins para simulação, música e produtividade</title>
-  <meta name="description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Nexus Tuner, Nexus MDK1, AMPRIFF e mais.">
+  <meta name="description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Afinador Nexus, Nexus MDK1, AMPRIFF e mais.">
   <link rel="canonical" href="https://nexusworksdigital.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nexus Works Digital">
   <meta property="og:title" content="Nexus Works Digital – Apps e plugins para simulação, música e produtividade">
-  <meta property="og:description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Nexus Tuner, Nexus MDK1, AMPRIFF e mais.">
+  <meta property="og:description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Afinador Nexus, Nexus MDK1, AMPRIFF e mais.">
   <meta property="og:url" content="https://nexusworksdigital.com.br/">
   <meta property="og:image" content="https://nexusworksdigital.com.br/assets/compartilhar_site.jpg">
   <meta property="og:image:width" content="1200">
@@ -103,7 +103,7 @@ h1 span b{display:block;font-weight:600;animation:up 1.2s var(--ease) both}h1 sp
 #read span{font-size:clamp(17px,1.6vw,22px)}
 </style>
 <section id="tuner"><div class="hd"><h2>Afine esta corda</h2>
-<div><p>Arraste a escala até o Mi ficar verde. O Nexus Tuner afina violão, guitarra e baixo.</p><a class="ln" href="/nexus-tuner/">Conhecer o Tuner</a></div></div>
+<div><p>Arraste a escala até o Mi ficar verde. O Afinador Nexus afina violão, guitarra e baixo.</p><a class="ln" href="/nexus-tuner/">Conhecer o Afinador</a></div></div>
 <div id="dial"><canvas aria-hidden="true"></canvas><div id="read"><strong>E<sub>2</sub></strong><span id="hz"></span></div>
 <input id="cents" type="range" min="-50" max="50" step=".5" value="-32" aria-label="Afinação da corda Mi, em cents"></div></section>
 
@@ -181,7 +181,7 @@ $('#snd').onclick=()=>{setSnd(!on);note(110)};
 $('#fan').innerHTML=[0,1,2,3,4,5,6].map(i=>`<img src="/assets/home/p${i}.webp" alt="${i==3?'Painéis do Nexus Cockpit':''}">`).join('');
 $('#stack').innerHTML=[
  ['mdk1','#5A3200','Nexus MDK1','Bateria acústica com microfone e trigger, ou eletrônica de 16 canais. Com mixer e gravação.','nexus-drum-trigger','','Tela do módulo de bateria MDK1','20%'],
- ['drum','#7A2A05','Nexus Drum Tuner','Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.','nexus-drum-tuner','','Bateria ao lado do app Nexus Drum Tuner','86%'],
+ ['drum','#7A2A05','Afinador Nexus: Bateria','Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.','nexus-drum-tuner','','Bateria ao lado do app Afinador Nexus: Bateria','86%'],
  ['player','#2A0F5E','Nexus Player','Música e vídeo direto no navegador, com equalizador de 5 bandas, biblioteca e favoritos.','nexus-player','ic','Ícone do Nexus Player','50%'],
  ['air','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi. Sem cabo e sem limite de tamanho.','nexus-airshare','','Tela do Nexus AirShare','0%']
 ].map(([i,c,h,p,u,k,a,x])=>`<section class="sc" style="--c:${c};--x:${x}"><div><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure class="${k}"><img src="/assets/home/${i}.webp" alt="${a}"></figure></div></section>`).join('');
