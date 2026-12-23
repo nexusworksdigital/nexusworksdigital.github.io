@@ -77,7 +77,7 @@ h1{font-size:clamp(42px,7vw,124px)!important;line-height:1!important}
 #bundle .bo{border-color:#ffffff59}
 ::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 
-.navs{scrollbar-width:none}
+.navs{scrollbar-width:none}.nl{flex:none}
 @media(max-width:820px){.navs{gap:18px!important}.hd{gap:4px 16px!important;padding-bottom:0!important}.dl{height:44px!important}}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still::view-transition-group(*),html.still::view-transition-old(*),html.still::view-transition-new(*){animation:none!important}
 html.still .pg-sobre .pri .bdr{position:relative}
