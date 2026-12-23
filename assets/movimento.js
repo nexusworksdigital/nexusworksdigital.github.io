@@ -9,12 +9,15 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = ligou ? 'Desligar animações' : 'Ligar animações';
-    b.style.cssText = 'position:fixed;left:20px;bottom:20px;z-index:60;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;font:600 16px "Inter Tight",system-ui,sans-serif;' +
-      (ligou ? 'background:#0E0F11d9;color:#F3F1EC;border:1px solid #ffffff4d;font-size:14px;min-height:44px' : 'background:#fff;color:#141414;border:0;box-shadow:0 10px 30px #0009');
+    // desligado: chama atenção no menu; ligado: fica discreto no rodapé
+    b.style.cssText = 'flex:none;cursor:pointer;white-space:nowrap;background:none;' + (ligou
+      ? 'border:0;padding:6px 0;color:#A7A39B;font:400 15px "Inter Tight",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px'
+      : 'border:1px solid #E8BE8A;border-radius:999px;padding:0 16px;height:38px;align-self:center;color:#E8BE8A;font:600 15px "Inter Tight",system-ui,sans-serif');
     b.onclick = () => {
       try { ligou ? localStorage.removeItem('nexus-movimento') : localStorage.setItem('nexus-movimento', '1'); } catch (e) {}
       location.reload();
     };
-    document.body.append(b);
+    if (ligou) (document.querySelector('footer .wrap>div:last-child') || document.querySelector('footer') || document.body).append(b);
+    else (document.querySelector('header nav') || document.body).prepend(b);
   });
 })();
