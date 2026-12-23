@@ -18,7 +18,7 @@
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css?v=1">
   <style>
     .tl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -50,8 +50,9 @@
     .tl-steps span{color:#B5B1A9;line-height:1.6;font-size:15px}
     @media (max-width:900px){.tl-grid,.tl-steps{grid-template-columns:1fr}.tl-opts{grid-template-columns:1fr}.tl-row{grid-template-columns:1fr}}
   </style>
+  <link rel="stylesheet" href="/assets/premium.css?v=2">
 </head>
-<body style="margin:0">
+<body class="pg-lista" style="margin:0">
 <div style="min-height:100vh;background:#0E0F11;color:#F3F1EC;font-family:Inter,system-ui,sans-serif">
 <header style="border-bottom:1px solid #222327">
     <div class="wrap hd" style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;min-height:104px;padding-top:16px;padding-bottom:16px">
@@ -71,19 +72,11 @@
     </div>
   </header>
 
-  <section class="wrap" style="padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(32px,4vw,56px);display:flex;flex-direction:column;gap:22px;max-width:1100px">
+  <section class="wrap ini" style="padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(32px,4vw,56px);display:flex;flex-direction:column;gap:22px;max-width:1100px">
     <p class="eb" style="margin:0">Em breve · Nexus Works Digital</p>
     <h1 style="margin:0;font:700 clamp(38px,5vw,88px)/1 'Inter Tight',sans-serif;letter-spacing:-0.03em;color:#F3F1EC">Tem coisa <span style="color:#E8BE8A">chegando</span>.</h1>
     <p style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#B5B1A9;max-width:720px">Estamos nos ajustes finais dos nossos apps e plugins. Entre na lista para ser avisado primeiro no lançamento e garantir um benefício exclusivo para quem chegou antes.</p>
     <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="bg" href="#lista">Entrar na lista</a><a class="bo" href="/produtos.html">Ver todos os produtos</a></div>
-  </section>
-
-  <section class="wrap" style="padding-bottom:clamp(48px,6vw,88px)">
-    <div class="tl-grid">
-      <article class="tl-card"><img src="/assets/compartilhar_cockpit.jpg" alt="Nexus Cockpit no celular e no PC" loading="lazy"><div class="tl-body"><span class="tl-chip">ETS2 e ATS</span><h3>Nexus Cockpit</h3><p>O painel do seu caminhão no celular ou no PC, em tempo real: velocidade, giro, mapa, avisos, Button Box e dezenas de painéis.</p><a href="/nexus-cockpit/" style="font-size:15px">Conhecer o Nexus Cockpit →</a></div></article>
-      <article class="tl-card"><img src="/assets/ampriff_capa.jpg" alt="AMPRIFF, simulador de amplificador" loading="lazy"><div class="tl-body"><span class="tl-chip">Guitarra, baixo e violão</span><h3>AMPRIFF</h3><p>Simulador de amplificador para tocar e gravar no PC ou no Mac, como programa ou plugin VST3 e AU na sua DAW.</p><a href="/ampriff/" style="font-size:15px">Conhecer o AMPRIFF →</a></div></article>
-    </div>
-    <div class="tl-more"><span>Também em breve:</span><a href="/telas/">Telas Nexus para o cockpit</a><a href="/nexus-drum-trigger/">Nexus MDK1</a><a href="/nexus-tuner/">Nexus Tuner</a><a href="/produtos.html">e mais</a></div>
   </section>
 
   <section class="wrap" id="lista" style="padding-bottom:clamp(64px,8vw,120px)">
@@ -110,6 +103,16 @@
       <p class="tl-note">Usamos seu e-mail só para avisar sobre os lançamentos da Nexus. Para sair da lista, escreva para <a href="mailto:nexusworksdigital@gmail.com">nexusworksdigital@gmail.com</a>. Veja a <a href="/privacidade.html">política de privacidade</a>.</p>
     </form>
   </section>
+
+  <section class="wrap" style="padding-bottom:clamp(48px,6vw,88px)">
+    <div class="tl-grid">
+      <article class="tl-card"><img src="/assets/compartilhar_cockpit.jpg" alt="Nexus Cockpit no celular e no PC" loading="lazy"><div class="tl-body"><span class="tl-chip">ETS2 e ATS</span><h3>Nexus Cockpit</h3><p>O painel do seu caminhão no celular ou no PC, em tempo real: velocidade, giro, mapa, avisos, Button Box e dezenas de painéis.</p><a href="/nexus-cockpit/" style="font-size:15px">Conhecer o Nexus Cockpit</a></div></article>
+      <article class="tl-card"><img src="/assets/ampriff_capa.jpg" alt="AMPRIFF, simulador de amplificador" loading="lazy"><div class="tl-body"><span class="tl-chip">Guitarra, baixo e violão</span><h3>AMPRIFF</h3><p>Simulador de amplificador para tocar e gravar no PC ou no Mac, como programa ou plugin VST3 e AU na sua DAW.</p><a href="/ampriff/" style="font-size:15px">Conhecer o AMPRIFF</a></div></article>
+    </div>
+    <div class="tl-more"><span>Também em breve:</span><a href="/telas/">Telas Nexus para o cockpit</a><a href="/nexus-drum-trigger/">Nexus MDK1</a><a href="/nexus-tuner/">Nexus Tuner</a><a href="/produtos.html">e mais</a></div>
+  </section>
+
+  
 <footer class="ft" style="border-top:1px solid #222327">
     <div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:40px">
       <div style="display:flex;flex-direction:column;gap:4px">
@@ -167,5 +170,6 @@ form.addEventListener("submit", async (e) => {
   } finally { botao.disabled = false; }
 });
 </script>
+<script src="/assets/premium.js?v=2"></script>
 </body>
 </html>

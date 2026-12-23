@@ -21,10 +21,11 @@
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/premium.css?v=2">
 </head>
-<body style="margin:0">
+<body class="pg-suporte" style="margin:0">
 <div style="min-height:100vh;background:#0E0F11;color:#F3F1EC;font-family:Inter,system-ui,sans-serif">
 
   <header style="border-bottom:1px solid #222327">
@@ -50,11 +51,35 @@
       <p class="eb">Suporte</p>
       <h1 style="margin:0;font:700 clamp(36px,5vw,96px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.03em;color:#F3F1EC">Como podemos <span style="color:#E8BE8A">ajudar?</span></h1>
     </div>
-    <p style="flex:1 1 360px;margin:0;font-size:clamp(16px,1.8vw,18px);line-height:1.65;color:#B5B1A9;max-width:440px">Baixe nossos produtos, veja as dúvidas mais comuns ou fale direto com a gente.</p>
+    <p style="flex:1 1 360px;margin:0;font-size:clamp(16px,1.8vw,18px);line-height:1.65;color:#B5B1A9;max-width:440px">Tire as dúvidas mais comuns, fale direto com a gente ou veja o que está chegando.</p>
   </section>
 
-  <section id="downloads" class="wrap" style="display:flex;flex-direction:column;gap:32px">
-    <p class="eb">Em breve</p>
+  
+
+  <section class="wrap" style="padding-top:clamp(48px,8vw,120px);padding-bottom:clamp(64px,10vw,140px);display:flex;flex-wrap:wrap;gap:clamp(28px,4.5vw,56px)">
+    <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <h2 class="tit">Dúvidas frequentes</h2>
+      <details open style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Onde encontro o manual do Nexus Cockpit?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">O manual com todas as funções, passo a passo, está em PDF: <a href="https://github.com/cildojuniorbt-cmd/Paineis-De-Instrumentos-Nexus-cockpit/releases/download/Pain%C3%A9is/Manual_Nexus_Cockpit.pdf">abrir o manual do Nexus Cockpit</a>.</p></details>
+      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Onde fica o AMPRIFF na minha DAW?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">Na pasta Nexus Works Digital: VST3 no Windows e no Mac, ou Audio Unit no Logic e no GarageBand.</p></details>
+      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Apareceu “O Windows protegeu o computador”. E agora?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">Clique em Mais informações › Executar assim mesmo. O aviso aparece porque os programas ainda não têm certificado das lojas.</p></details>
+      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Os apps se atualizam sozinhos?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">O Nexus Cockpit, o Nexus Drum Tuner e o AMPRIFF avisam quando sai versão nova. Nos outros, é só instalar a versão nova por cima: seus ajustes continuam.</p></details>
+      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Como excluo minha conta e meus dados?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">A conta é sempre opcional. Para excluir, use a página <a href="/excluir-conta.html">Excluir conta</a>.</p></details>
+    </div>
+    <form id="form-suporte" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3.5vw,40px);background:#141518;border:1px solid #2E2A24;border-radius:20px;align-self:flex-start;box-sizing:border-box">
+      <h2 style="margin:0;font:700 32px 'Inter Tight',sans-serif;letter-spacing:-0.5px;color:#F3F1EC">Fale com a gente</h2>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Dúvidas, sugestões, problemas ou parcerias. Respondemos por e-mail.</p>
+      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Seu nome<input name="nome" required autocomplete="name" placeholder="Seu nome" style="height:50px;padding:0 16px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif"></label>
+      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Seu e-mail<input name="email" required autocomplete="email" type="email" placeholder="voce@email.com" style="height:50px;padding:0 16px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif"></label>
+      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Produto<select name="app" style="height:50px;padding:0 14px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif"><option>Nexus Cockpit</option><option>Nexus Tuner</option><option>Nexus Drum Tuner</option><option>Nexus MDK1</option><option>AMPRIFF</option><option>Nexus Player</option><option>Nexus AirShare</option><option>AUDIOX</option><option>NWD Plugins</option><option>Outro assunto</option></select></label>
+      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Mensagem<textarea name="msg" required rows="4" placeholder="Conte o que aconteceu" style="padding:14px 16px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif;resize:vertical"></textarea></label>
+      <button type="submit" class="bg" style="border:0;cursor:pointer;justify-content:center">Enviar mensagem</button>
+      <span id="ok" style="display:none;font-size:14px;color:#E2B57E">Abrimos o seu e-mail com a mensagem pronta. É só enviar.</span>
+      <a href="mailto:nexusworksdigital@gmail.com" style="font-size:14px">ou escreva para nexusworksdigital@gmail.com</a>
+    </form>
+  </section>
+
+<section id="downloads" class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <h2 class="tit">O que está chegando</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));column-gap:clamp(24px,4vw,64px);border-top:1px solid #26282C">
       <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid #26282C">
         <div style="width:52px;height:52px;border-radius:12px;border:1px solid #33343A;background:#141518;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0"><img src="/assets/simbolo.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
@@ -99,29 +124,7 @@
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:clamp(48px,8vw,120px);padding-bottom:clamp(64px,10vw,140px);display:flex;flex-wrap:wrap;gap:clamp(28px,4.5vw,56px)">
-    <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px">
-      <p class="eb" style="margin-bottom:14px">Dúvidas frequentes</p>
-      <details open style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Onde encontro o manual do Nexus Cockpit?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">O manual com todas as funções, passo a passo, está em PDF: <a href="https://github.com/cildojuniorbt-cmd/Paineis-De-Instrumentos-Nexus-cockpit/releases/download/Pain%C3%A9is/Manual_Nexus_Cockpit.pdf">abrir o manual do Nexus Cockpit</a>.</p></details>
-      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Onde fica o AMPRIFF na minha DAW?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">Na pasta Nexus Works Digital: VST3 no Windows e no Mac, ou Audio Unit no Logic e no GarageBand.</p></details>
-      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Apareceu “O Windows protegeu o computador”. E agora?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">Clique em Mais informações › Executar assim mesmo. O aviso aparece porque os programas ainda não têm certificado das lojas.</p></details>
-      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Os apps se atualizam sozinhos?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">O Nexus Cockpit, o Nexus Drum Tuner e o AMPRIFF avisam quando sai versão nova. Nos outros, é só instalar a versão nova por cima: seus ajustes continuam.</p></details>
-      <details style="border-bottom:1px solid #26282C;padding:22px 0"><summary style="cursor:pointer;font:600 22px Fraunces,serif;color:#F3F1EC">Como excluo minha conta e meus dados?</summary><p style="margin:14px 0 0;font-size:16px;line-height:1.7;color:#B5B1A9">A conta é sempre opcional. Para excluir, use a página <a href="/excluir-conta.html">Excluir conta</a>.</p></details>
-    </div>
-    <form id="form-suporte" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3.5vw,40px);background:#141518;border:1px solid #2E2A24;border-radius:20px;align-self:flex-start;box-sizing:border-box">
-      <h2 style="margin:0;font:700 32px 'Inter Tight',sans-serif;letter-spacing:-0.5px;color:#F3F1EC">Fale com a gente</h2>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Dúvidas, sugestões, problemas ou parcerias. Respondemos por e-mail.</p>
-      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Seu nome<input name="nome" required autocomplete="name" placeholder="Seu nome" style="height:50px;padding:0 16px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif"></label>
-      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Seu e-mail<input name="email" required autocomplete="email" type="email" placeholder="voce@email.com" style="height:50px;padding:0 16px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif"></label>
-      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Produto<select name="app" style="height:50px;padding:0 14px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif"><option>Nexus Cockpit</option><option>Nexus Tuner</option><option>Nexus Drum Tuner</option><option>Nexus MDK1</option><option>AMPRIFF</option><option>Nexus Player</option><option>Nexus AirShare</option><option>AUDIOX</option><option>NWD Plugins</option><option>Outro assunto</option></select></label>
-      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#C9C5BD">Mensagem<textarea name="msg" required rows="4" placeholder="Conte o que aconteceu" style="padding:14px 16px;border-radius:10px;border:1px solid #33343A;background:#0E0F11;color:#F3F1EC;font:15px Inter,sans-serif;resize:vertical"></textarea></label>
-      <button type="submit" class="bg" style="border:0;cursor:pointer;justify-content:center">Enviar mensagem</button>
-      <span id="ok" style="display:none;font-size:14px;color:#E2B57E">Abrimos o seu e-mail com a mensagem pronta. É só enviar.</span>
-      <a href="mailto:nexusworksdigital@gmail.com" style="font-size:14px">ou escreva para nexusworksdigital@gmail.com</a>
-    </form>
-  </section>
-
-  <footer class="ft" style="border-top:1px solid #222327">
+    <footer class="ft" style="border-top:1px solid #222327">
     <div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:40px">
       <div style="display:flex;flex-direction:column;gap:4px">
         <span style="font:700 22px/1 'Inter Tight',sans-serif;color:#F3F1EC">NE<span style="color:#E2B57E">X</span>US</span>
@@ -149,5 +152,6 @@
   });
 })();
 </script>
+<script src="/assets/premium.js?v=2"></script>
 </body>
 </html>
