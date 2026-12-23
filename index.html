@@ -19,6 +19,7 @@
   <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/assets/movimento.js?v=1"></script>
 <style>
 :root{color-scheme:dark;--bg:#0E0F11;--ink:#F3F1EC;--mut:#B5B1A9;--amb:#E8BE8A;--metal:#D5D3CE;--ease:cubic-bezier(.2,.8,.2,1);--g:clamp(20px,5vw,88px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -33,7 +34,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .ln{display:inline-block;padding:10px 0;color:var(--ink);font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--amb)}
 :focus-visible{outline:2px solid var(--amb);outline-offset:4px;border-radius:6px}
 .pin>.in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pin{height:auto!important}}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}html.still .pin{height:auto!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nexus Works Digital","url":"https://nexusworksdigital.com.br/"}</script></head><body>
 
@@ -124,7 +125,7 @@ h1 span b{display:block;font-weight:600;animation:up 1.2s var(--ease) both}h1 sp
 .sc figure img{width:100%;height:112%;object-fit:cover;object-position:var(--x,0) 50%}
 .sc figure.ic{overflow:visible;display:grid;place-items:center}.sc figure.ic img{width:min(56%,340px);height:auto}
 @media(max-width:860px){.sc>div{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:92px 0 0 var(--g);gap:24px}.sc .w{padding-right:var(--g)}.sc figure{height:100%;border-radius:18px 0 0 0}.sc h2{margin-bottom:12px}}
-@media(prefers-reduced-motion:reduce){.sc{position:relative}}
+html.still .sc{position:relative}
 </style>
 <div id="stack"></div>
 
@@ -164,7 +165,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--amb)}foot
 {
 const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,
  ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=document.documentElement.classList.contains('still');
 
 /* ---------- som: corda sintetizada (Karplus-Strong) ---------- */
 let ac,on=false;
@@ -241,7 +242,7 @@ const tick=t=>{const y=scrollY;if(Math.abs(y-ly)>6){$('#hd').classList.toggle('u
 
 <script type="module">
 /* fita de metal em 3D; se falhar, fica a imagem */
-const cv=document.getElementById('gl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.getElementById('gl'),still=document.documentElement.classList.contains('still');
 try{
 const T=await import('/assets/three.module.min.js');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});

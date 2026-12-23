@@ -1,6 +1,6 @@
 /* Movimento das páginas Produtos e NWD Plugins */
 (() => {
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const still = document.documentElement.classList.contains('still');
   const cl = (v, a, b) => Math.min(b, Math.max(a, v)), hd = document.querySelector('header');
   const fotos = [...document.querySelectorAll('.pg-produtos .foto')];
   const pilha = document.querySelector('.pilha'), camadas = pilha ? [...pilha.children] : [];
