@@ -1,8 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nexus Works Digital – Apps e plugins para simulação, música e produtividade</title>
   <meta name="description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Nexus Tuner, Nexus MDK1, AMPRIFF e mais.">
   <link rel="canonical" href="https://nexusworksdigital.com.br/">
@@ -19,190 +17,269 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0E0F11">
   <link rel="icon" href="/assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=2">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nexus Works Digital","url":"https://nexusworksdigital.com.br/","email":"nexusworksdigital@gmail.com"}</script>
-</head>
-<body style="margin:0">
-<div style="min-height:100vh;background:#0E0F11;color:#F3F1EC;font-family:Inter,system-ui,sans-serif">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0E0F11;--ink:#F3F1EC;--mut:#B5B1A9;--amb:#E8BE8A;--metal:#D5D3CE;--ease:cubic-bezier(.2,.8,.2,1);--g:clamp(20px,5vw,88px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(40px,6.4vw,104px)}
+p{color:var(--mut);max-width:44ch;text-wrap:pretty}
+a{color:inherit}img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--amb);color:#1A1208;font:600 16px 'Inter Tight',sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .25s}
+.btn:hover{background:#fff}.btn.q{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff40}.btn.q:hover{box-shadow:inset 0 0 0 1px #fff}
+.ln{display:inline-block;padding:10px 0;color:var(--ink);font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--amb)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:4px;border-radius:6px}
+.pin>.in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pin{height:auto!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nexus Works Digital","url":"https://nexusworksdigital.com.br/"}</script></head><body>
 
-  <header style="border-bottom:1px solid #222327">
-    <div class="wrap hd" style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;min-height:104px;padding-top:16px;padding-bottom:16px">
-      <a href="/" style="display:flex;flex-direction:column;gap:4px;text-decoration:none">
-        <span class="lg1" style="font:700 34px/1 'Inter Tight',sans-serif;letter-spacing:1px;color:#F3F1EC">NE<span style="color:#E2B57E">X</span>US</span>
-        <span class="lg2" style="font:500 11px Inter,sans-serif;letter-spacing:7px;color:#C9C5BD">WORKS DIGITAL</span>
-      </a>
-      <nav class="navs" aria-label="Principal" style="display:flex;gap:36px;flex-wrap:wrap;margin-left:auto">
-        <a class="nl on" href="/">Home</a>
-        <a class="nl" href="/produtos.html">Produtos</a>
-        <a class="nl" href="/plugins/">NWD Plugins</a>
-        <a class="nl" href="/sobre.html">Sobre</a>
-        <a class="nl" href="/suporte.html">Suporte</a>
-      </nav>
-      <a class="dl" href="/lista/" style="display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border:1px solid #E2B57E;border-radius:10px;color:#E2B57E;text-decoration:none;font:600 16px Inter,sans-serif">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg>Lista de espera</a>
-    </div>
-  </header>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:32px;padding:14px var(--g);transition:transform .5s var(--ease)}
+header::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(#0E0F11e6,#0E0F1100);pointer-events:none}
+header.up{transform:translateY(-130%)}header:focus-within{transform:none}
+.logo{font-weight:600;font-size:26px;letter-spacing:.01em;text-decoration:none;margin-right:auto;padding:8px 0}
+.logo b{font-weight:600;color:#E2B57E}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0;color:#dcd9d2}header nav a:hover{color:var(--amb)}
+#snd{width:44px;height:44px;flex:none;border:0;background:none;color:inherit;cursor:pointer;display:flex;align-items:center;gap:3px;justify-content:center;padding:0}
+#snd i{width:2px;height:5px;background:#a7a39b;transition:height .3s}
+#snd[aria-pressed=true] i{background:var(--amb);animation:eq .7s ease-in-out infinite alternate}
+#snd i:nth-child(2){animation-delay:-.3s!important}#snd i:nth-child(3){animation-delay:-.5s!important}#snd i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{to{height:20px}}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:860px){header{flex-wrap:wrap;gap:0 12px;padding-bottom:4px}header::before{background:linear-gradient(#0E0F11 20%,#0E0F1100)}header nav{order:3;width:100%;gap:24px;overflow-x:auto;scrollbar-width:none}header nav a{white-space:nowrap}}
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity 1.4s}
+#gl.on{opacity:1}
+#fb{position:absolute;right:0;top:50%;width:min(62%,900px);transform:translateY(-50%);-webkit-mask:radial-gradient(closest-side,#000 50%,#0000);mask:radial-gradient(closest-side,#000 50%,#0000)}
+#hero .t{position:absolute;left:var(--g);right:var(--g);bottom:clamp(28px,6vh,72px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 64px;align-items:end;pointer-events:none}
+#hero .t a,#hero .t button{pointer-events:auto}
+h1{font-size:clamp(42px,7vw,124px)}
+h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+h1 span b{display:block;font-weight:600;animation:up 1.2s var(--ease) both}h1 span:nth-child(2) b{animation-delay:.1s}h1 span:nth-child(3) b{animation-delay:.2s}
+@keyframes up{from{transform:translateY(115%)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:860px){#hero .t{grid-template-columns:minmax(0,1fr);gap:18px}#fb{width:120%;right:-10%;top:32%}#hero p{font-size:16px}.cta{margin-top:16px}}
+</style>
+<header id="hd"><a class="logo" href="/">NE<b>X</b>US</a>
+<nav aria-label="Principal"><a href="/produtos.html">Produtos</a><a href="/plugins/">NWD Plugins</a><a href="/sobre.html">Sobre</a><a href="/suporte.html">Suporte</a></nav>
+<button id="snd" aria-pressed="false" aria-label="Som do site"><i></i><i></i><i></i><i></i></button>
+<a class="btn" href="/lista/">Lista de espera</a></header>
+<main>
+<section id="hero"><img id="fb" src="/assets/home/fita.webp" alt=""><canvas id="gl" aria-hidden="true"></canvas>
+<div class="t"><h1><span><b>Tecnologia</b></span><span><b>que se toca,</b></span><span><b>ouve e dirige</b></span></h1>
+<div><p>Apps e plugins de áudio para música, simulação e produtividade. Criados por um estúdio independente no Brasil.</p>
+<div class="cta"><a class="btn" href="/produtos.html">Ver produtos</a><button class="btn q" id="pl">Tocar a fita</button></div></div></div></section>
 
-  <section style="position:relative;overflow:hidden">
-    <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-top:clamp(48px,8vw,120px);padding-bottom:clamp(40px,6vw,72px)">
-      <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:32px;position:relative;z-index:1">
-        <p class="eb">Estúdio independente</p>
-        <h1 style="margin:0;font:700 clamp(40px,5.8vw,112px)/1 'Inter Tight',sans-serif;letter-spacing:-0.03em;color:#F3F1EC">Tecnologia criada para transformar <span style="color:#E8BE8A">experiências.</span></h1>
-        <p style="margin:0;font-size:clamp(16px,2vw,20px);line-height:1.65;color:#B5B1A9;max-width:560px">Desenvolvemos aplicativos, plugins de áudio e soluções digitais com foco em música, simulação, produtividade e qualidade de experiência.</p>
-        <div style="display:flex;gap:16px;flex-wrap:wrap">
-          <a class="bg" href="/produtos.html">Explorar produtos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          <a class="bo" href="/sobre.html">Conhecer a Nexus</a>
-        </div>
-      </div>
-      <div class="art" style="flex:1 1 520px;min-width:0">
-        <img class="fita" src="/assets/fita_hero.png" alt="" style="display:block;width:100%;height:auto">
-      </div>
-    </div>
-    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-bottom:clamp(40px,5vw,64px)">
-      <div style="display:flex;align-items:center;gap:24px"><span style="width:72px;height:1px;background:#E2B57E"></span><span style="font-size:17px;color:#A7A39B">Ideias independentes. Experiências conectadas.</span></div>
-      <span style="font:500 12px Inter,sans-serif;letter-spacing:5px;color:#8B877F">MÚSICA · SIMULAÇÃO · ÁUDIO</span>
-    </div>
-  </section>
+<style>
+#cockpit{height:320vh;background:#050B18}
+#cockpit .in{background:#050B18;perspective:1600px}
+#cockpit .in::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 64%,#1551b8 0,#0000 100%);opacity:var(--o,0)}
+#cockpit .tx{position:absolute;z-index:20;left:var(--g);right:var(--g);top:clamp(84px,12vh,130px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
+#fan{position:absolute;left:50%;top:66%;transform-style:preserve-3d}
+#fan img{position:absolute;width:min(46vw,80vh);max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px #6fa8ff3d,0 30px 80px #000c;will-change:transform}
+@media(max-width:860px){#fan{top:65%}#fan img{width:82vw;border-radius:10px}}
+</style>
+<section id="cockpit" class="pin"><div class="in"><div class="tx"><h2>Nexus Cockpit</h2>
+<div><p>Painéis, telemetria, manutenção e Smart Fuel para ETS2 e ATS.</p><a class="ln" href="/nexus-cockpit/">Conhecer o Cockpit</a></div></div>
+<div id="fan"></div></div></section>
 
-  <section class="wrap">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));border-top:1px solid #26282C;border-bottom:1px solid #26282C">
-      <div style="display:flex;gap:22px;align-items:center;padding:40px 28px 40px 0;border-right:1px solid #26282C" class="bdr">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E2B57E" stroke-width="1.3" aria-hidden="true"><path d="M9 6v12M15 6v12M6 9h12M6 15h12"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg>
-        <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font:600 21px Fraunces,serif;color:#F3F1EC">Software original</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#A7A39B">Desenvolvimento independente</p></div>
-      </div>
-      <div style="display:flex;gap:22px;align-items:center;padding:40px 28px;border-right:1px solid #26282C" class="bdr">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E2B57E" stroke-width="1.3" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12z"/></svg>
-        <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font:600 21px Fraunces,serif;color:#F3F1EC">Experiência completa</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#A7A39B">Soluções práticas e integradas</p></div>
-      </div>
-      <div style="display:flex;gap:22px;align-items:center;padding:40px 28px;border-right:1px solid #26282C" class="bdr">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E2B57E" stroke-width="1.3" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><rect x="7" y="7" width="10" height="10" fill="#E2B57E" fill-opacity="0.6"/></svg>
-        <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font:600 21px Fraunces,serif;color:#F3F1EC">Multiplataforma</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#A7A39B">Windows, Android e iOS</p></div>
-      </div>
-      <div class="bdr" style="display:flex;gap:22px;align-items:center;padding:40px 0 40px 28px">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E2B57E" stroke-width="1.3" aria-hidden="true"><path d="M12 12c-2-3-4-4.5-6-4.5a4.5 4.5 0 0 0 0 9c2 0 4-1.5 6-4.5zm0 0c2 3 4 4.5 6 4.5a4.5 4.5 0 0 0 0-9c-2 0-4 1.5-6 4.5z"/></svg>
-        <div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:0;font:600 21px Fraunces,serif;color:#F3F1EC">Ecossistema Nexus</h3><p style="margin:0;font-size:15px;line-height:1.5;color:#A7A39B">Produtos em evolução constante</p></div>
-      </div>
-    </div>
-  </section>
+<style>
+#tuner{--t:#3B1604;background:var(--t);transition:background 1s;padding:clamp(80px,12vh,140px) 0 clamp(48px,8vh,100px)}
+#tuner.ok{--t:#063D22}
+#tuner .hd{padding:0 var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px}
+#tuner p{color:#e6d3c4}
+#dial{position:relative;height:clamp(360px,56vh,560px);margin-top:28px}
+#dial canvas{position:absolute;inset:0;width:100%;height:100%}
+#dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#dial:has(input:focus-visible){outline:2px solid var(--amb);outline-offset:-6px}
+#read{position:absolute;left:0;right:0;top:0;text-align:center;pointer-events:none;font-variant-numeric:tabular-nums}
+#read strong{display:block;font-size:clamp(110px,24vh,220px);line-height:.95;font-weight:500;letter-spacing:-.05em}
+#read strong sub{font-size:.34em;vertical-align:-.1em;letter-spacing:0}
+#read span{font-size:clamp(17px,1.6vw,22px)}
+</style>
+<section id="tuner"><div class="hd"><h2>Afine esta corda</h2>
+<div><p>Arraste a escala até o Mi ficar verde. O Nexus Tuner afina violão, guitarra e baixo.</p><a class="ln" href="/nexus-tuner/">Conhecer o Tuner</a></div></div>
+<div id="dial"><canvas aria-hidden="true"></canvas><div id="read"><strong>E<sub>2</sub></strong><span id="hz"></span></div>
+<input id="cents" type="range" min="-50" max="50" step=".5" value="-32" aria-label="Afinação da corda Mi, em cents"></div></section>
 
-  <section id="apps" class="wrap" style="padding-top:clamp(64px,10vw,140px);display:flex;flex-direction:column;gap:clamp(40px,6vw,72px);overflow-x:clip">
-    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;justify-content:space-between">
-      <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:28px">
-        <p class="eb">Nossos apps</p>
-        <h2 style="margin:0;font:700 clamp(32px,4.4vw,84px)/1.04 'Inter Tight',sans-serif;letter-spacing:-0.03em;color:#F3F1EC">Ferramentas feitas para <span style="color:#E8BE8A">ir além.</span></h2>
-      </div>
-      <p style="flex:1 1 380px;margin:0;font-size:clamp(16px,1.8vw,18px);line-height:1.65;color:#B5B1A9;max-width:460px">Cada produto nasce de uma ideia: resolver algo de verdade e transformar a maneira como você faz.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:clamp(16px,1.6vw,24px)">
-      <a class="bn" href="/produtos.html" style="grid-column:1 / -1;min-height:clamp(240px,22vw,380px)">
-        <img src="/assets/cockpit_leque.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:46%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/assets/simbolo.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(30px,3.4vw,60px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Nexus <span style="color:#E8BE8A">Cockpit</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Painéis, telemetria, manutenção e Smart Fuel para ETS2 e ATS.</p>
-        </div>
-      </a>
-      <a class="bn" href="/produtos.html" style="min-height:clamp(190px,15vw,260px)">
-        <img src="/assets/tuner_hero.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:52%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/assets/tuner_simbolo.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(24px,2.2vw,38px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Nexus <span style="color:#E8BE8A">Tuner</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Afinador e metrônomo para violão, guitarra e baixo.</p>
-        </div>
-      </a>
-      <a class="bn" href="/produtos.html" style="min-height:clamp(190px,15vw,260px)">
-        <img src="/assets/drum_capa2.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:52%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/nexus-drum-tuner/img/icone.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(24px,2.2vw,38px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Nexus Drum <span style="color:#E8BE8A">Tuner</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Afinador profissional para bateria, peça por peça.</p>
-        </div>
-      </a>
-      <a class="bn" href="/produtos.html" style="min-height:clamp(190px,15vw,260px)">
-        <img src="/nexus-drum-trigger/img/tela-modulo.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:52%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/nexus-drum-trigger/img/icone.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(24px,2.2vw,38px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Nexus <span style="color:#E8BE8A">MDK1</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Módulo de bateria híbrido: trigger + microfone ou 16 canais.</p>
-        </div>
-      </a>
-      <a class="bn" href="/produtos.html" style="min-height:clamp(190px,15vw,260px)">
-        <img src="/assets/player_hero.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:52%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/assets/player_icone.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(24px,2.2vw,38px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Nexus <span style="color:#E8BE8A">Player</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Player de música e vídeo direto no navegador.</p>
-        </div>
-      </a>
-      <a class="bn" href="/produtos.html" style="min-height:clamp(190px,15vw,260px)">
-        <img src="/nexus-airshare/img/capa.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:52%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/nexus-airshare/img/icone.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(24px,2.2vw,38px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Nexus <span style="color:#E8BE8A">AirShare</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Arquivos entre PC e celular pelo Wi-Fi, sem cabo.</p>
-        </div>
-      </a>
-      <a class="bn" href="/produtos.html" style="min-height:clamp(190px,15vw,260px)">
-        <img src="/audiox/img/capa.jpg" alt="" class="bn-img">
-        <div style="position:relative;display:flex;flex-direction:column;gap:14px;justify-content:center;padding:clamp(22px,2.4vw,40px);max-width:52%;box-sizing:border-box" class="bn-tx">
-          <div style="width:clamp(48px,4vw,64px);height:clamp(48px,4vw,64px);border-radius:14px;border:1px solid #3A3B40;background:#0E0F11;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/assets/audiox_icone.png" alt="" style="max-width:76%;max-height:76%;object-fit:contain"></div>
-          <h3 style="margin:0;font:700 clamp(24px,2.2vw,38px)/1.02 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">AUDIO<span style="color:#E8BE8A">X</span></h3>
-          <p style="margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.55;color:#B5B1A9">Conversor de mídia e separação de stems com IA.</p>
-        </div>
-      </a>
-    </div>
-    <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding-top:clamp(56px,8vw,96px)">
-      <a class="bg" href="/produtos.html">Ver todos os produtos <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-    </div>
-  </section>
+<style>
+#audiox{height:300vh;background:#04151C}
+#audiox .in{background:#04151C}
+#audiox canvas{position:absolute;inset:0;width:100%;height:100%}
+#audiox .tx{position:absolute;left:var(--g);right:var(--g);top:clamp(84px,12vh,130px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
+#audiox p{color:#a9c8d1}
+</style>
+<section id="audiox" class="pin"><div class="in"><canvas aria-hidden="true"></canvas><div class="tx"><h2>Uma música, quatro faixas</h2>
+<div><p>O AUDIOX separa vocais, bateria, baixo e outros com IA, no seu próprio aparelho.</p><a class="ln" href="/audiox/">Conhecer o AUDIOX</a></div></div></div></section>
 
-  <section style="margin-top:clamp(64px,10vw,140px);border-top:1px solid #2E2A24;border-bottom:1px solid #2E2A24;background:#121110">
-    <div class="wrap" style="display:flex;flex-direction:column;gap:clamp(28px,4vw,48px);padding-top:clamp(56px,8vw,110px);padding-bottom:clamp(56px,8vw,110px)">
-      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between">
-        <div style="display:flex;flex-direction:column;gap:20px">
-          <p class="eb">NWD Plugins · Áudio</p>
-          <h2 style="margin:0;font:700 clamp(28px,3.4vw,64px)/1.05 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Para quem também <span style="color:#E8BE8A">mixa e masteriza.</span></h2>
-        </div>
-        <p style="margin:0;font-size:clamp(15px,1.6vw,17px);line-height:1.65;color:#B5B1A9;max-width:420px">Plugins VST3 e AU feitos no Brasil. O AMPRIFF já está disponível em beta.</p>
-      </div>
-      <div class="plm" style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,2vw,22px)"><a href="/plugins/#ampriff" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/assets/ampriff_capa.jpg" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#E8BE8A">AMPRIFF</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/xstrip.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD X-Strip</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/channel.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD Channel</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/neq1.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NEQ1</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/neq2.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NEQ2</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/alicomp.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">ALI-COMP</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/chronobus.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD ChronoBus</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/hardvoice.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">Hard Voice</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/verb.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD Verb</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/delay.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD Delay</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/nautomix.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD AutoMix</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/masterpro.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD MasterPro</span></a><a href="/plugins/#linha" style="display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid #2E2A24;border-radius:12px;background:#161412;text-decoration:none"><img src="/plugins/img/trim.jpg?v=2" alt="" loading="lazy" style="width:clamp(64px,7vw,96px);aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:8px;border:1px solid #3A3328;background:#0E0F11;flex:none"><span style="font:700 clamp(20px,2.6vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.01em;color:#F3F1EC">NWD Trim</span></a></div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
-        <a class="bo" href="/plugins/" style="border-color:#E2B57E;color:#E2B57E">Conhecer os NWD Plugins</a>
-        <span style="font-size:14px;color:#8B877F">Linha N em breve</span>
-      </div>
-    </div>
-  </section>
+<style>
+.sc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--c)}
+.sc>div{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:clamp(24px,4vw,72px);padding:0 0 0 var(--g);transform-origin:50% 0;will-change:transform}
+.sc h2{font-size:clamp(40px,5.2vw,88px);margin-bottom:20px}.sc p{color:#ffffffd0;margin-bottom:12px}
+.sc figure{margin:0;height:76%;overflow:hidden;border-radius:18px 0 0 18px}
+.sc figure img{width:100%;height:112%;object-fit:cover;object-position:var(--x,0) 50%}
+.sc figure.ic{overflow:visible;display:grid;place-items:center}.sc figure.ic img{width:min(56%,340px);height:auto}
+@media(max-width:860px){.sc>div{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:92px 0 0 var(--g);gap:24px}.sc .w{padding-right:var(--g)}.sc figure{height:100%;border-radius:18px 0 0 0}.sc h2{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.sc{position:relative}}
+</style>
+<div id="stack"></div>
 
-  <section class="wrap" style="padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(64px,10vw,140px)">
-    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between;padding:clamp(28px,5vw,64px);border:1px solid #2E2A24;border-radius:20px;background:#131210">
-      <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:20px">
-        <p class="eb">Comece agora</p>
-        <h2 style="margin:0;font:700 clamp(28px,3.4vw,64px)/1.08 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Baixe, instale e sinta a diferença.</h2>
-      </div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
-        <a class="bg" href="/lista/">Entrar na lista de espera</a>
-        <a class="bo" href="/suporte.html">Falar com a gente</a>
-      </div>
-    </div>
-  </section>
+<style>
+#plugins{position:relative;z-index:2;background:var(--metal);color:#141414;padding:clamp(80px,12vh,150px) var(--g)}
+#plugins p{color:#45433f}#plugins .ln{color:#141414;text-decoration-color:#9a5f1f}
+#plugins .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(32px,6vh,72px)}
+#plugins h2{max-width:12ch}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,88px);align-items:start}
+.rk ul{list-style:none;margin:0;padding:0}
+.rk button{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:5px 0;min-height:44px;font:600 clamp(26px,3.1vw,50px)/1.12 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#14141480;transition:color .3s,transform .5s var(--ease)}
+.rk .a button{color:#141414;transform:translateX(12px)}
+#plugins :focus-visible{outline-color:#141414}
+.stg{position:sticky;top:12vh}
+.stg figure{position:relative;margin:0;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 40px 80px -30px #0009}
+.stg figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stg figure img.n{animation:wipe .8s var(--ease)}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:scale(1.12)}to{clip-path:inset(0);transform:none}}
+.stg p{margin-top:18px;max-width:none;min-height:3.2em}.stg p b{color:#141414;font-weight:600}
+@media(max-width:860px){.rk{grid-template-columns:minmax(0,1fr)}.stg{order:-1;top:0;z-index:2;background:var(--metal);margin:0 calc(var(--g)*-1);padding:12px var(--g) 8px}.stg p{margin-top:12px;font-size:16px}}
+</style>
+<section id="plugins"><div class="hd"><h2>Som de estúdio, feito no Brasil</h2><div><p>Plugins VST3 e AU para gravar, tocar e mixar. O AMPRIFF já está em beta.</p><a class="ln" href="/plugins/">Ver todos os plugins</a></div></div>
+<div class="rk"><ul id="names"></ul><div class="stg"><figure id="fig"></figure><p id="cap"></p></div></div></section>
 
-  <footer class="ft" style="border-top:1px solid #222327">
-    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding-top:40px;padding-bottom:40px">
-      <div style="display:flex;flex-direction:column;gap:4px">
-        <span style="font:700 22px/1 'Inter Tight',sans-serif;color:#F3F1EC">NE<span style="color:#E2B57E">X</span>US</span>
-        <span style="font-size:13px;color:#8B877F">© 2026 Nexus Works Digital · Estúdio independente, Brasil</span>
-      </div>
-      <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:14px">
-        <a href="/suporte.html">Suporte</a>
-        <a href="/privacidade.html">Política de privacidade</a>
-        <a href="/excluir-conta.html">Excluir conta</a>
-        <a href="mailto:nexusworksdigital@gmail.com">nexusworksdigital@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-</div>
-</body>
-</html>
+<style>
+#fim{position:relative;z-index:2;background:var(--bg);padding:clamp(100px,20vh,220px) var(--g) 40px;overflow:hidden}
+#fim h2{font-size:clamp(44px,8.4vw,150px);max-width:11ch}
+#fim .cta{margin:36px 0 clamp(80px,16vh,170px)}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:#a7a39b;border-top:1px solid #2a2b2f;padding-top:24px}
+footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--amb)}footer span{margin-right:auto;padding:6px 0}
+</style>
+<section id="fim"><h2>Seja o primeiro a testar</h2><div class="cta"><a class="btn" href="/lista/">Entrar na lista de espera</a><a class="btn q" href="/suporte.html">Falar com a gente</a></div>
+<footer><span>© 2026 Nexus Works Digital. Estúdio independente, Brasil.</span><a href="/suporte.html">Suporte</a><a href="/privacidade.html">Política de privacidade</a><a href="/excluir-conta.html">Excluir conta</a></footer></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,
+ ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- som: corda sintetizada (Karplus-Strong) ---------- */
+let ac,on=false;
+const setSnd=v=>{on=v;$('#snd').setAttribute('aria-pressed',v);if(v){ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}};
+const note=window.note=(f,g=.35)=>{if(!on||!ac)return;const r=ac.sampleRate,n=r*2.6|0,b=ac.createBuffer(1,n,r),d=b.getChannelData(0),P=r/f-.28,L=P|0,fr=P-L,q=new Float32Array(L+2);
+ for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;for(let k=0;k<3;k++)for(let i=1;i<q.length;i++)q[i]=(q[i]+q[i-1])/2;
+ for(let i=0;i<n;i++){if(i<=L+1){d[i]=q[i];continue}const x=mix(d[i-L],d[i-L-1],fr);d[i]=.997*(.72*x+.28*d[i-L-1])}
+ for(let i=0;i<n;i++)d[i]*=1-i/n;
+ const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;a.gain.value=g;s.connect(a).connect(ac.destination);s.start()};
+$('#snd').onclick=()=>{setSnd(!on);note(110)};
+
+/* ---------- conteúdo repetido ---------- */
+$('#fan').innerHTML=[0,1,2,3,4,5,6].map(i=>`<img src="/assets/home/p${i}.webp" alt="${i==3?'Painéis do Nexus Cockpit':''}">`).join('');
+$('#stack').innerHTML=[
+ ['mdk1','#5A3200','Nexus MDK1','Bateria acústica com microfone e trigger, ou eletrônica de 16 canais. Com mixer e gravação.','nexus-drum-trigger','','Tela do módulo de bateria MDK1','20%'],
+ ['drum','#7A2A05','Nexus Drum Tuner','Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.','nexus-drum-tuner','','Bateria ao lado do app Nexus Drum Tuner','86%'],
+ ['player','#2A0F5E','Nexus Player','Música e vídeo direto no navegador, com equalizador de 5 bandas, biblioteca e favoritos.','nexus-player','ic','Ícone do Nexus Player','50%'],
+ ['air','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi. Sem cabo e sem limite de tamanho.','nexus-airshare','','Tela do Nexus AirShare','0%']
+].map(([i,c,h,p,u,k,a,x])=>`<section class="sc" style="--c:${c};--x:${x}"><div><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure class="${k}"><img src="/assets/home/${i}.webp" alt="${a}"></figure></div></section>`).join('');
+
+/* ---------- plugins ---------- */
+const PL=[['AMPRIFF','ampriff','Simulador de amp para guitarra, baixo e violão, com 27 cabeçotes e 47 pedais. Em beta.'],['NWD X-Strip','xstrip','Console analógico híbrido: pré com 4 circuitos, gate, EQ, compressor e fader.'],['NWD Channel','channel','Channel strip analógico: pré, HPF, EQ de 4 bandas e compressor.'],['NEQ1','neq1','Equalizador analógico com válvula, transistor e fita.'],['NEQ2','neq2','Equalizador digital paramétrico, dinâmico e de fase linear.'],['ALI-COMP','alicomp','Compressor com quatro modos: Comp, Limit, Bus e Vintage.'],['NWD ChronoBus','chronobus','Cola de bus com VU, ataque, release automático e caráter.'],['Hard Voice','hardvoice','Voz pronta: EQ, compressão, de-esser, afinação, reverb e delay.'],['NWD Verb','verb','Reverb com oito tipos, de sala a shimmer.'],['NWD Delay','delay','Delay híbrido: digital, fita, analógico, lo-fi e reverso.'],['NWD AutoMix','nautomix','Uma instância por faixa e uma no master: a mix se equilibra sozinha.'],['NWD MasterPro','masterpro','Master completo: EQ, dinâmica, saturação, estéreo e limiter.'],['NWD Trim','trim','Ganho, largura, polaridade e mono.']];
+$('#names').innerHTML=PL.map(p=>`<li><button>${p[0]}</button></li>`).join('');
+const lis=[...$('#names').children];let cur=-1;
+const pick=i=>{if(i==cur)return;cur=i;lis.forEach((l,k)=>l.classList.toggle('a',k==i));
+ const m=new Image;m.src=`/assets/home/${PL[i][1]}.webp`;m.alt='Tela do '+PL[i][0];m.className='n';const f=$('#fig');f.append(m);while(f.children.length>3)f.firstChild.remove();
+ $('#cap').innerHTML=`<b>${PL[i][0]}</b> ${PL[i][2]}`};
+lis.forEach((l,i)=>{const b=l.firstChild;b.onclick=b.onfocus=()=>pick(i);b.onpointerenter=e=>e.pointerType=='mouse'&&pick(i)});pick(0);
+const narrow=matchMedia('(max-width:860px)');
+
+/* ---------- canvas ---------- */
+const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!=(w*d|0)||c.height!=(h*d|0)){c.width=w*d;c.height=h*d}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]};
+
+/* afinador */
+const R=$('#cents'),dc=$('#dial canvas');let amp=0,cs=-32,tun=false;
+const tune=()=>{const c=+R.value,ok=Math.abs(c)<=2,f=82.41*2**(c/1200);$('#hz').textContent=f.toFixed(2).replace('.',',')+' Hz, '+(ok?'afinado':Math.abs(c).toFixed(0)+' cents '+(c<0?'abaixo':'acima'));
+ $('#tuner').classList.toggle('ok',ok);if(ok&&!tun){amp=1;note(82.41,.5)}tun=ok;amp=Math.max(amp,.45)};
+R.oninput=tune;R.onchange=()=>{const was=tun;if(Math.abs(+R.value)<=5)R.value=0;tune();amp=1;if(tun==was)note(82.41*2**(+R.value/1200),.5)};tune();
+const drawT=t=>{const[x,w,h]=fit(dc),st=Math.max(9,w/90),y=h*.78;cs=mix(cs,+R.value,still?1:.16);
+ for(let c=-50;c<=50;c++){const px=w/2+(c-cs)*st;if(px<-5||px>w+5)continue;const M=c%10==0,a=1-Math.abs(px-w/2)/(w*.56);x.globalAlpha=cl(a);x.fillStyle='#fff';x.fillRect(px-.75,y-(M?36:18),1.5,M?36:18);if(M&&Math.abs(px-w/2)>14){x.font="500 15px 'Inter Tight'";x.textAlign='center';x.fillText((c>0?'+':'')+c,px,y-46)}}
+ x.globalAlpha=1;x.fillStyle=tun?'#5CF2A0':'#FF8A3C';x.fillRect(w/2-1.5,y-66,3,66);
+ x.strokeStyle=tun?'#5CF2A0':'#FFD0A8';const A=amp*h*.075,det=Math.abs(cs);
+ for(let k=0;k<3;k++){x.globalAlpha=[1,.4,.2][k];x.lineWidth=k?1:2.4;x.beginPath();for(let i=0;i<=80;i++){const u=i/80,v=Math.sin(u*Math.PI)*Math.cos(t*.05-k*.7)+.35*Math.sin(u*Math.PI*3)*Math.cos(t*.081-k)+det*.012*Math.sin(u*Math.PI*7+t*.03);x.lineTo(u*w,y+h*.12+v*A)}x.stroke()}
+ x.globalAlpha=1;amp=still?0:Math.max(tun?.07:.035,amp*.982)};
+
+/* audiox */
+const ac2=$('#audiox canvas'),fr=x=>x-Math.floor(x),rn=n=>fr(Math.sin(n*127.1)*43758.5),
+ ST=[['Vocais','#7DF0FF',u=>Math.pow(cl(Math.sin(u*9)+.35),.7)*(.55+.45*Math.sin(u*61))],['Bateria','#FFFFFF',u=>Math.exp(-fr(u*8)*7)+.55*Math.exp(-fr(u*8+.5)*12)],['Baixo','#1FA7C4',u=>.55+.35*Math.sin(u*14)],['Outros','#4C7BFF',u=>.35+.3*Math.sin(u*23+1)*Math.sin(u*5)]];
+const drawA=(p,t)=>{const[x,w,h]=fit(ac2),o=ss(.12,.8,p),n=Math.ceil(w/6),top=h*(w<860?.52:.44),gap=(h*.97-top)/4,mid=top+gap*1.4;
+ x.globalCompositeOperation='lighter';
+ ST.forEach(([nm,c,f],k)=>{const y=mix(mid,top+gap*k,o),H=mix(h*.2,gap*.4,o);x.fillStyle=c;x.globalAlpha=mix(.5,.95,o);const sh=t*.004;
+  for(let i=-1;i<n;i++){const j=i+Math.floor(sh/6),u=j/200,v=Math.max(.03,Math.abs(f(u)))*(.45+.55*rn(j+k*999))*H;x.fillRect(i*6-sh%6+6,y-v,3,v*2)}
+  });
+ x.globalCompositeOperation='source-over';const la=ss(.6,.85,p);if(la>0){x.font=`600 ${w<860?16:20}px 'Inter Tight'`;x.textAlign='left';x.textBaseline='middle';ST.forEach(([nm],k)=>{const y=top+gap*k,tw=x.measureText(nm).width,L=w<860?34:Math.min(102,w*.05+14);x.globalAlpha=la;x.fillStyle='#04151C';x.beginPath();x.roundRect(L-14,y-18,tw+28,36,18);x.fill();x.fillStyle='#fff';x.fillText(nm,L,y+1)})}x.globalAlpha=1};
+
+/* ---------- laço único: tudo lê o scroll daqui ---------- */
+const fan=[...$('#fan').children],sc=[...document.querySelectorAll('.sc')];let pc=0,pa=0,ly=scrollY,py=scrollY;
+const prog=e=>{const r=e.getBoundingClientRect();return still?1:cl(-r.top/Math.max(1,r.height-innerHeight))},vis=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
+const layFan=p=>{const o=ss(0,.62,p),z=ss(.7,1,p),tall=narrow.matches;$('#cockpit .in').style.setProperty('--o',.2+o*.55);
+ fan.forEach((m,i)=>{const k=i-3,a=Math.abs(k),e=o*(1-z*.12);let T;
+  if(tall)T=`translate(-50%,-50%) translate3d(${k*e*5}vw,${k*e*8.2}vh,${-a*70*o}px) rotateX(${mix(62,k*-5,o)}deg) rotate(${k*e*-2.4}deg) scale(${mix(.9,1+(k?0:z*.1),o)})`;
+  else T=`translate(-50%,-50%) translate3d(${k*e*13.5}vw,${mix(-a*12,a*a*13,o)}px,${-a*mix(26,95,o)}px) rotateX(${mix(64,0,o)}deg) rotateY(${k*e*-7}deg) rotate(${k*e*5}deg) scale(${mix(.86,1+(k?0:z*.14),o)})`;
+  m.style.transform=T;m.style.zIndex=10-a;m.style.filter=`brightness(${1-a*.16*o})`})};
+const tick=t=>{const y=scrollY;if(Math.abs(y-ly)>6){$('#hd').classList.toggle('up',(y>ly&&y>200)||(narrow.matches&&vis($('#names'))));ly=y}
+ pc=mix(pc,prog($('#cockpit')),still?1:.12);if(vis($('#cockpit')))layFan(pc);
+ if(vis($('#tuner')))drawT(t);
+ pa=mix(pa,prog($('#audiox')),still?1:.12);if(vis($('#audiox')))drawA(pa,still?0:t);
+ if(!still)sc.forEach((s,i)=>{if(!vis(s))return;const nx=sc[i+1],c=nx?cl(1-nx.getBoundingClientRect().top/innerHeight):0,me=cl(s.getBoundingClientRect().top/innerHeight),d=s.firstChild;
+  d.style.transform=`scale(${1-c*.1})`;d.style.opacity=1-c*.75;const im=d.querySelector('figure img');im.style.transform=im.parentNode.className?`rotate(${me*-28}deg) scale(${1-me*.35})`:`translateY(${-10*me}%)`});
+ if(narrow.matches&&y!=py&&vis($('#names'))){const L=innerHeight*.72;let b=0,bd=1e9;lis.forEach((l,i)=>{const r=l.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-L);if(d<bd){bd=d;b=i}});pick(b)}
+ py=y;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+</script>
+
+<script type="module">
+/* fita de metal em 3D; se falhar, fica a imagem */
+const cv=document.getElementById('gl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{
+const T=await import('/assets/three.module.min.js');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,60);
+/* estúdio de luz: painéis brancos e âmbar refletidos no metal */
+const E=new T.Scene(),box=(c,i,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
+E.background=new T.Color('#050506');
+box('#ffffff',9,7,1.6,-3,6,3);box('#dfe6ff',4,1.2,8,-7,1,2);box('#ff9a3d',14,8,1.1,3,-5,3);box('#ffb066',9,1,7,7,1,-2);box('#ffffff',3,3,3,2,3,8);box('#ff8a2a',7,6,2,-4,-3,-6);
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.025).texture;
+/* curva em N que se fecha por trás */
+const K=new T.CatmullRomCurve3([[-2.75,-1.15,.35],[-1.95,.35,.55],[-1.2,1.25,.3],[-.3,.45,.15],[.65,-.75,.2],[1.5,-1.25,.25],[2.55,-.55,.1],[2.75,.65,-.35],[1.75,1.2,-.75],[.5,.55,-.95],[-.9,-.45,-.9],[-2.1,-1.35,-.45]].map(p=>new T.Vector3(...p)),true,'centripetal');
+const N=420,W=.56,H=.028,P=[],I=[],U=[],Z=new T.Vector3(.18,.12,1).normalize(),NS=[];
+const prof=[],m=10;for(let j=0;j<=m;j++)prof.push([-1+2*j/m,1]);for(let j=0;j<=m;j++)prof.push([1-2*j/m,-1]);
+const q=prof.length;
+for(let i=0;i<=N;i++){const u=i/N,p=K.getPointAt(u%1),t=K.getTangentAt(u%1),w=Z.clone().addScaledVector(t,-Z.dot(t)).normalize().applyAxisAngle(t,.95*Math.sin(u*Math.PI*2+.5)+.4*Math.sin(u*Math.PI*4)),n=w.clone().cross(t).normalize();
+ for(const[a,b]of prof){const e=1-Math.pow(Math.abs(a),12);const v=p.clone().addScaledVector(w,a*W).addScaledVector(n,b*H*(.25+.75*e));P.push(v.x,v.y,v.z);const nn=n.clone().multiplyScalar(b).addScaledVector(w,Math.pow(Math.abs(a),9)*Math.sign(a)*.9).normalize();NS.push(nn.x,nn.y,nn.z);U.push(u)}}
+for(let i=0;i<N;i++)for(let j=0;j<q;j++){const a=i*q+j,b=i*q+(j+1)%q,c=a+q,d=b+q;I.push(a,c,b,b,c,d)}
+const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(P,3));G.setAttribute('normal',new T.Float32BufferAttribute(NS,3));G.setAttribute('au',new T.Float32BufferAttribute(U,1));G.setIndex(I);
+const un={uA:{value:0},uT:{value:0},uC:{value:.3}};
+const M=new T.MeshPhysicalMaterial({color:'#b9b7b4',metalness:1,roughness:.24,clearcoat:.35,clearcoatRoughness:.2});
+M.onBeforeCompile=s=>{Object.assign(s.uniforms,un);s.vertexShader='attribute float au;uniform float uA,uT,uC;\n'+s.vertexShader
+ .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>\nfloat d0=abs(fract(au-uC+.5)-.5);objectNormal=normalize(objectNormal+vec3(.7,.2,.4)*uA*exp(-d0*3.)*cos(d0*62.-uT*26.)*.55);`)
+ .replace('#include <begin_vertex>',`vec3 transformed=position+normalize(vec3(.35,1.,.5))*uA*exp(-d0*3.)*sin(d0*62.-uT*26.)*.2;`)};
+const X=new T.Mesh(G,M),g=new T.Group();g.add(X);S.add(g);
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const tall=w/h<1;C.position.z=tall?8.2/Math.max(.46,w/h)*.95:11.6;g.userData={x:tall?0:1.15,y:tall?C.position.z*.12:.86,r:tall?-.12:0}};size();addEventListener('resize',size);
+let mx=0,my=0,rx=0,ry=0,A=0,ts=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const pluck=u=>{un.uC.value=u;A=1;ts=performance.now();window.note?.([110,146.83,164.81,220,246.94][Math.floor(u*5)%5],.45)};
+const rc=new T.Raycaster();let dn;
+cv.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>30)return;const r=cv.getBoundingClientRect();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),C);const h=rc.intersectObject(X)[0];if(h)pluck(U[h.face.a])});
+document.getElementById('pl').onclick=()=>{const b=document.getElementById('snd');if(b.getAttribute('aria-pressed')!='true')b.click();pluck(Math.random())};
+const draw=t=>{const s=scrollY/innerHeight,o=g.userData;rx+=(my*.35-rx)*.05;ry+=(mx*.6-ry)*.05;
+ g.rotation.set(rx+s*.7,ry+Math.sin(t*.00028)*.22+s*1.1,o.r+s*-.25);g.position.set(o.x,o.y+s*1.2,s*2.2);
+ A*=.977;un.uA.value=still?0:A;un.uT.value=(t-ts)*.001;R.render(S,C)};
+if(still)draw(0);else{const loop=t=>{if(scrollY<innerHeight*1.05)draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+cv.classList.add('on');document.getElementById('fb').style.display='none';
+}catch(e){console.warn('3D indisponível',e);document.getElementById('pl').hidden=true}
+</script>
+</body></html>

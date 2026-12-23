@@ -18,10 +18,11 @@
   <link rel="icon" href="/assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css?v=1">
+  <link rel="stylesheet" href="/assets/premium.css?v=1">
 </head>
-<body style="margin:0">
+<body class="pg-plugins" style="margin:0">
 <div style="min-height:100vh;background:#0E0F11;color:#F3F1EC;font-family:Inter,system-ui,sans-serif">
 
   <header style="border-bottom:1px solid #222327">
@@ -49,7 +50,7 @@
       <p style="margin:0;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#B5B1A9;max-width:540px">Plugins de áudio para gravar, tocar e mixar, no Windows e no Mac. Comece pelo AMPRIFF, já em beta.</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap"><a class="bg" href="#ampriff">Conhecer o AMPRIFF</a><a class="bo" href="#linha">Ver próximos plugins</a></div>
     </div>
-    <div style="flex:1 1 460px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+    <div class="pilha" style="flex:1 1 460px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
       <img src="/ampriff/img/v07-hero.jpg" alt="AMPRIFF: tela do amplificador" style="grid-column:1 / span 2;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid #2A2B30">
       <img src="/ampriff/img/v07-pedais.jpg" alt="AMPRIFF: pedais" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid #2A2B30">
       <img src="/ampriff/img/v07-cab.jpg" alt="AMPRIFF: caixas e microfones" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid #2A2B30">
@@ -59,7 +60,7 @@
   <section id="ampriff" class="wrap" style="padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(48px,7vw,96px);border-top:1px solid #26282C;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center">
     <img src="/assets/ampriff_capa.jpg" alt="AMPRIFF" style="flex:1 1 520px;min-width:0;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid #5A4A36">
     <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
-      <span style="font:600 12px Inter,sans-serif;letter-spacing:5px;color:#E2B57E">DISPONÍVEL · EM BETA</span>
+      <span style="font:600 12px Inter,sans-serif;letter-spacing:5px;color:#E2B57E">Em beta</span>
       <h2 style="margin:0;font:700 clamp(32px,3.4vw,64px)/1 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">AMPRIFF</h2>
       <p style="margin:0;font-size:17px;line-height:1.7;color:#B5B1A9">Simulador de amp para guitarra, baixo e violão. Use como programa no Windows ou no Mac, ou como plugin na sua DAW.</p>
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;font-size:15px;color:#D6D2CA"><span>— 27 cabeçotes</span><span>— 41 capturas de amps reais</span><span>— 47 pedais</span><span>— 50 IRs NWD</span><span>— 72 presets</span><span>— VST3 e Audio Unit</span></div>
@@ -100,7 +101,8 @@
           b.addEventListener('click', function () {
             var f = b.getAttribute('data-f');
             chips.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-            cards.forEach(function (c) { c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none'; });
+            var troca = function () { cards.forEach(function (c) { c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none'; }); };
+            if (document.startViewTransition) document.startViewTransition(troca); else troca();
           });
         });
       })();
@@ -139,5 +141,6 @@
     </div>
   </footer>
 </div>
+<script src="/assets/premium.js?v=1"></script>
 </body>
 </html>
