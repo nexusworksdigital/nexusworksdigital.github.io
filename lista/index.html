@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Em breve – Lista de espera | Nexus Works Digital</title>
-  <meta name="description" content="Nexus Cockpit, AMPRIFF e as telas Nexus estão chegando. Entre na lista de espera, seja avisado primeiro e garanta um benefício exclusivo no lançamento.">
+  <meta name="description" content="Nexus Cockpit, NWD HAMPS, NWD FLUX e as telas Nexus estão chegando. Entre na lista de espera, seja avisado primeiro e garanta um benefício exclusivo no lançamento.">
   <link rel="canonical" href="https://nexusworksdigital.com.br/lista/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nexus Works Digital">
   <meta property="og:title" content="Em breve na Nexus – Lista de espera">
-  <meta property="og:description" content="Nexus Cockpit e AMPRIFF estão chegando. Entre na lista e garanta um benefício no lançamento.">
+  <meta property="og:description" content="Nexus Cockpit, NWD HAMPS e NWD FLUX estão chegando. Entre na lista e garanta um benefício no lançamento.">
   <meta property="og:url" content="https://nexusworksdigital.com.br/lista/">
   <meta property="og:image" content="https://nexusworksdigital.com.br/assets/compartilhar_cockpit.jpg">
   <meta property="og:locale" content="pt_BR">
@@ -91,7 +91,7 @@
         <legend style="font-size:14px;color:#C9C5BD;margin-bottom:10px;padding:0">O que te interessa?</legend>
         <div class="tl-opts">
           <label class="tl-opt"><input type="checkbox" name="interesse" value="cockpit"> Nexus Cockpit</label>
-          <label class="tl-opt"><input type="checkbox" name="interesse" value="ampriff"> AMPRIFF</label>
+          <label class="tl-opt"><input type="checkbox" name="interesse" value="ampriff"> NWD HAMPS (antigo AMPRIFF)</label>
           <label class="tl-opt"><input type="checkbox" name="interesse" value="telas"> Telas Nexus (ESP32)</label>
           <label class="tl-opt"><input type="checkbox" name="interesse" value="outros"> Outros apps Nexus</label>
         </div>
@@ -108,9 +108,9 @@
   <section class="wrap" style="padding-bottom:clamp(48px,6vw,88px)">
     <div class="tl-grid">
       <article class="tl-card"><img src="/assets/compartilhar_cockpit.jpg" alt="Nexus Cockpit no celular e no PC" loading="lazy"><div class="tl-body"><span class="tl-chip">ETS2 e ATS</span><h3>Nexus Cockpit</h3><p>O painel do seu caminhão no celular ou no PC, em tempo real: velocidade, giro, mapa, avisos, Button Box e dezenas de painéis.</p><a href="/nexus-cockpit/" style="font-size:15px">Conhecer o Nexus Cockpit</a></div></article>
-      <article class="tl-card"><img src="/assets/ampriff_capa.jpg" alt="AMPRIFF, simulador de amplificador" loading="lazy"><div class="tl-body"><span class="tl-chip">Guitarra, baixo e violão</span><h3>AMPRIFF</h3><p>Simulador de amplificador para tocar e gravar no PC ou no Mac, como programa ou plugin VST3 e AU na sua DAW.</p><a href="/ampriff/" style="font-size:15px">Conhecer o AMPRIFF</a></div></article>
+      <article class="tl-card"><img src="/hamps/img/compartilhar.jpg" alt="NWD HAMPS, simulador de amplificadores" loading="lazy"><div class="tl-body"><span class="tl-chip">Guitarra, baixo e violão</span><h3>NWD HAMPS</h3><p>Simulador de amplificadores para tocar e gravar no PC ou no Mac, como programa ou plugin VST3 e AU na sua DAW. O novo nome do AMPRIFF.</p><a href="/hamps/" style="font-size:15px">Conhecer o HAMPS</a></div></article>
     </div>
-    <div class="tl-more"><span>Também em breve:</span><a href="/telas/">Telas Nexus para o cockpit</a><a href="/nexus-drum-trigger/">Nexus MDK1</a><a href="/produtos.html">e mais</a></div>
+    <div class="tl-more"><span>Também em breve:</span><a href="/telas/">Telas Nexus para o cockpit</a><a href="/nexus-drum-trigger/">Nexus MDK1</a><a href="/flux/">NWD FLUX PRO STUDIO</a><a href="/produtos.html">e mais</a></div>
   </section>
 
   
@@ -130,10 +130,10 @@
   </footer>
 </div>
 <script>
-const outros = ["mdk1","tuner","drum-tuner","player","airshare","audiox"];
+const outros = ["mdk1","tuner","drum-tuner","player","airshare","audiox","flux"];
 const pedido = new URLSearchParams(location.search).get("p");
 if (pedido) {
-  const alvo = outros.includes(pedido) ? "outros" : pedido;
+  const alvo = outros.includes(pedido) ? "outros" : (pedido === "hamps" ? "ampriff" : pedido);
   const caixa = document.getElementById("form").querySelector(`input[name=interesse][value="${alvo}"]`);
   if (caixa) caixa.checked = true;
 }

@@ -2,12 +2,12 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nexus Works Digital – Apps e plugins para simulação, música e produtividade</title>
-  <meta name="description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Afinador Nexus, Nexus MDK1, AMPRIFF e mais.">
+  <meta name="description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Afinador Nexus, NWD HAMPS, NWD FLUX e mais.">
   <link rel="canonical" href="https://nexusworksdigital.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nexus Works Digital">
   <meta property="og:title" content="Nexus Works Digital – Apps e plugins para simulação, música e produtividade">
-  <meta property="og:description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Afinador Nexus, Nexus MDK1, AMPRIFF e mais.">
+  <meta property="og:description" content="Estúdio brasileiro independente de aplicativos e plugins de áudio para simulação, música e produtividade: Nexus Cockpit, Afinador Nexus, NWD HAMPS, NWD FLUX e mais.">
   <meta property="og:url" content="https://nexusworksdigital.com.br/">
   <meta property="og:image" content="https://nexusworksdigital.com.br/assets/compartilhar_site.jpg">
   <meta property="og:image:width" content="1200">
@@ -147,7 +147,7 @@ html.still .sc{position:relative}
 .stg p{margin-top:18px;max-width:none;min-height:3.2em}.stg p b{color:#141414;font-weight:600}
 @media(max-width:860px){.rk{grid-template-columns:minmax(0,1fr)}.stg{order:-1;top:0;z-index:2;background:var(--metal);margin:0 calc(var(--g)*-1);padding:12px var(--g) 8px}.stg p{margin-top:12px;font-size:16px}}
 </style>
-<section id="plugins"><div class="hd"><h2>Som de estúdio, feito no Brasil</h2><div><p>Plugins VST3 e AU para gravar, tocar e mixar. O AMPRIFF já está em beta.</p><a class="ln" href="/plugins/">Ver todos os plugins</a></div></div>
+<section id="plugins"><div class="hd"><h2>Som de estúdio, feito no Brasil</h2><div><p>Plugins VST3 e AU para mixar e masterizar, com lançamento pelo NWD Center.</p><a class="ln" href="/plugins/">Ver todos os plugins</a></div></div>
 <div class="rk"><ul id="names"></ul><div class="stg"><figure id="fig"></figure><p id="cap"></p></div></div></section>
 
 <style>
@@ -182,12 +182,14 @@ $('#fan').innerHTML=[0,1,2,3,4,5,6].map(i=>`<img src="/assets/home/p${i}.webp" a
 $('#stack').innerHTML=[
  ['mdk1','#5A3200','Nexus MDK1','Bateria acústica com microfone e trigger, ou eletrônica de 16 canais. Com mixer e gravação.','nexus-drum-trigger','','Tela do módulo de bateria MDK1','20%'],
  ['drum','#7A2A05','Afinador Nexus: Bateria','Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.','nexus-drum-tuner','','Bateria ao lado do app Afinador Nexus: Bateria','86%'],
+ ['hamps','#3A2412','NWD HAMPS','Simulador de amplificadores para guitarra, baixo e violão: 27 cabeçotes, 41 capturas de amps reais, pedaleira e rack de estúdio. Programa e plugin.','hamps','','Tela do NWD HAMPS com cabeçote e caixa','0%'],
+ ['flux','#141B4A','NWD FLUX','Editor de vídeo profissional: timeline multifaixa, correção de cor, áudio e exportação, acelerado pela placa de vídeo.','flux','','Tela de edição do NWD FLUX PRO STUDIO','0%'],
  ['player','#2A0F5E','Nexus Player','Música e vídeo direto no navegador, com equalizador de 5 bandas, biblioteca e favoritos.','nexus-player','ic','Ícone do Nexus Player','50%'],
  ['air','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi. Sem cabo e sem limite de tamanho.','nexus-airshare','','Tela do Nexus AirShare','0%']
 ].map(([i,c,h,p,u,k,a,x])=>`<section class="sc" style="--c:${c};--x:${x}"><div><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure class="${k}"><img src="/assets/home/${i}.webp" alt="${a}"></figure></div></section>`).join('');
 
 /* ---------- plugins ---------- */
-const PL=[['AMPRIFF','ampriff','Simulador de amp para guitarra, baixo e violão, com 27 cabeçotes e 47 pedais. Em beta.'],['NWD X-Strip','xstrip','Console analógico híbrido: pré com 4 circuitos, gate, EQ, compressor e fader.'],['NWD Channel','channel','Channel strip analógico: pré, HPF, EQ de 4 bandas e compressor.'],['NEQ1','neq1','Equalizador analógico com válvula, transistor e fita.'],['NEQ2','neq2','Equalizador digital paramétrico, dinâmico e de fase linear.'],['ALI-COMP','alicomp','Compressor com quatro modos: Comp, Limit, Bus e Vintage.'],['NWD ChronoBus','chronobus','Cola de bus com VU, ataque, release automático e caráter.'],['Hard Voice','hardvoice','Voz pronta: EQ, compressão, de-esser, afinação, reverb e delay.'],['NWD Verb','verb','Reverb com oito tipos, de sala a shimmer.'],['NWD Delay','delay','Delay híbrido: digital, fita, analógico, lo-fi e reverso.'],['NWD AutoMix','nautomix','Uma instância por faixa e uma no master: a mix se equilibra sozinha.'],['NWD MasterPro','masterpro','Master completo: EQ, dinâmica, saturação, estéreo e limiter.'],['NWD Trim','trim','Ganho, largura, polaridade e mono.']];
+const PL=[['NWD X-Strip','xstrip','Console analógico híbrido: pré com 4 circuitos, gate, EQ, compressor e fader.'],['NWD Channel','channel','Channel strip analógico: pré, HPF, EQ de 4 bandas e compressor.'],['NEQ1','neq1','Equalizador analógico com válvula, transistor e fita.'],['NEQ2','neq2','Equalizador digital paramétrico, dinâmico e de fase linear.'],['ALI-COMP','alicomp','Compressor com quatro modos: Comp, Limit, Bus e Vintage.'],['NWD ChronoBus','chronobus','Cola de bus com VU, ataque, release automático e caráter.'],['Hard Voice','hardvoice','Voz pronta: EQ, compressão, de-esser, afinação, reverb e delay.'],['NWD Verb','verb','Reverb com oito tipos, de sala a shimmer.'],['NWD Delay','delay','Delay híbrido: digital, fita, analógico, lo-fi e reverso.'],['NWD AutoMix','nautomix','Uma instância por faixa e uma no master: a mix se equilibra sozinha.'],['NWD MasterPro','masterpro','Master completo: EQ, dinâmica, saturação, estéreo e limiter.'],['NWD Trim','trim','Ganho, largura, polaridade e mono.']];
 $('#names').innerHTML=PL.map(p=>`<li><button>${p[0]}</button></li>`).join('');
 const lis=[...$('#names').children];let cur=-1;
 const pick=i=>{if(i==cur)return;cur=i;lis.forEach((l,k)=>l.classList.toggle('a',k==i));
