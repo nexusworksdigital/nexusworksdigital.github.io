@@ -193,7 +193,7 @@ const PL=[["NWD X-Strip", "x-strip", "Console analógico híbrido em formato de 
 $('#names').innerHTML=PL.map(p=>`<li><button>${p[0]}</button></li>`).join('');
 const lis=[...$('#names').children];let cur=-1;
 const pick=i=>{if(i==cur)return;cur=i;lis.forEach((l,k)=>l.classList.toggle('a',k==i));
- const m=new Image;m.src=`/assets/home/${PL[i][1]}.webp`;m.alt='Tela do '+PL[i][0];m.className='n';const f=$('#fig');f.append(m);while(f.children.length>3)f.firstChild.remove();
+ const m=new Image;m.src=`/assets/home/${PL[i][1]}.webp?v=3`;m.alt='Tela do '+PL[i][0];m.className='n';const f=$('#fig');f.append(m);while(f.children.length>3)f.firstChild.remove();
  $('#cap').innerHTML=`<b>${PL[i][0]}</b> ${PL[i][2]}`};
 lis.forEach((l,i)=>{const b=l.firstChild;b.onclick=b.onfocus=()=>pick(i);b.onpointerenter=e=>e.pointerType=='mouse'&&pick(i)});pick(0);
 const narrow=matchMedia('(max-width:860px)');
