@@ -768,20 +768,43 @@ function yin(x, sr, fMin, Wset){
   const tauMax = Math.min(x.length - W - 2, Math.floor(sr / fMin));
   const tauMin = Math.max(2, Math.floor(sr / 1400));
   const d = yinD; d[0] = 1; let run = 0;
-  // calcula d[] só até achar o primeiro vale abaixo de 0,15 (+1 ponto para a
-  // interpolação): o resultado é o mesmo e as notas agudas ficam bem mais leves
-  let tau = -1;
+  const dAt = t => { let s = 0; for (let i = 0; i < W; i++) { const v = x[i] - x[i + t]; s += v * v; } run += s; return run ? s * t / run : 1; };
+  // acha o primeiro ponto abaixo de 0,15 e segue até o fundo do vale (12% adiante).
+  // Antes parava na primeira ondulação: com ruído, as cordas graves liam para cima.
+  let first = -1, end = tauMax, last = 0;
   for (let t = 1; t <= tauMax; t++) {
-    let s = 0;
-    for (let i = 0; i < W; i++) { const v = x[i] - x[i + t]; s += v * v; }
-    run += s; d[t] = run ? s * t / run : 1;
-    if (tau < 0 && t > tauMin && d[t - 1] < 0.15 && d[t] >= d[t - 1]) { tau = t - 1; break; }
+    d[t] = dAt(t); last = t;
+    if (first < 0 && t > tauMin && d[t] < 0.15) { first = t; end = Math.min(tauMax, Math.floor(t * 1.12) + 2); }
+    if (first > 0 && t >= end) break;
   }
-  if (tau < 0) { for (let t = tauMin; t <= tauMax; t++) if (d[t] < 0.15) { while (t + 1 <= tauMax && d[t + 1] < d[t]) t++; tau = t; break; } }
-  if (tau < 0) return null;
+  if (first < 0) return null;
+  let tau = first;
+  for (let t = first + 1; t <= last; t++) if (d[t] < d[tau]) tau = t;
+  if (tau === last && tau < tauMax) d[tau + 1] = dAt(tau + 1);   // ponto extra para a interpolação
   let bt = tau;
   if (tau > 1 && tau < tauMax) { const a = d[tau-1], b = d[tau], c = d[tau+1], den = a - 2*b + c; if (den) bt = tau + (a - c) / (2 * den); }
   return { f: sr / bt, clarity: 1 - d[tau] };
+}
+// Confere a nota em vários ciclos da corda de uma vez (o atraso de k períodos
+// que cabe em metade do buffer): o erro de leitura cai na proporção de k.
+// Se o resultado fugir mais de 20 cents da primeira leitura, vale a primeira.
+function refinePitch(x, sr, f0){
+  const n = x.length, T = sr / f0, k = Math.max(1, Math.floor(n * 0.5 / T));
+  if (k < 2) return f0;
+  const c = Math.round(k * T), span = Math.max(2, Math.round(0.02 * k * T));
+  const lo = Math.max(1, c - span), hi = Math.min(n - 64, c + span);
+  if (hi - lo < 2) return f0;
+  let best = lo, bestV = Infinity; const vals = new Float64Array(hi - lo + 1);
+  for (let t = lo; t <= hi; t++) {
+    let s = 0; const m = n - t;
+    for (let i = 0; i < m; i++) { const v = x[i] - x[i + t]; s += v * v; }
+    const val = s / m; vals[t - lo] = val;
+    if (val < bestV) { bestV = val; best = t; }
+  }
+  let bt = best;
+  if (best > lo && best < hi) { const a = vals[best - lo - 1], b = vals[best - lo], cc = vals[best - lo + 1], den = a - 2*b + cc; if (den) bt = best + (a - cc) / (2 * den); }
+  const f = sr * k / bt;
+  return Math.abs(1200 * Math.log2(f / f0)) > 20 ? f0 : f;
 }
 
 // ---------- Microfone sempre ativo ----------
@@ -1151,7 +1174,7 @@ function detect(){
   const W = Math.min(buf.length - tauMax - 2, Math.max(1536, 2 * tauMax));
   const r = yin(buf.subarray(buf.length - (W + tauMax + 2)), sr, fMin, W);
   if (!r || r.clarity < clarityOf(S.sensLvl) || r.f < fMin || r.f > 1400) return null;
-  return r.f;
+  return refinePitch(buf, sr, r.f);
 }
 function resolve(f){
   const m = f2m(f);
@@ -1802,7 +1825,7 @@ window.nexusBack = () => {
 };
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !/NexusTunerApp/.test(navigator.userAgent))
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-window.__nexus = { S, go, yinTest:(x, sr, fMin) => { yinD = new Float32Array(x.length / 2); return yin(x, sr, fMin); } };
+window.__nexus = { S, go, yinTest:(x, sr, fMin) => { yinD = new Float32Array(x.length / 2); return yin(x, sr, fMin); }, refineTest:(x, sr, f0) => refinePitch(x, sr, f0) };
 })();
 </script>
 </body>

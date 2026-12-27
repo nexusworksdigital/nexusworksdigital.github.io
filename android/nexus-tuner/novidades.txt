@@ -1,3 +1,5 @@
+Afinador mais preciso em lugares com barulho, principalmente nas cordas graves e no baixo
+Ponteiro mais estável
 Nexus Tuner Pro: cavaquinho, violão 7 cordas, viola caipira, ukulele, bandolim, banjo e violino
 Modo estrobo para afinação de precisão
 Treino de andamento no metrônomo (o BPM sobe sozinho)
