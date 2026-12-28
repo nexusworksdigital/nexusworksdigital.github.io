@@ -166,6 +166,45 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--amb)}foot
 </style>
 <section id="fim"><h2>Seja o primeiro a testar</h2><div class="cta"><a class="btn" href="/lista/">Entrar na lista de espera</a><a class="btn q" href="/suporte.html">Falar com a gente</a></div>
 <footer><span>© 2026 Nexus Works Digital. Estúdio independente, Brasil.</span><a href="/suporte.html">Suporte</a><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Política de privacidade</a><a href="/excluir-conta.html">Excluir conta</a></footer></section>
+<style>
+/* entrada suave dos blocos */
+html:not(.still) .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}html:not(.still) .rv.in{opacity:1;transform:none}
+/* ---------- celular: desenho próprio ---------- */
+@media(max-width:860px){
+#hero h1{font-size:clamp(46px,13.4vw,84px)}
+#hero .cta .btn{flex:1}
+#cockpit{height:165vh}
+#cockpit h2{font-size:clamp(46px,13.4vw,84px)}
+#cockpit .tx{top:clamp(72px,10vh,104px);gap:12px}
+#fan{top:67%}#fan img{width:88vw}
+.duo h2,.bd h2{font-size:clamp(42px,11.6vw,72px);line-height:.98}
+.duo p,.bd p{font-size:17px}
+#tuner{padding-top:64px}
+#dial{height:330px}
+#read strong{font-size:148px}
+/* foto grande de ponta a ponta, que se dissolve na cor do produto; título por cima */
+#drum,.bd,.bd:nth-child(even){display:flex;flex-direction:column;gap:0;padding:0 0 56px;height:auto;position:relative;align-items:stretch}
+#drum{background:linear-gradient(#5E2004,#2A0D02)}
+.bd{background:radial-gradient(120% 60% at 50% 38%,var(--c),color-mix(in srgb,var(--c) 45%,#08080a))}
+#drum figure,.bd figure,.bd:nth-child(even) figure{order:-1;flex:none;width:100%;height:auto;margin:0;aspect-ratio:1/1;max-height:70vh;border-radius:0;-webkit-mask:linear-gradient(#000 48%,#0000 94%);mask:linear-gradient(#000 48%,#0000 94%)}
+.bd figure img{height:112%;object-position:var(--mx,50%) 0}
+#drum figure img{object-position:84% 50%}
+#drum .hd,.bd .w,.bd:nth-child(even) .w{position:relative;padding:0 var(--g);margin-top:-72px}
+#drum .ln,.bd .ln,#tuner .ln,#cockpit .ln,#plugins .ln{display:inline-flex;align-items:center;min-height:50px;margin-top:14px;padding:0 24px;border-radius:999px;background:#ffffff1f;text-decoration:none;font-weight:600;font-size:16px}
+#plugins .ln{background:#141414;color:#fff}
+#drum .ln:active,.bd .ln:active,#tuner .ln:active{background:#ffffff3d}
+/* plugins: foto quadrada grande */
+#plugins{padding-top:64px;padding-bottom:64px}
+#plugins h2{font-size:clamp(42px,11.6vw,72px)}
+.stg figure{aspect-ratio:1/1;border-radius:22px;touch-action:pan-y}
+.stg p{min-height:3.4em;font-size:17px}.stg p b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.3}
+#mais{padding-top:64px}#mais h2{font-size:clamp(38px,10vw,60px)}
+.gr a{border-radius:18px}.gr .f{aspect-ratio:1/1}.gr .f.ic img{width:62%}
+#fim h2{font-size:clamp(50px,14vw,96px)}#fim .cta .btn{width:100%}
+}
+@media(max-width:860px) and (max-height:740px){#fan{top:75%}}
+@media(min-width:600px) and (max-width:860px){#drum figure,.bd figure,.bd:nth-child(even) figure{aspect-ratio:16/11}.stg figure{aspect-ratio:16/10}#fim .cta .btn{width:auto}#hero .cta .btn{flex:none}}
+</style>
 </main>
 
 <script>
@@ -188,15 +227,15 @@ addEventListener('nexus-som',e=>{if(e.detail!=on)setSnd(e.detail)});
 /* ---------- conteúdo repetido ---------- */
 $('#fan').innerHTML=[0,1,2,3,4,5,6].map(i=>`<img src="/assets/home/p${i}.webp" alt="${i==3?'Painéis do Nexus Cockpit':''}">`).join('');
 $('#stack').innerHTML=[
- ['hamps','#3A2412','NWD HAMPS','Simulador de amplificadores para guitarra, baixo e violão: 27 cabeçotes, 41 capturas de amps reais, pedaleira e rack de estúdio. Programa e plugin.','hamps','','Tela do NWD HAMPS com cabeçote e caixa','0%'],
- ['flux','#141B4A','NWD FLUX','Editor de vídeo profissional: timeline multifaixa, correção de cor, áudio e exportação, acelerado pela placa de vídeo.','flux','','Tela de edição do NWD FLUX PRO STUDIO','0%'],
- ['auvora','#2A2218','NWD AUVORA','Estúdio de áudio para gravar, mixar e masterizar, com 14 plugins próprios e suporte a VST3 e AU.','auvora','fit','Telas do NWD AUVORA: linha do tempo, mixer e compressor','50%']
-].map(([i,c,h,p,u,k,a,x])=>`<section class="bd" style="--c:${c};--x:${x}"><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure><img src="/assets/home/${i}.webp" alt="${a}" loading="lazy"></figure></section>`).join('');
+ ['hamps','#3A2412','NWD HAMPS','Simulador de amplificadores para guitarra, baixo e violão: 27 cabeçotes, 41 capturas de amps reais, pedaleira e rack de estúdio. Programa e plugin.','hamps','','Tela do NWD HAMPS com cabeçote e caixa','0%','50%'],
+ ['flux','#141B4A','NWD FLUX','Editor de vídeo profissional: timeline multifaixa, correção de cor, áudio e exportação, acelerado pela placa de vídeo.','flux','','Tela de edição do NWD FLUX PRO STUDIO','0%','52%'],
+ ['auvora','#2A2218','NWD AUVORA','Estúdio de áudio para gravar, mixar e masterizar, com 14 plugins próprios e suporte a VST3 e AU.','auvora','fit','Telas do NWD AUVORA: linha do tempo, mixer e compressor','50%','82%']
+].map(([i,c,h,p,u,k,a,x,mx])=>`<section class="bd" style="--c:${c};--x:${x};--mx:${mx}"><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure><img src="/assets/home/${i}.webp" alt="${a}" loading="lazy"></figure></section>`).join('');
 $('#gr').innerHTML=[
  ['/assets/home/air.webp','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi, sem cabo.','nexus-airshare','','0%'],
  ['/assets/home/player.webp','#2A0F5E','Nexus Player','Música e vídeo no navegador, com equalizador e favoritos.','nexus-player','ic','50%'],
  ['/assets/home/mdk1.webp','#5A3200','Nexus MDK1','Bateria acústica com trigger ou eletrônica de 16 canais, com mixer.','nexus-drum-trigger','','50%'],
- ['/audiox/img/capa.jpg','#04151C','AUDIOX','Separa vocais, bateria, baixo e outros com IA, no seu aparelho.','audiox','','50%']
+ ['/audiox/img/capa.jpg','#04151C','AUDIOX','Separa vocais, bateria, baixo e outros com IA, no seu aparelho.','audiox','','0%']
 ].map(([i,c,h,p,u,k,x])=>`<a href="/${u}/" style="--c:${c};--x:${x}"><div class="f ${k}"><img src="${i}" alt="" loading="lazy"></div><h3>${h}</h3><p>${p}</p></a>`).join('');
 
 /* ---------- plugins ---------- */
@@ -204,10 +243,17 @@ const PL=[["NWD X-Strip", "x-strip", "Console analógico híbrido em formato de 
 $('#names').innerHTML=PL.map(p=>`<li><button>${p[0]}</button></li>`).join('');
 const lis=[...$('#names').children];let cur=-1;
 const pick=i=>{if(i==cur)return;cur=i;lis.forEach((l,k)=>l.classList.toggle('a',k==i));
- const m=new Image;m.src=`/assets/home/${PL[i][1]}.webp?v=3`;m.alt='Tela do '+PL[i][0];m.className='n';const f=$('#fig');f.append(m);while(f.children.length>3)f.firstChild.remove();
+ const m=new Image;m.src=`/assets/home/${PL[i][1]}.webp?v=4`;m.alt='Tela do '+PL[i][0];m.className='n';const f=$('#fig');f.append(m);while(f.children.length>3)f.firstChild.remove();
  $('#cap').innerHTML=`<b>${PL[i][0]}</b> ${PL[i][2]}`};
 lis.forEach((l,i)=>{const b=l.firstChild;b.onclick=b.onfocus=()=>pick(i);b.onpointerenter=e=>e.pointerType=='mouse'&&pick(i)});pick(0);
 const narrow=matchMedia('(max-width:860px)');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.duo .hd,.bd .w,#plugins .hd,.stg,#mais h2,#gr a,#fim h2').forEach(e=>{e.classList.add('rv');io.observe(e)});
+let auto=!still,fx=null;const go=i=>{i=(i+PL.length)%PL.length;pick(i);if(narrow.matches){const l=lis[i],u=$('#names');u.scrollTo({left:l.offsetLeft-u.offsetLeft-(u.clientWidth-l.offsetWidth)/2,behavior:still?'auto':'smooth'})}};
+$('#names').addEventListener('pointerdown',()=>auto=false);$('#names').addEventListener('pointerover',()=>auto=false);$('#names').addEventListener('focusin',()=>auto=false);
+$('#fig').addEventListener('touchstart',e=>{auto=false;fx=e.touches[0].clientX},{passive:true});
+$('#fig').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-fx;if(Math.abs(d)>40)go(cur+(d<0?1:-1))});
+setInterval(()=>{const q=$('#fig').getBoundingClientRect();if(auto&&!document.hidden&&q.top<innerHeight*.7&&q.bottom>innerHeight*.3)go(cur+1)},2800);
 
 /* ---------- canvas ---------- */
 const fit=c=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!=(w*d|0)||c.height!=(h*d|0)){c.width=w*d;c.height=h*d}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]};
@@ -229,7 +275,7 @@ const fan=[...$('#fan').children],bd=[...document.querySelectorAll('.bd img')];l
 const prog=e=>{const r=e.getBoundingClientRect();return still?1:cl(-r.top/Math.max(1,r.height-innerHeight))},vis=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
 const layFan=p=>{const o=ss(0,.62,p),z=ss(.7,1,p),tall=narrow.matches;$('#cockpit .in').style.setProperty('--o',.2+o*.55);
  fan.forEach((m,i)=>{const k=i-3,a=Math.abs(k),e=o*(1-z*.12);let T;
-  if(tall)T=`translate(-50%,-50%) translate3d(${k*e*5}vw,${k*e*8.2}vh,${-a*70*o}px) rotateX(${mix(62,k*-5,o)}deg) rotate(${k*e*-2.4}deg) scale(${mix(.9,1+(k?0:z*.1),o)})`;
+  if(tall)T=`translate(-50%,-50%) translate3d(${k*e*5}vw,${mix(-9,k*e*6.4,o)}vh,${-a*70*o}px) rotateX(${mix(52,k*-5,o)}deg) rotate(${k*e*-2.4}deg) scale(${mix(.98,1+(k?0:z*.08),o)})`;
   else T=`translate(-50%,-50%) translate3d(${k*e*13.5}vw,${mix(-a*12,a*a*13,o)}px,${-a*mix(26,95,o)}px) rotateX(${mix(64,0,o)}deg) rotateY(${k*e*-7}deg) rotate(${k*e*5}deg) scale(${mix(.86,1+(k?0:z*.14),o)})`;
   m.style.transform=T;m.style.zIndex=10-a;m.style.filter=`brightness(${1-a*.16*o})`})};
 const tick=t=>{const y=scrollY;if(Math.abs(y-ly)>6){$('#hd').classList.toggle('up',y>ly&&y>200);ly=y}
