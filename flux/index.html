@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NWD FLUX PRO STUDIO – Editor de vídeo profissional | Nexus Works Digital</title>
-  <meta name="description" content="Editor de vídeo profissional da Nexus Works Digital: timeline multifaixa, correção de cor, áudio e exportação em H.264, HEVC e ProRes, acelerado pela placa de vídeo. Para Windows.">
+  <title>NWD FLUX PRO STUDIO – Editor de vídeo para PC, Mac e celular | Nexus Works Digital</title>
+  <meta name="description" content="Editor de vídeo da Nexus Works Digital em duas versões: programa para PC e Mac e aplicativo para celular e tablet. Edição multifaixa, cor, áudio, modelos automáticos e LUTs.">
   <link rel="canonical" href="https://nexusworksdigital.com.br/flux/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nexus Works Digital">
-  <meta property="og:title" content="NWD FLUX PRO STUDIO – Editor de vídeo profissional | Nexus Works Digital">
-  <meta property="og:description" content="Editor de vídeo profissional da Nexus Works Digital: timeline multifaixa, correção de cor, áudio e exportação em H.264, HEVC e ProRes, acelerado pela placa de vídeo. Para Windows.">
+  <meta property="og:title" content="NWD FLUX PRO STUDIO – Editor de vídeo para PC, Mac e celular | Nexus Works Digital">
+  <meta property="og:description" content="Editor de vídeo da Nexus Works Digital em duas versões: programa para PC e Mac e aplicativo para celular e tablet. Edição multifaixa, cor, áudio, modelos automáticos e LUTs.">
   <meta property="og:url" content="https://nexusworksdigital.com.br/flux/">
-  <meta property="og:image" content="https://nexusworksdigital.com.br/flux/img/compartilhar.jpg">
+  <meta property="og:image" content="https://nexusworksdigital.com.br/flux/img/compartilhar-2.jpg">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0E0F11">
@@ -20,6 +20,54 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@600;700&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css?v=1">
+  <style>
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    .fx h1,.fx h2,.fx h3,.fx p,.fx figure,.fx ul{margin:0}
+    .fx h2{font:700 clamp(28px,3.4vw,64px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;color:#F3F1EC;text-wrap:balance}
+    .fx h3{font:700 clamp(18px,1.4vw,22px)/1.25 'Inter Tight',sans-serif;color:#F3F1EC}
+    .sub{font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:#B5B1A9;max-width:640px}
+    .st{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#E2B57E}
+    .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#E2B57E}
+    /* duas telas: o computador atrás, o celular na frente */
+    .duo{position:relative;flex:1 1 560px;min-width:0;padding:0 7% 9% 0}
+    .duo .pcimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid #2E2A24;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+    .cel{border-radius:clamp(16px,2.2vw,30px);border:clamp(3px,.45vw,6px) solid #26272C;background:#0A0D14;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+    .cel img{display:block;width:100%;height:auto}
+    .duo .cel{position:absolute;right:0;bottom:0;width:25%}
+    /* as duas versões, lado a lado */
+    .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+    .v{display:flex;flex-direction:column;background:#141518;border:1px solid #232428;border-radius:18px;overflow:hidden;color:#F3F1EC;text-decoration:none;transition:border-color .2s}
+    .v:hover{border-color:#E2B57E;color:#F3F1EC}
+    .v .im{height:clamp(200px,23vw,360px);background:linear-gradient(150deg,#1C1915,#101114);display:flex;justify-content:center;gap:14px;overflow:hidden;padding:clamp(20px,2.4vw,36px) clamp(20px,2.4vw,36px) 0}
+    .v .im>img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:10px 10px 0 0;border:1px solid #2E2A24;border-bottom:0}
+    .v .im .cel{width:clamp(120px,13vw,200px);border-bottom:0;border-radius:20px 20px 0 0;flex:none;align-self:flex-start}
+    .v .im .cel+.cel{margin-top:34px}
+    .v .tx{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,2.2vw,32px)}
+    .v .tx b{font:700 clamp(22px,2.1vw,34px)/1.1 'Inter Tight',sans-serif;letter-spacing:-.01em}
+    .v .tx p{font-size:15px;line-height:1.6;color:#A7A39B}
+    .v .ir{margin-top:4px;color:#E2B57E;font-weight:600;font-size:15px}
+    .rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:clamp(14px,1.4vw,20px)}
+    .rec>div{display:flex;flex-direction:column;gap:10px;padding:clamp(20px,1.9vw,28px);background:#141518;border:1px solid #232428;border-radius:14px}
+    .rec p{font-size:15px;line-height:1.6;color:#A7A39B}
+    .tel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:clamp(16px,1.6vw,24px)}
+    .tel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid #2A2B30;display:block}
+    .fx figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#A7A39B}
+    .fila{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}
+    .fila .cel{border-radius:clamp(18px,1.9vw,30px)}
+    .sec{display:flex;flex-direction:column;gap:clamp(28px,3vw,40px);padding-top:clamp(56px,8vw,104px)}
+    .tit{display:flex;flex-direction:column;gap:18px}
+    .on2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,80px);border-top:1px solid #26282C}
+    .on2>div{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid #26282C}
+    .on2 p{font-size:15px;color:#A7A39B;margin-top:4px}
+    @media (max-width:820px){
+      .vs,.on2{grid-template-columns:minmax(0,1fr)}
+      .v .im{height:230px}.v .im .cel{width:132px}
+      .fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(20px,5vw,112px));padding:0 clamp(20px,5vw,112px) 8px;scrollbar-width:none}
+      .fila figure{flex:0 0 62%;max-width:260px;scroll-snap-align:center}
+      .duo{flex-basis:100%;padding-bottom:16%}.duo .cel{width:30%}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
 </head>
 <body style="margin:0">
 <div style="min-height:100vh;background:#0E0F11;color:#F3F1EC;font-family:Inter,system-ui,sans-serif">
@@ -46,108 +94,78 @@
     <nav aria-label="Caminho" style="display:flex;gap:10px;font-size:14px;color:#8B877F"><a href="/produtos.html" style="color:#A7A39B;text-decoration:none">Produtos</a><span aria-hidden="true">/</span><span style="color:#E2B57E">FLUX</span></nav>
   </section>
 
-  <section class="wrap" style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(48px,7vw,96px)">
-    <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+  <div class="fx">
+  <section class="wrap" style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,6vw,80px)">
+    <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px">
       <div style="display:flex;align-items:center;gap:16px">
         <div style="width:64px;height:64px;border-radius:16px;border:1px solid #33343A;background:#141518;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0"><img src="/flux/img/icone.png" alt="" style="max-width:92%;max-height:92%;object-fit:contain"></div>
-        <p class="eb" style="margin:0">Vídeo · Windows</p>
+        <p class="eb" style="margin:0">Editor de vídeo</p>
       </div>
-      <h1 style="margin:0;font:700 clamp(40px,5.4vw,104px)/0.98 'Inter Tight',sans-serif;letter-spacing:-0.03em;color:#F3F1EC">NWD <span style="color:#E8BE8A">FLUX</span></h1>
-      <p style="margin:0;font:600 clamp(22px,2vw,32px)/1.25 'Inter Tight',sans-serif;color:#D6D2CA">Edição de vídeo profissional, num programa só.</p>
-      <p style="margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.7;color:#B5B1A9;max-width:620px">Edição multifaixa, correção de cor, áudio e exportação, com motor próprio acelerado pela placa de vídeo. Em beta fechado, com lançamento público em breve.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-size:13px;color:#D6D2CA;border:1px solid #33343A;border-radius:999px;padding:7px 14px">Timeline multifaixa</span><span style="font-size:13px;color:#D6D2CA;border:1px solid #33343A;border-radius:999px;padding:7px 14px">Página de Cor</span><span style="font-size:13px;color:#D6D2CA;border:1px solid #33343A;border-radius:999px;padding:7px 14px">Mixer de áudio</span><span style="font-size:13px;color:#D6D2CA;border:1px solid #33343A;border-radius:999px;padding:7px 14px">121 efeitos sonoros</span><span style="font-size:13px;color:#D6D2CA;border:1px solid #33343A;border-radius:999px;padding:7px 14px">H.264 · HEVC · ProRes</span></div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="bg" href="/lista/?p=flux">Em breve · Entrar na lista</a><a class="bo" href="#recursos">Ver recursos</a></div>
+      <h1 style="font:700 clamp(40px,5.4vw,104px)/0.98 'Inter Tight',sans-serif;letter-spacing:-0.03em;color:#F3F1EC">NWD <span style="color:#E8BE8A">FLUX</span></h1>
+      <p style="font:600 clamp(22px,2vw,32px)/1.25 'Inter Tight',sans-serif;color:#D6D2CA;text-wrap:balance">No computador para produzir. No celular para criar na hora.</p>
+      <p class="sub">Um editor de vídeo em duas versões: o programa completo para PC e Mac, e o aplicativo para celular e tablet.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="bg" href="#pc">Ver a versão PC e Mac</a><a class="bo" href="#celular">Ver a versão celular</a></div>
     </div>
-    <div style="flex:1 1 560px;min-width:0"><img src="/flux/img/hero.jpg" alt="FLUX" style="display:block;width:100%;height:auto;border-radius:18px;border:1px solid #2E2A24;box-shadow:0 40px 90px rgba(0,0,0,0.5)"></div>
+    <div class="duo"><img class="pcimg" src="/flux/img/edicao.jpg" alt="NWD FLUX no computador, na página de edição"><div class="cel"><img src="/flux/img/m-editor.jpg" alt="FLUX MOBILE no celular, com a linha do tempo aberta"></div></div>
   </section>
 
-  <section id="recursos" class="wrap" style="padding-top:clamp(56px,8vw,104px);border-top:1px solid #26282C;display:flex;flex-direction:column;gap:clamp(28px,3vw,40px)">
-    <div style="display:flex;flex-direction:column;gap:20px"><p class="eb">Recursos</p><h2 style="margin:0;font:700 clamp(28px,3.4vw,64px)/1.05 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">O que ele faz.</h2></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:clamp(14px,1.4vw,20px)">
-      <div style="display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,30px);background:#141518;border:1px solid #232428;border-radius:14px">
-        <span style="font:600 13px Inter,sans-serif;letter-spacing:3px;color:#E2B57E">01</span>
-        <h3 style="margin:0;font:700 clamp(18px,1.4vw,22px) 'Inter Tight',sans-serif;color:#F3F1EC">Timeline multifaixa</h3>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Vídeo e áudio vinculados, fades arrastáveis, títulos, motions e gravação de narração.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,30px);background:#141518;border:1px solid #232428;border-radius:14px">
-        <span style="font:600 13px Inter,sans-serif;letter-spacing:3px;color:#E2B57E">02</span>
-        <h3 style="margin:0;font:700 clamp(18px,1.4vw,22px) 'Inter Tight',sans-serif;color:#F3F1EC">Página de Cor</h3>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Rodas de cor (Lift, Gamma, Gain e Offset), curvas, qualificador, LUTs e scopes em tempo real.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,30px);background:#141518;border:1px solid #232428;border-radius:14px">
-        <span style="font:600 13px Inter,sans-serif;letter-spacing:3px;color:#E2B57E">03</span>
-        <h3 style="margin:0;font:700 clamp(18px,1.4vw,22px) 'Inter Tight',sans-serif;color:#F3F1EC">Áudio completo</h3>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Mixer com inserts, 7 plugins de áudio NWD e o NWD SFX Pack, com 121 efeitos sonoros, incluso.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,30px);background:#141518;border:1px solid #232428;border-radius:14px">
-        <span style="font:600 13px Inter,sans-serif;letter-spacing:3px;color:#E2B57E">04</span>
-        <h3 style="margin:0;font:700 clamp(18px,1.4vw,22px) 'Inter Tight',sans-serif;color:#F3F1EC">Plugins visuais NWD</h3>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Efeitos .nwdfx instalados e controlados direto no Inspetor.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,30px);background:#141518;border:1px solid #232428;border-radius:14px">
-        <span style="font:600 13px Inter,sans-serif;letter-spacing:3px;color:#E2B57E">05</span>
-        <h3 style="margin:0;font:700 clamp(18px,1.4vw,22px) 'Inter Tight',sans-serif;color:#F3F1EC">NWD SMART ENGINE</h3>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">Decodificação pela placa de vídeo, proxies automáticos e importação em segundo plano, sem configuração técnica.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2vw,30px);background:#141518;border:1px solid #232428;border-radius:14px">
-        <span style="font:600 13px Inter,sans-serif;letter-spacing:3px;color:#E2B57E">06</span>
-        <h3 style="margin:0;font:700 clamp(18px,1.4vw,22px) 'Inter Tight',sans-serif;color:#F3F1EC">Exportação</h3>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:#A7A39B">H.264, HEVC e ProRes, com predefinições e tamanho de sequência personalizável.</p>
-      </div>
+  <section id="versoes" class="wrap sec" style="border-top:1px solid #26282C">
+    <div class="tit"><p class="eb">Duas versões</p><h2>Escolha onde você edita.</h2></div>
+    <div class="vs">
+      <a class="v" href="#pc"><span class="im"><img src="/flux/img/cor.jpg" alt=""></span><span class="tx"><span class="st">Em breve</span><b>FLUX PRO STUDIO</b><p>Para PC e Mac. O programa completo, com página de cor, mixer, plugins NWD e exportação em ProRes.</p><span class="ir">Conhecer a versão de computador</span></span></a>
+      <a class="v" href="#celular"><span class="im"><span class="cel"><img src="/flux/img/m-modelos.jpg" alt=""></span><span class="cel"><img src="/flux/img/m-cor.jpg" alt=""></span></span><span class="tx"><span class="st">Em desenvolvimento</span><b>FLUX MOBILE</b><p>Para Android, iPhone e iPad. Vídeo automático no ritmo da música, modelos prontos e edição por toque.</p><span class="ir">Conhecer a versão de celular</span></span></a>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top:clamp(64px,9vw,120px);display:flex;flex-direction:column;gap:clamp(28px,3vw,40px)">
-    <div style="display:flex;flex-direction:column;gap:20px"><p class="eb">Telas</p><h2 style="margin:0;font:700 clamp(28px,3.4vw,64px)/1.05 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Veja por dentro.</h2></div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:clamp(16px,1.6vw,24px)">
-      <figure style="margin:0;display:flex;flex-direction:column;gap:12px"><img src="/flux/img/edicao.jpg" alt="Página de Edição" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid #2A2B30;display:block"><figcaption style="font-size:14px;color:#A7A39B">Página de Edição</figcaption></figure>
-      <figure style="margin:0;display:flex;flex-direction:column;gap:12px"><img src="/flux/img/cor.jpg" alt="Página de Cor / Graduação" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid #2A2B30;display:block"><figcaption style="font-size:14px;color:#A7A39B">Página de Cor / Graduação</figcaption></figure>
+  <section id="pc" class="wrap sec">
+    <div class="tit"><p class="eb">PC e Mac</p><h2>FLUX PRO STUDIO</h2><p class="sub">Edição multifaixa, correção de cor, áudio e exportação, com motor próprio acelerado pela placa de vídeo.</p></div>
+    <div class="tel">
+      <figure><img src="/flux/img/edicao.jpg" alt="Página de Edição do FLUX no computador" loading="lazy"><figcaption>Página de Edição</figcaption></figure>
+      <figure><img src="/flux/img/cor.jpg" alt="Página de Cor do FLUX no computador" loading="lazy"><figcaption>Página de Cor / Graduação</figcaption></figure>
+    </div>
+    <div class="rec">
+      <div><h3>Timeline multifaixa</h3><p>Vídeo e áudio vinculados, fades arrastáveis, títulos, motions e gravação de narração.</p></div>
+      <div><h3>Página de Cor</h3><p>Rodas de cor (Lift, Gamma, Gain e Offset), curvas, qualificador, LUTs e scopes em tempo real.</p></div>
+      <div><h3>Áudio completo</h3><p>Mixer com inserts, 7 plugins de áudio NWD e o NWD SFX Pack, com 121 efeitos sonoros, incluso.</p></div>
+      <div><h3>Plugins visuais NWD</h3><p>Efeitos .nwdfx instalados e controlados direto no Inspetor.</p></div>
+      <div><h3>NWD SMART ENGINE</h3><p>Decodificação pela placa de vídeo, proxies automáticos e importação em segundo plano, sem configuração técnica.</p></div>
+      <div><h3>Exportação</h3><p>H.264, HEVC e ProRes, com predefinições e tamanho de sequência personalizável.</p></div>
     </div>
   </section>
 
-  <section id="baixar" class="wrap" style="padding-top:clamp(64px,9vw,120px);display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,96px)">
-    <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px">
-      <p class="eb" style="margin-bottom:12px">Em breve</p>
-      <div style="display:flex;flex-direction:column;border-top:1px solid #26282C">
-      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid #26282C">
-        <div style="display:flex;flex-direction:column;gap:4px;flex:1 1 260px"><h3 style="margin:0;font:700 clamp(19px,1.5vw,24px) 'Inter Tight',sans-serif;color:#F3F1EC">Windows</h3><span style="font-size:15px;color:#A7A39B">Windows 10 e 11 (64 bits)</span></div>
-        <a class="bo" href="/lista/?p=flux" style="height:48px;padding:0 22px;font-size:15px">Em breve · Avise-me</a>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid #26282C">
-        <div style="display:flex;flex-direction:column;gap:4px;flex:1 1 260px"><h3 style="margin:0;font:700 clamp(19px,1.5vw,24px) 'Inter Tight',sans-serif;color:#F3F1EC">Mac</h3><span style="font-size:15px;color:#A7A39B">Ainda não disponível</span></div>
-        <a class="bo" href="/lista/?p=flux" style="height:48px;padding:0 22px;font-size:15px">Em breve</a>
-      </div>
-      </div>
+  <section id="celular" class="wrap sec">
+    <div class="tit"><p class="eb">Celular e tablet</p><h2>FLUX MOBILE</h2><p class="sub">Para quem cria conteúdo no celular e não abre mão de cor, som e acabamento profissional.</p></div>
+    <div class="fila">
+      <figure><div class="cel"><img src="/flux/img/m-automatico.jpg" alt="FLUX MOBILE: Suas fotos entram e o vídeo sai montado" loading="lazy"></div><figcaption>Suas fotos entram e o vídeo sai montado</figcaption></figure>
+      <figure><div class="cel"><img src="/flux/img/m-modelos.jpg" alt="FLUX MOBILE: Modelos prontos para começar" loading="lazy"></div><figcaption>Modelos prontos para começar</figcaption></figure>
+      <figure><div class="cel"><img src="/flux/img/m-editor.jpg" alt="FLUX MOBILE: Linha do tempo com seis faixas" loading="lazy"></div><figcaption>Linha do tempo com seis faixas</figcaption></figure>
+      <figure><div class="cel"><img src="/flux/img/m-cor.jpg" alt="FLUX MOBILE: Rodas de cor, curvas e níveis" loading="lazy"></div><figcaption>Rodas de cor, curvas e níveis</figcaption></figure>
+      <figure><div class="cel"><img src="/flux/img/m-musica.jpg" alt="FLUX MOBILE: A sua música ou uma trilha do FLUX" loading="lazy"></div><figcaption>A sua música ou uma trilha do FLUX</figcaption></figure>
     </div>
-    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px">
-      <p class="eb" style="margin:0">Primeiros passos</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:28px">
-      <div style="display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #E2B57E">
-        <span style="font:600 40px Fraunces,serif;color:#E2B57E">1</span>
-        <h3 style="margin:0;font:600 22px Fraunces,serif;color:#F3F1EC">Crie um projeto</h3>
-        <p style="margin:0;font-size:15px;line-height:1.65;color:#A7A39B">Escolha o tamanho da sequência ou use uma predefinição.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #E2B57E">
-        <span style="font:600 40px Fraunces,serif;color:#E2B57E">2</span>
-        <h3 style="margin:0;font:600 22px Fraunces,serif;color:#F3F1EC">Importe sua mídia</h3>
-        <p style="margin:0;font-size:15px;line-height:1.65;color:#A7A39B">A importação roda em segundo plano e os proxies são criados sozinhos.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #E2B57E">
-        <span style="font:600 40px Fraunces,serif;color:#E2B57E">3</span>
-        <h3 style="margin:0;font:600 22px Fraunces,serif;color:#F3F1EC">Edite, cor e áudio</h3>
-        <p style="margin:0;font-size:15px;line-height:1.65;color:#A7A39B">Monte a timeline, ajuste a cor na página de Cor e mixe o áudio.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;padding-top:24px;border-top:1px solid #E2B57E">
-        <span style="font:600 40px Fraunces,serif;color:#E2B57E">4</span>
-        <h3 style="margin:0;font:600 22px Fraunces,serif;color:#F3F1EC">Exporte</h3>
-        <p style="margin:0;font-size:15px;line-height:1.65;color:#A7A39B">Em H.264, HEVC ou ProRes, com as predefinições prontas.</p>
-      </div>
-      </div>
+    <div class="rec">
+      <div><h3>Vídeo automático</h3><p>Escolha as fotos, os vídeos e a música. O app lê o ritmo, acha o melhor trecho e monta o vídeo na batida.</p></div>
+      <div><h3>16 modelos prontos</h3><p>Reels, viagem, família, negócio e cinema. Qualquer projeto seu também pode virar modelo.</p></div>
+      <div><h3>Cor de verdade</h3><p>Rodas de cor, curvas, níveis e 36 LUTs. Dá para importar os seus arquivos .cube.</p></div>
+      <div><h3>Títulos, motions e transições</h3><p>12 títulos, 14 motions e transições de entrada ou de saída, com desfoque de movimento.</p></div>
+      <div><h3>Sincronismo de áudio</h3><p>Junta o vídeo da câmera com a gravação de som melhor e alinha os dois sozinho.</p></div>
+      <div><h3>Feito para o toque</h3><p>Linha do tempo com seis faixas que se ajusta a celular, tablet e aparelho dobrável.</p></div>
+    </div>
+    <figure><img src="/flux/img/m-tablet.jpg" alt="FLUX MOBILE no tablet, com o Inspetor ao lado do vídeo" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px;border:1px solid #2A2B30"><figcaption>No tablet e no dobrável aberto, o Inspetor fica ao lado do vídeo.</figcaption></figure>
+  </section>
+
+  <section id="baixar" class="wrap sec">
+    <div class="tit"><p class="eb">Onde vai rodar</p><h2>Seja avisado quando sair.</h2></div>
+    <div class="on2">
+      <div><span><h3>Windows</h3><p>Windows 10 e 11 (64 bits). Em beta fechado.</p></span><a class="bo" href="/lista/?p=flux" style="height:48px;padding:0 22px;font-size:15px">Avise-me</a></div>
+      <div><span><h3>Android</h3><p>Celular, tablet e dobrável. Em desenvolvimento.</p></span><a class="bo" href="/lista/?p=flux" style="height:48px;padding:0 22px;font-size:15px">Avise-me</a></div>
+      <div><span><h3>Mac</h3><p>Ainda não disponível. Em breve.</p></span><a class="bo" href="/lista/?p=flux" style="height:48px;padding:0 22px;font-size:15px">Avise-me</a></div>
+      <div><span><h3>iPhone e iPad</h3><p>Em desenvolvimento.</p></span><a class="bo" href="/lista/?p=flux" style="height:48px;padding:0 22px;font-size:15px">Avise-me</a></div>
     </div>
   </section>
+  </div>
 
   <section class="wrap" style="padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,10vw,140px);display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)">
-    <p style="margin:0;font-size:14px;line-height:1.6;color:#8B877F;max-width:900px">Versão 0.2.0, em beta fechado com um grupo de testadores. Os clipes que aparecem nas telas são de demonstração.</p>
+    <p style="margin:0;font-size:14px;line-height:1.6;color:#8B877F;max-width:900px">Versão de computador 0.2.0, em beta fechado com um grupo de testadores. A versão de celular está em desenvolvimento, e as telas e os recursos podem mudar até o lançamento. Os clipes que aparecem são de demonstração.</p>
     <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding:clamp(28px,4vw,48px);border:1px solid #2E2A24;border-radius:20px;background:#131210">
       <h2 style="margin:0;font:700 clamp(24px,2.6vw,40px)/1.1 'Inter Tight',sans-serif;letter-spacing:-0.02em;color:#F3F1EC">Conheça os outros produtos Nexus.</h2>
       <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="bg" href="/produtos.html">Ver todos os produtos</a><a class="bo" href="/suporte.html">Precisa de ajuda?</a></div>
