@@ -171,12 +171,13 @@ const still=document.documentElement.classList.contains('still');
 /* ---------- som: corda sintetizada (Karplus-Strong) ---------- */
 let ac,on=false;
 const setSnd=v=>{on=v;$('#snd').setAttribute('aria-pressed',v);if(v){ac??=new (window.AudioContext||webkitAudioContext)();ac.resume()}};
+window.nota1=()=>{if(!on){ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();on=true}};
 const note=window.note=(f,g=.35)=>{if(!on||!ac)return;const r=ac.sampleRate,n=r*2.6|0,b=ac.createBuffer(1,n,r),d=b.getChannelData(0),P=r/f-.28,L=P|0,fr=P-L,q=new Float32Array(L+2);
  for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1;for(let k=0;k<3;k++)for(let i=1;i<q.length;i++)q[i]=(q[i]+q[i-1])/2;
  for(let i=0;i<n;i++){if(i<=L+1){d[i]=q[i];continue}const x=mix(d[i-L],d[i-L-1],fr);d[i]=.997*(.72*x+.28*d[i-L-1])}
  for(let i=0;i<n;i++)d[i]*=1-i/n;
  const s=ac.createBufferSource(),a=ac.createGain();s.buffer=b;a.gain.value=g;s.connect(a).connect(ac.destination);s.start()};
-$('#snd').onclick=()=>{setSnd(!on);note(110)};
+addEventListener('nexus-som',e=>{if(e.detail!=on)setSnd(e.detail)});
 
 /* ---------- conteúdo repetido ---------- */
 $('#fan').innerHTML=[0,1,2,3,4,5,6].map(i=>`<img src="/assets/home/p${i}.webp" alt="${i==3?'Painéis do Nexus Cockpit':''}">`).join('');
@@ -279,7 +280,7 @@ const pluck=u=>{un.uC.value=u;A=1;ts=performance.now();window.note?.([110,146.83
 const rc=new T.Raycaster();let dn;
 cv.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 cv.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>30)return;const r=cv.getBoundingClientRect();rc.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),C);const h=rc.intersectObject(X)[0];if(h)pluck(U[h.face.a])});
-document.getElementById('pl').onclick=()=>{const b=document.getElementById('snd');if(b.getAttribute('aria-pressed')!='true')b.click();pluck(Math.random())};
+document.getElementById('pl').onclick=()=>{window.nota1?.();pluck(Math.random())};
 const draw=t=>{const s=scrollY/innerHeight,o=g.userData;rx+=(my*.35-rx)*.05;ry+=(mx*.6-ry)*.05;
  g.rotation.set(rx+s*.7,ry+Math.sin(t*.00028)*.22+s*1.1,o.r+s*-.25);g.position.set(o.x,o.y+s*1.2,s*2.2);
  A*=.977;un.uA.value=still?0:A;un.uT.value=(t-ts)*.001;R.render(S,C)};
@@ -287,4 +288,5 @@ if(still)draw(0);else{const loop=t=>{if(scrollY<innerHeight*1.05)draw(t);request
 cv.classList.add('on');document.getElementById('fb').style.display='none';
 }catch(e){console.warn('3D indisponível',e);document.getElementById('pl').hidden=true}
 </script>
+<script src="/assets/musica.js?v=1" defer></script>
 </body></html>
