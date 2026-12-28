@@ -4,7 +4,7 @@
   const ler = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
   const gravar = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
   const a = new Audio();
-  a.loop = true; a.preload = 'none'; a.src = '/assets/musica.mp3?v=1';
+  a.loop = true; a.preload = 'none'; a.src = '/assets/musica.mp3?v=2';
   let quer = ler(localStorage, 'nexus-musica') !== '0', pos = +ler(sessionStorage, 'nexus-musica-pos') || 0;
   a.addEventListener('loadedmetadata', () => { if (pos && pos < a.duration) a.currentTime = pos; pos = 0; });
 
