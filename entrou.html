@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03060b">
+<title>Login concluído</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/login.css?v=1">
+</head>
+<body>
+<main>
+  <div class="logo ligado" id="logo"></div>
+  <h1 id="titulo">Login concluído</h1>
+  <p id="texto">Pode fechar esta aba e voltar para o programa.</p>
+  <p id="aviso"></p>
+  <p class="rodape">Precisa de ajuda? <a href="/suporte.html">Fale com o suporte</a></p>
+</main>
+<script type="module">
+import { vestir } from "/assets/login-produtos.js?v=1";
+const produto = vestir(new URLSearchParams(location.search).get("produto"));
+document.title = produto.depois + " - " + produto.nome;
+document.getElementById("titulo").textContent = produto.depois;
+document.getElementById("texto").textContent = `Você entrou. Pode fechar esta aba e voltar para o ${produto.nome}.`;
+document.getElementById("aviso").textContent = produto.dica;
+</script>
+</body>
+</html>

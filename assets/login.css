@@ -1,0 +1,35 @@
+/* Paginas de login dos programas Nexus / NWD: entrar-pc.html (antes) e entrou.html (depois).
+   O logo comeca apagado e liga com a varredura do painel depois do login. */
+@font-face{font-family:Bai;src:url(/assets/BaiJamjuree-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Bai;src:url(/assets/BaiJamjuree-SemiBold.ttf);font-weight:600;font-display:swap}
+@property --luz{syntax:'<angle>';inherits:true;initial-value:0deg}
+:root{--cor:#1f9bff;--clara:#7fd4ff;--fundo:#03060b;--texto:#eef3f9;--fraco:#9fb0c3}
+*{box-sizing:border-box}
+html{color-scheme:dark;overflow-x:clip}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow-x:hidden;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Bai,system-ui,sans-serif}
+main{width:min(440px,100%);padding:32px 24px 40px;text-align:center}
+.logo{position:relative;width:min(340px,78vw);margin:0 auto 34px;aspect-ratio:var(--forma,1.196)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.logo .apagado{filter:grayscale(.85) brightness(.42)}
+/* a parte acesa aparece girando, a partir do comeco da escala (embaixo, a esquerda) */
+.logo .aceso{-webkit-mask-image:conic-gradient(from 225deg at 50% var(--eixo,47%),#000 calc(var(--luz) - 14deg),transparent var(--luz));mask-image:conic-gradient(from 225deg at 50% var(--eixo,47%),#000 calc(var(--luz) - 14deg),transparent var(--luz))}
+.logo::after{content:'';position:absolute;inset:-22%;z-index:-1;background:radial-gradient(closest-side,var(--cor),transparent);opacity:0}
+.esperando .aceso{animation:procurando 1.5s ease-in-out infinite alternate}
+.ligado .aceso{animation:varredura 2.3s cubic-bezier(.45,.05,.3,1) .15s both}
+.ligado::after{animation:brilho 1.2s ease 1.8s both}
+@keyframes brilho{to{opacity:.24}}
+@keyframes procurando{from{--luz:20deg}to{--luz:120deg}}
+@keyframes varredura{0%{--luz:0deg}38%{--luz:284deg}62%{--luz:40deg}100%{--luz:374deg}}
+h1{margin:0 0 8px;font-size:clamp(27px,5vw,34px);font-weight:600;line-height:1.2;text-wrap:balance}
+p{margin:0;color:var(--fraco);text-wrap:balance}
+button,.botao{display:block;width:100%;margin-top:28px;padding:15px 20px;border:0;border-radius:10px;background:var(--texto);color:#0a1220;font:600 17px/1.3 Bai,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button:hover{background:#fff}
+button:disabled{opacity:.45;cursor:default}
+button+button{margin-top:12px;background:none;color:var(--texto);box-shadow:inset 0 0 0 1px #33465c}
+:focus-visible{outline:2px solid var(--clara);outline-offset:3px}
+#aviso{min-height:52px;margin-top:18px;font-size:15.5px}
+#aviso.erro{color:#ffb4a8}
+.rodape{margin-top:14px;font-size:14px}
+a{color:var(--clara)}
+@media (prefers-reduced-motion:reduce){.aceso{animation:none!important}.ligado .aceso{--luz:374deg}.ligado::after{animation:none;opacity:.24}}

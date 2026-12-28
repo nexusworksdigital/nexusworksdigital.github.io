@@ -3,64 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Entrar - Nexus Cockpit</title>
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#07101c;color:#fff;font-family:system-ui,sans-serif}
-  .c{max-width:380px;padding:32px;text-align:center}
-  button{display:block;width:100%;margin:12px 0;padding:14px;border-radius:12px;border:1px solid #2a4a6a;background:#0e2236;color:#fff;font-size:16px;cursor:pointer}
-  button:hover{background:#143152}
-  #m{margin-top:16px;color:#9fb3c8;font-size:14px;min-height:20px}
-</style>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#03060b">
+<title>Entrar</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/login.css?v=1">
 </head>
 <body>
-<div class="c">
-  <h2>Entrar no Nexus Cockpit</h2>
-  <p style="color:#9fb3c8">Escolha como entrar. Depois volte ao programa no seu PC.</p>
-  <button id="google">Continuar com Google</button>
-  <button id="apple" style="display:none">Continuar com Apple</button>
-  <div id="m"></div>
-</div>
+<main>
+  <div class="logo" id="logo"></div>
+  <h1 id="titulo">Entrar</h1>
+  <p id="texto">Use a sua Conta Nexus.</p>
+  <button id="google" disabled>Continuar com Google</button>
+  <button id="apple" hidden>Continuar com Apple</button>
+  <p id="aviso" role="status"></p>
+  <p class="rodape"><a href="/termos.html" target="_blank" rel="noopener">Termos de uso</a> e <a href="/privacidade.html" target="_blank" rel="noopener">privacidade</a></p>
+</main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithPopup, GoogleAuthProvider, OAuthProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-const app = initializeApp({
-  apiKey: "AIzaSyAoatrFI3jaP6ZDgTTPJH_faAvHXOj1-Dk",
-  authDomain: "nexus-cockpit-b870a.firebaseapp.com",
-  projectId: "nexus-cockpit-b870a"
-});
-const auth = getAuth(app);
+import { vestir } from "/assets/login-produtos.js?v=1";
 const q = new URLSearchParams(location.search);
-const porta = q.get("porta"), estado = q.get("estado");
-const msg = t => document.getElementById("m").textContent = t;
+const porta = q.get("porta"), estado = q.get("estado"), credencial = q.get("modo") === "credencial";
+const codigo = q.get("produto") || (credencial ? "nwd-cerebro" : "nexus-cockpit");
+const produto = vestir(codigo);
+const $ = id => document.getElementById(id);
+document.title = "Entrar no " + produto.nome;
+$("titulo").textContent = produto.antes;
+$("texto").textContent = `Escolha a sua conta. Depois você volta para o ${produto.nome}.`;
+
+function aviso(texto, erro) { $("aviso").textContent = texto; $("aviso").className = erro ? "erro" : ""; }
+const erros = {
+  "auth/popup-closed-by-user": "A janela do login foi fechada. Clique no botão para tentar de novo.",
+  "auth/cancelled-popup-request": "A janela do login foi fechada. Clique no botão para tentar de novo.",
+  "auth/popup-blocked": "O navegador bloqueou a janela do login. Permita janelas deste site e tente de novo.",
+  "auth/network-request-failed": "Sem internet. Confira a conexão e tente de novo.",
+  "auth/user-disabled": "Esta conta está desativada. Fale com o suporte: nexusworksdigital@gmail.com.",
+  "auth/account-exists-with-different-credential": "Este e-mail já entra de outro jeito. Volte ao programa e use e-mail e senha.",
+};
 
 // so aceita porta numerica (o programa escuta em 127.0.0.1) e um codigo de estado
-if (!/^\d{2,5}$/.test(porta || "") || !/^[a-z0-9]{10,64}$/.test(estado || "")) {
-  msg("Abra esta página pelo botão de login do programa Nexus Cockpit.");
-  document.querySelectorAll("button").forEach(b => b.disabled = true);
-}
-if (q.get("provedor") === "apple") document.getElementById("apple").style.display = "block";
+const valido = /^\d{2,5}$/.test(porta || "") && /^[a-z0-9]{10,64}$/.test(estado || "");
 
-async function entrar(provedor) {
-  try {
-    msg("Abrindo o login...");
-    const r = await signInWithPopup(auth, provedor);
-    msg("Pronto! Voltando ao programa...");
-    if (q.get("modo") === "credencial") {
-      // Nexus Control Center: devolve a credencial do Google (vale 1 hora) para o programa entrar no Firebase
-      const cred = GoogleAuthProvider.credentialFromResult(r);
-      if (!cred || !cred.idToken) throw new Error("Entre com o Google para usar o Control Center.");
-      location.href = `http://127.0.0.1:${porta}/entrar?estado=${encodeURIComponent(estado)}&google=${encodeURIComponent(cred.idToken)}`;
-      return;
-    }
-    const refresh = r.user.refreshToken;
-    location.href = `http://127.0.0.1:${porta}/entrar?estado=${encodeURIComponent(estado)}&refresh=${encodeURIComponent(refresh)}`;
-  } catch (e) {
-    msg("Não foi possível entrar: " + (e.code || e.message));
+/** Devolve o login para o programa. Os novos recebem por POST: a chave nao aparece no endereco nem no historico. */
+function devolver(campo, valor) {
+  const destino = `http://127.0.0.1:${porta}/entrar`;
+  if (q.get("envio") !== "post") {
+    location.replace(`${destino}?estado=${encodeURIComponent(estado)}&${campo}=${encodeURIComponent(valor)}`);
+    return;
   }
+  const form = document.createElement("form");
+  form.method = "post"; form.action = destino;
+  for (const [nome, v] of [["estado", estado], [campo, valor]]) {
+    const i = document.createElement("input");
+    i.type = "hidden"; i.name = nome; i.value = v; form.append(i);
+  }
+  document.body.append(form); form.submit();
 }
-document.getElementById("google").onclick = () => entrar(new GoogleAuthProvider());
-document.getElementById("apple").onclick = () => { const p = new OAuthProvider("apple.com"); p.addScope("email"); p.addScope("name"); entrar(p); };
+
+if (!valido) {
+  aviso(`Abra esta página pelo botão de login do ${produto.nome}.`, true);
+} else try {
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+  const { getAuth, setPersistence, inMemoryPersistence, signInWithPopup, GoogleAuthProvider, OAuthProvider } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+  const auth = getAuth(initializeApp({
+    apiKey: "AIzaSyAoatrFI3jaP6ZDgTTPJH_faAvHXOj1-Dk",
+    authDomain: "nexus-cockpit-b870a.firebaseapp.com",
+    projectId: "nexus-cockpit-b870a"
+  }));
+  // o login fica so no programa: nada salvo no navegador
+  await setPersistence(auth, inMemoryPersistence);
+
+  const entrar = async provedor => {
+    const botoes = document.querySelectorAll("button");
+    botoes.forEach(b => b.disabled = true);
+    $("logo").classList.add("esperando");
+    aviso("Escolha a conta na janela que abriu.");
+    try {
+      const r = await signInWithPopup(auth, provedor);
+      aviso(`Voltando para o ${produto.nome}.`);
+      if (credencial) {
+        // NWD Cerebro: devolve a credencial do Google (vale 1 hora) para o programa entrar no Firebase
+        const cred = GoogleAuthProvider.credentialFromResult(r);
+        if (!cred || !cred.idToken) throw new Error("sem credencial");
+        devolver("google", cred.idToken);
+      } else devolver("refresh", r.user.refreshToken);
+    } catch (e) {
+      $("logo").classList.remove("esperando");
+      botoes.forEach(b => b.disabled = false);
+      aviso(erros[e.code] || `Não foi possível entrar. Tente de novo. (${e.code || e.message})`, true);
+    }
+  };
+  $("google").disabled = false;
+  $("google").onclick = () => entrar(new GoogleAuthProvider());
+  $("apple").hidden = q.get("provedor") !== "apple";
+  $("apple").onclick = () => { const p = new OAuthProvider("apple.com"); p.addScope("email"); p.addScope("name"); entrar(p); };
+} catch {
+  aviso("Não foi possível carregar o login. Confira a internet e atualize a página.", true);
+}
 </script>
 </body>
 </html>
