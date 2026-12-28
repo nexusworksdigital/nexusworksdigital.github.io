@@ -76,7 +76,7 @@ h1 span b{display:block;font-weight:600;animation:up 1.2s var(--ease) both}h1 sp
 <div class="cta"><a class="btn" href="/produtos.html">Ver produtos</a><button class="btn q" id="pl">Tocar a fita</button></div></div></div></section>
 
 <style>
-#cockpit{height:320vh;background:#050B18}
+#cockpit{height:175vh;background:#050B18}
 #cockpit .in{background:#050B18;perspective:1600px}
 #cockpit .in::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 64%,#1551b8 0,#0000 100%);opacity:var(--o,0)}
 #cockpit .tx{position:absolute;z-index:20;left:var(--g);right:var(--g);top:clamp(84px,12vh,130px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
@@ -89,72 +89,78 @@ h1 span b{display:block;font-weight:600;animation:up 1.2s var(--ease) both}h1 sp
 <div id="fan"></div></div></section>
 
 <style>
-#tuner{--t:#3B1604;background:var(--t);transition:background 1s;padding:clamp(80px,12vh,140px) 0 clamp(48px,8vh,100px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#tuner{--t:#3B1604;background:var(--t);transition:background 1s;padding:clamp(40px,7vh,72px) 0 0;display:flex;flex-direction:column}
 #tuner.ok{--t:#063D22}
-#tuner .hd{padding:0 var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px}
+.duo h2,.bd h2{font-size:clamp(32px,3.6vw,60px);margin-bottom:14px}
+#tuner .hd{padding:0 clamp(20px,3vw,48px) 0 var(--g)}
 #tuner p{color:#e6d3c4}
-#dial{position:relative;height:clamp(360px,56vh,560px);margin-top:28px}
+#dial{position:relative;height:clamp(270px,36vh,350px);margin-top:12px}
 #dial canvas{position:absolute;inset:0;width:100%;height:100%}
 #dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 #dial:has(input:focus-visible){outline:2px solid var(--amb);outline-offset:-6px}
 #read{position:absolute;left:0;right:0;top:0;text-align:center;pointer-events:none;font-variant-numeric:tabular-nums}
-#read strong{display:block;font-size:clamp(110px,24vh,220px);line-height:.95;font-weight:500;letter-spacing:-.05em}
+#read strong{display:block;font-size:clamp(84px,13vh,124px);line-height:.95;font-weight:500;letter-spacing:-.05em}
 #read strong sub{font-size:.34em;vertical-align:-.1em;letter-spacing:0}
-#read span{font-size:clamp(17px,1.6vw,22px)}
+#read span{font-size:17px}
+#drum{background:#5E2004;padding-top:clamp(40px,7vh,72px);display:flex;flex-direction:column;gap:20px;overflow:hidden}
+#drum .hd{padding:0 var(--g) 0 clamp(20px,3vw,48px)}#drum p{color:#f0dccd}
+#drum figure{margin:0 0 0 clamp(20px,3vw,48px);flex:1;min-height:270px;position:relative;border-radius:16px 0 0 0;overflow:hidden}
+#drum figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.bd{background:var(--c);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:center;gap:clamp(24px,4vw,72px);padding-left:var(--g);height:clamp(380px,56vh,540px);overflow:hidden}
+.bd p{color:#ffffffd0;margin-bottom:8px}
+.bd figure{margin:0;height:100%;overflow:hidden}
+.bd figure img{width:100%;height:112%;object-fit:cover;object-position:var(--x,0) 0;will-change:transform}
+.bd:nth-child(even){grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding:0 var(--g) 0 0}.bd:nth-child(even) figure{order:-1}
+html.still .bd figure img{height:100%}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}#tuner .hd,#drum .hd{padding:0 var(--g)}#drum{padding-top:40px}#drum figure{margin-left:var(--g);min-height:0;aspect-ratio:16/9;flex:none}
+.bd,.bd:nth-child(even){grid-template-columns:minmax(0,1fr);height:auto;gap:20px;padding:36px 0 0 var(--g)}.bd .w{padding-right:var(--g)}.bd figure,.bd:nth-child(even) figure{order:0;height:auto;aspect-ratio:16/9;border-radius:14px 0 0 0}}
 </style>
-<section id="tuner"><div class="hd"><h2>Afine esta corda</h2>
-<div><p>Arraste a escala até o Mi ficar verde. O Afinador Nexus afina violão, guitarra e baixo.</p><a class="ln" href="/nexus-tuner/">Conhecer o Afinador</a></div></div>
+<div class="duo"><section id="tuner"><div class="hd"><h2>Afinador Nexus</h2><p>Arraste a escala até o Mi ficar verde. Afina violão, guitarra e baixo.</p><a class="ln" href="/nexus-tuner/">Conhecer o Afinador</a></div>
 <div id="dial"><canvas aria-hidden="true"></canvas><div id="read"><strong>E<sub>2</sub></strong><span id="hz"></span></div>
 <input id="cents" type="range" min="-50" max="50" step=".5" value="-32" aria-label="Afinação da corda Mi, em cents"></div></section>
-
-<style>
-#audiox{height:300vh;background:#04151C}
-#audiox .in{background:#04151C}
-#audiox canvas{position:absolute;inset:0;width:100%;height:100%}
-#audiox .tx{position:absolute;left:var(--g);right:var(--g);top:clamp(84px,12vh,130px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
-#audiox p{color:#a9c8d1}
-</style>
-<section id="audiox" class="pin"><div class="in"><canvas aria-hidden="true"></canvas><div class="tx"><h2>Uma música, quatro faixas</h2>
-<div><p>O AUDIOX separa vocais, bateria, baixo e outros com IA, no seu próprio aparelho.</p><a class="ln" href="/audiox/">Conhecer o AUDIOX</a></div></div></div></section>
-
-<style>
-.sc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--c)}
-.sc>div{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;gap:clamp(24px,4vw,72px);padding:0 0 0 var(--g);transform-origin:50% 0;will-change:transform}
-.sc h2{font-size:clamp(40px,5.2vw,88px);margin-bottom:20px}.sc p{color:#ffffffd0;margin-bottom:12px}
-.sc figure{margin:0;height:76%;overflow:hidden;border-radius:18px 0 0 18px}
-.sc figure img{width:100%;height:112%;object-fit:cover;object-position:var(--x,0) 50%}
-.sc figure.fit{overflow:visible;border-radius:0;box-sizing:border-box;padding-right:var(--g)}.sc figure.fit picture{display:block;height:100%}.sc figure.fit img{height:100%;object-fit:contain;object-position:50% 50%}@media(max-width:860px){.sc figure.fit{padding:0 var(--g) 16px 0}.sc figure.fit img{object-position:50% 0}}
-.sc figure.ic{overflow:visible;display:grid;place-items:center}.sc figure.ic img{width:min(56%,340px);height:auto}
-@media(max-width:860px){.sc>div{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:92px 0 0 var(--g);gap:24px}.sc .w{padding-right:var(--g)}.sc figure{height:100%;border-radius:18px 0 0 0}.sc h2{margin-bottom:12px}}
-html.still .sc{position:relative}
-</style>
+<section id="drum"><div class="hd"><h2>Afinador de Bateria</h2><p>Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.</p><a class="ln" href="/nexus-drum-tuner/">Conhecer o Afinador de Bateria</a></div>
+<figure><img src="/assets/home/drum.webp" alt="Bateria ao lado do app Afinador Nexus: Bateria" loading="lazy"></figure></section></div>
 <div id="stack"></div>
 
 <style>
-#plugins{position:relative;z-index:2;background:var(--metal);color:#141414;padding:clamp(80px,12vh,150px) var(--g)}
+#plugins{position:relative;z-index:2;background:var(--metal);color:#141414;padding:clamp(56px,8vh,88px) var(--g)}
 #plugins p{color:#45433f}#plugins .ln{color:#141414;text-decoration-color:#9a5f1f}
-#plugins .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(32px,6vh,72px)}
-#plugins h2{max-width:12ch}
-.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,88px);align-items:start}
-.rk ul{list-style:none;margin:0;padding:0}
-.rk button{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:5px 0;min-height:44px;font:600 clamp(26px,3.1vw,50px)/1.12 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#14141480;transition:color .3s,transform .5s var(--ease)}
-.rk .a button{color:#141414;transform:translateX(12px)}
+#plugins .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:clamp(24px,4vh,40px)}
+#plugins h2{font-size:clamp(34px,4.4vw,72px);max-width:14ch}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.rk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.rk button{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:5px 0;min-height:44px;font:600 clamp(18px,1.6vw,25px)/1.15 'Inter Tight',sans-serif;letter-spacing:-.02em;color:#14141499;transition:color .3s,transform .5s var(--ease)}
+.rk .a button{color:#141414;transform:translateX(8px)}
 #plugins :focus-visible{outline-color:#141414}
-.stg{position:sticky;top:12vh}
 .stg figure{position:relative;margin:0;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 40px 80px -30px #0009}
 .stg figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stg figure img.n{animation:wipe .8s var(--ease)}
 @keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:scale(1.12)}to{clip-path:inset(0);transform:none}}
 .stg p{margin-top:18px;max-width:none;min-height:3.2em}.stg p b{color:#141414;font-weight:600}
-@media(max-width:860px){.rk{grid-template-columns:minmax(0,1fr)}.stg{order:-1;top:0;z-index:2;background:var(--metal);margin:0 calc(var(--g)*-1);padding:12px var(--g) 8px}.stg p{margin-top:12px;font-size:16px}}
+@media(max-width:860px){.rk{grid-template-columns:minmax(0,1fr);gap:14px}.stg{order:-1}.stg p{margin-top:12px;font-size:16px}
+.rk ul{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1);padding:4px var(--g)}.rk li{flex:none}.rk button{font-size:16px;letter-spacing:0;white-space:nowrap;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px #14141440;color:#141414}.rk .a button{transform:none;background:#141414;color:#fff}}
 </style>
 <section id="plugins"><div class="hd"><h2>Som de estúdio, feito no Brasil</h2><div><p>Plugins VST3 e AU para mixar e masterizar, com lançamento pelo NWD Center.</p><a class="ln" href="/plugins/">Ver todos os plugins</a></div></div>
 <div class="rk"><ul id="names"></ul><div class="stg"><figure id="fig"></figure><p id="cap"></p></div></div></section>
 
 <style>
-#fim{position:relative;z-index:2;background:var(--bg);padding:clamp(100px,20vh,220px) var(--g) 40px;overflow:hidden}
-#fim h2{font-size:clamp(44px,8.4vw,150px);max-width:11ch}
-#fim .cta{margin:36px 0 clamp(80px,16vh,170px)}
+#mais{padding:clamp(56px,8vh,88px) var(--g) 0}
+#mais h2{font-size:clamp(30px,3.2vw,52px);margin-bottom:clamp(22px,3vh,32px)}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.gr a{display:flex;flex-direction:column;text-decoration:none;background:#17181b;border-radius:14px;overflow:hidden;transition:background .25s}.gr a:hover{background:#212226}
+.gr .f{aspect-ratio:16/10;background:var(--c);display:grid;place-items:center;overflow:hidden}.gr .f img{width:100%;height:100%;object-fit:cover;object-position:var(--x,50%) 50%;transition:transform .6s var(--ease)}.gr a:hover img{transform:scale(1.04)}
+.gr .f.ic img{width:42%;height:auto}
+.gr h3{font-size:clamp(18px,1.5vw,23px);letter-spacing:-.02em;padding:18px 18px 8px}.gr p{font-size:15px;line-height:1.5;padding:0 18px 20px}
+@media(max-width:1000px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gr h3{padding:14px 14px 6px}.gr p{font-size:14px;padding:0 14px 16px}}
+</style>
+<section id="mais"><h2>E tem mais</h2><div class="gr" id="gr"></div></section>
+
+<style>
+#fim{position:relative;z-index:2;background:var(--bg);padding:clamp(72px,12vh,130px) var(--g) 40px;overflow:hidden}
+#fim h2{font-size:clamp(40px,6.4vw,104px);max-width:11ch}
+#fim .cta{margin:28px 0 clamp(56px,9vh,96px)}
 footer{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:#a7a39b;border-top:1px solid #2a2b2f;padding-top:24px}
 footer a{text-decoration:none;padding:6px 0}footer a:hover{color:var(--amb)}footer span{margin-right:auto;padding:6px 0}
 </style>
@@ -182,14 +188,16 @@ addEventListener('nexus-som',e=>{if(e.detail!=on)setSnd(e.detail)});
 /* ---------- conteúdo repetido ---------- */
 $('#fan').innerHTML=[0,1,2,3,4,5,6].map(i=>`<img src="/assets/home/p${i}.webp" alt="${i==3?'Painéis do Nexus Cockpit':''}">`).join('');
 $('#stack').innerHTML=[
- ['mdk1','#5A3200','Nexus MDK1','Bateria acústica com microfone e trigger, ou eletrônica de 16 canais. Com mixer e gravação.','nexus-drum-trigger','','Tela do módulo de bateria MDK1','20%'],
- ['drum','#7A2A05','Afinador Nexus: Bateria','Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.','nexus-drum-tuner','','Bateria ao lado do app Afinador Nexus: Bateria','86%'],
  ['hamps','#3A2412','NWD HAMPS','Simulador de amplificadores para guitarra, baixo e violão: 27 cabeçotes, 41 capturas de amps reais, pedaleira e rack de estúdio. Programa e plugin.','hamps','','Tela do NWD HAMPS com cabeçote e caixa','0%'],
  ['flux','#141B4A','NWD FLUX','Editor de vídeo profissional: timeline multifaixa, correção de cor, áudio e exportação, acelerado pela placa de vídeo.','flux','','Tela de edição do NWD FLUX PRO STUDIO','0%'],
- ['auvora','#2A2218','NWD AUVORA','Estúdio de áudio para gravar, mixar e masterizar, com 14 plugins próprios e suporte a VST3 e AU.','auvora','fit','Telas do NWD AUVORA: linha do tempo, mixer e compressor','50%'],
- ['player','#2A0F5E','Nexus Player','Música e vídeo direto no navegador, com equalizador de 5 bandas, biblioteca e favoritos.','nexus-player','ic','Ícone do Nexus Player','50%'],
- ['air','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi. Sem cabo e sem limite de tamanho.','nexus-airshare','','Tela do Nexus AirShare','0%']
-].map(([i,c,h,p,u,k,a,x])=>`<section class="sc" style="--c:${c};--x:${x}"><div><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure class="${k}">${k=='fit'?`<picture><source media="(max-width:860px)" srcset="/assets/home/${i}-m.webp"><img src="/assets/home/${i}.webp" alt="${a}"></picture>`:`<img src="/assets/home/${i}.webp" alt="${a}">`}</figure></div></section>`).join('');
+ ['auvora','#2A2218','NWD AUVORA','Estúdio de áudio para gravar, mixar e masterizar, com 14 plugins próprios e suporte a VST3 e AU.','auvora','fit','Telas do NWD AUVORA: linha do tempo, mixer e compressor','50%']
+].map(([i,c,h,p,u,k,a,x])=>`<section class="bd" style="--c:${c};--x:${x}"><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure><img src="/assets/home/${i}.webp" alt="${a}" loading="lazy"></figure></section>`).join('');
+$('#gr').innerHTML=[
+ ['/assets/home/air.webp','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi, sem cabo.','nexus-airshare','','0%'],
+ ['/assets/home/player.webp','#2A0F5E','Nexus Player','Música e vídeo no navegador, com equalizador e favoritos.','nexus-player','ic','50%'],
+ ['/assets/home/mdk1.webp','#5A3200','Nexus MDK1','Bateria acústica com trigger ou eletrônica de 16 canais, com mixer.','nexus-drum-trigger','','50%'],
+ ['/audiox/img/capa.jpg','#04151C','AUDIOX','Separa vocais, bateria, baixo e outros com IA, no seu aparelho.','audiox','','50%']
+].map(([i,c,h,p,u,k,x])=>`<a href="/${u}/" style="--c:${c};--x:${x}"><div class="f ${k}"><img src="${i}" alt="" loading="lazy"></div><h3>${h}</h3><p>${p}</p></a>`).join('');
 
 /* ---------- plugins ---------- */
 const PL=[["NWD X-Strip", "x-strip", "Console analógico híbrido em formato de canal vertical."], ["NWD Channel", "channel", "Channel strip analógico com pré, EQ de 4 bandas e compressor."], ["NEQ1", "neq1", "Equalizador valvulado de 5 bandas com bandas dinâmicas."], ["NEQ2", "neq2", "Equalizador digital paramétrico, dinâmico e de fase linear."], ["NEQ Tape", "neq-tape", "Equalizador de 5 bandas com a cor de fita."], ["ALI-COMP", "ali-comp", "Compressor limpo e preciso para qualquer fonte."], ["NWD ChronoBus", "chronobus", "Compressor de bus VCA para colar a mix, com VU."], ["Hard Voice", "hard-voice", "Cadeia de voz pronta em um plugin."], ["FLUX Clear-Voice", "flux-clear-voice", "Restauração de voz: tira ruído, eco da sala, estalos e zumbido."], ["NWD Verb", "verb", "Reverb com oito tipos de ambiente, do quarto pequeno ao shimmer."], ["NWD Delay", "delay", "Delay híbrido com nove modos, do digital limpo à fita e ao reverso."], ["FLUX Space-Verb", "flux-space-verb", "Reverb imersivo com saturação analógica."], ["NWD AutoMix", "automix", "Mix automática: uma instância em cada faixa e uma no master."], ["NWD MasterPro", "masterpro", "Processador de masterização completo em um só plugin."], ["FLUX Limit-X", "flux-limit-x", "Limitador true peak que mostra dBTP e LUFS."], ["FLUX Meter-Pro", "flux-meter-pro", "Medidor de loudness, true peak, espectro e fase."]];
@@ -216,32 +224,19 @@ const drawT=t=>{const[x,w,h]=fit(dc),st=Math.max(9,w/90),y=h*.78;cs=mix(cs,+R.va
  for(let k=0;k<3;k++){x.globalAlpha=[1,.4,.2][k];x.lineWidth=k?1:2.4;x.beginPath();for(let i=0;i<=80;i++){const u=i/80,v=Math.sin(u*Math.PI)*Math.cos(t*.05-k*.7)+.35*Math.sin(u*Math.PI*3)*Math.cos(t*.081-k)+det*.012*Math.sin(u*Math.PI*7+t*.03);x.lineTo(u*w,y+h*.12+v*A)}x.stroke()}
  x.globalAlpha=1;amp=still?0:Math.max(tun?.07:.035,amp*.982)};
 
-/* audiox */
-const ac2=$('#audiox canvas'),fr=x=>x-Math.floor(x),rn=n=>fr(Math.sin(n*127.1)*43758.5),
- ST=[['Vocais','#7DF0FF',u=>Math.pow(cl(Math.sin(u*9)+.35),.7)*(.55+.45*Math.sin(u*61))],['Bateria','#FFFFFF',u=>Math.exp(-fr(u*8)*7)+.55*Math.exp(-fr(u*8+.5)*12)],['Baixo','#1FA7C4',u=>.55+.35*Math.sin(u*14)],['Outros','#4C7BFF',u=>.35+.3*Math.sin(u*23+1)*Math.sin(u*5)]];
-const drawA=(p,t)=>{const[x,w,h]=fit(ac2),o=ss(.12,.8,p),n=Math.ceil(w/6),top=h*(w<860?.52:.44),gap=(h*.97-top)/4,mid=top+gap*1.4;
- x.globalCompositeOperation='lighter';
- ST.forEach(([nm,c,f],k)=>{const y=mix(mid,top+gap*k,o),H=mix(h*.2,gap*.4,o);x.fillStyle=c;x.globalAlpha=mix(.5,.95,o);const sh=t*.004;
-  for(let i=-1;i<n;i++){const j=i+Math.floor(sh/6),u=j/200,v=Math.max(.03,Math.abs(f(u)))*(.45+.55*rn(j+k*999))*H;x.fillRect(i*6-sh%6+6,y-v,3,v*2)}
-  });
- x.globalCompositeOperation='source-over';const la=ss(.6,.85,p);if(la>0){x.font=`600 ${w<860?16:20}px 'Inter Tight'`;x.textAlign='left';x.textBaseline='middle';ST.forEach(([nm],k)=>{const y=top+gap*k,tw=x.measureText(nm).width,L=w<860?34:Math.min(102,w*.05+14);x.globalAlpha=la;x.fillStyle='#04151C';x.beginPath();x.roundRect(L-14,y-18,tw+28,36,18);x.fill();x.fillStyle='#fff';x.fillText(nm,L,y+1)})}x.globalAlpha=1};
-
 /* ---------- laço único: tudo lê o scroll daqui ---------- */
-const fan=[...$('#fan').children],sc=[...document.querySelectorAll('.sc')];let pc=0,pa=0,ly=scrollY,py=scrollY;
+const fan=[...$('#fan').children],bd=[...document.querySelectorAll('.bd img')];let pc=0,ly=scrollY;
 const prog=e=>{const r=e.getBoundingClientRect();return still?1:cl(-r.top/Math.max(1,r.height-innerHeight))},vis=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0};
 const layFan=p=>{const o=ss(0,.62,p),z=ss(.7,1,p),tall=narrow.matches;$('#cockpit .in').style.setProperty('--o',.2+o*.55);
  fan.forEach((m,i)=>{const k=i-3,a=Math.abs(k),e=o*(1-z*.12);let T;
   if(tall)T=`translate(-50%,-50%) translate3d(${k*e*5}vw,${k*e*8.2}vh,${-a*70*o}px) rotateX(${mix(62,k*-5,o)}deg) rotate(${k*e*-2.4}deg) scale(${mix(.9,1+(k?0:z*.1),o)})`;
   else T=`translate(-50%,-50%) translate3d(${k*e*13.5}vw,${mix(-a*12,a*a*13,o)}px,${-a*mix(26,95,o)}px) rotateX(${mix(64,0,o)}deg) rotateY(${k*e*-7}deg) rotate(${k*e*5}deg) scale(${mix(.86,1+(k?0:z*.14),o)})`;
   m.style.transform=T;m.style.zIndex=10-a;m.style.filter=`brightness(${1-a*.16*o})`})};
-const tick=t=>{const y=scrollY;if(Math.abs(y-ly)>6){$('#hd').classList.toggle('up',(y>ly&&y>200)||(narrow.matches&&vis($('#names'))));ly=y}
+const tick=t=>{const y=scrollY;if(Math.abs(y-ly)>6){$('#hd').classList.toggle('up',y>ly&&y>200);ly=y}
  pc=mix(pc,prog($('#cockpit')),still?1:.12);if(vis($('#cockpit')))layFan(pc);
  if(vis($('#tuner')))drawT(t);
- pa=mix(pa,prog($('#audiox')),still?1:.12);if(vis($('#audiox')))drawA(pa,still?0:t);
- if(!still)sc.forEach((s,i)=>{if(!vis(s))return;const nx=sc[i+1],c=nx?cl(1-nx.getBoundingClientRect().top/innerHeight):0,me=cl(s.getBoundingClientRect().top/innerHeight),d=s.firstChild;
-  d.style.transform=`scale(${1-c*.1})`;d.style.opacity=1-c*.75;const im=d.querySelector('figure img');im.style.transform=im.parentNode.className?`rotate(${me*-28}deg) scale(${1-me*.35})`:`translateY(${-10*me}%)`});
- if(narrow.matches&&y!=py&&vis($('#names'))){const L=innerHeight*.72;let b=0,bd=1e9;lis.forEach((l,i)=>{const r=l.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-L);if(d<bd){bd=d;b=i}});pick(b)}
- py=y;requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ if(!still)bd.forEach(m=>{const f=m.parentNode;if(vis(f))m.style.transform=`translateY(${-10*cl(f.getBoundingClientRect().top/innerHeight)}%)`});
+ requestAnimationFrame(tick)};requestAnimationFrame(tick);
 }
 </script>
 
