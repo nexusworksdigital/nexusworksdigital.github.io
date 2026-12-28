@@ -23,10 +23,18 @@
     dispatchEvent(new CustomEvent('nexus-som', { detail: v }));
   };
   const toca = () => a.play().then(() => { if (!quer) return a.pause(); mostra(true); solta(); }).catch(() => {});
-  const gesto = e => { if (quer && !b.contains(e.target)) toca(); };
-  const GE = ['pointerup', 'click', 'keydown'];
+  // qualquer mexida tenta ligar: toque, clique, tecla, roda do mouse, rolagem
+  let ult = 0;
+  const FORTES = ['touchend', 'pointerup', 'mousedown', 'click', 'keydown']; // estes o navegador costuma aceitar
+  const gesto = e => {
+    if (!quer || (e.target instanceof Node && b.contains(e.target))) return;
+    const n = performance.now();
+    if (!FORTES.includes(e.type) && n - ult < 400) return;
+    ult = n; toca();
+  };
+  const GE = [...FORTES, 'touchstart', 'pointerdown', 'wheel', 'scroll'];
   const solta = () => GE.forEach(g => removeEventListener(g, gesto, true));
-  GE.forEach(g => addEventListener(g, gesto, true));
+  GE.forEach(g => addEventListener(g, gesto, { capture: true, passive: true }));
   mostra(false);
   if (quer) toca();
   b.addEventListener('click', () => {
