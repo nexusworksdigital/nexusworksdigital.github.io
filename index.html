@@ -184,6 +184,7 @@ $('#stack').innerHTML=[
  ['drum','#7A2A05','Afinador Nexus: Bateria','Hz por tambor, mapa de parafusos e analisador de espectro. A bateria afinada peça por peça.','nexus-drum-tuner','','Bateria ao lado do app Afinador Nexus: Bateria','86%'],
  ['hamps','#3A2412','NWD HAMPS','Simulador de amplificadores para guitarra, baixo e violão: 27 cabeçotes, 41 capturas de amps reais, pedaleira e rack de estúdio. Programa e plugin.','hamps','','Tela do NWD HAMPS com cabeçote e caixa','0%'],
  ['flux','#141B4A','NWD FLUX','Editor de vídeo profissional: timeline multifaixa, correção de cor, áudio e exportação, acelerado pela placa de vídeo.','flux','','Tela de edição do NWD FLUX PRO STUDIO','0%'],
+ ['auvora','#2A2218','NWD AUVORA','Estúdio de áudio para gravar, mixar e masterizar, com 14 plugins próprios e suporte a VST3 e AU.','auvora','','Telas do NWD AUVORA: linha do tempo, mixer e compressor','50%'],
  ['player','#2A0F5E','Nexus Player','Música e vídeo direto no navegador, com equalizador de 5 bandas, biblioteca e favoritos.','nexus-player','ic','Ícone do Nexus Player','50%'],
  ['air','#04412B','Nexus AirShare','Arquivos entre PC, celular e tablet pelo mesmo Wi-Fi. Sem cabo e sem limite de tamanho.','nexus-airshare','','Tela do Nexus AirShare','0%']
 ].map(([i,c,h,p,u,k,a,x])=>`<section class="sc" style="--c:${c};--x:${x}"><div><div class="w"><h2>${h}</h2><p>${p}</p><a class="ln" href="/${u}/">Conhecer o ${h.split(' ').slice(1).join(' ')}</a></div><figure class="${k}"><img src="/assets/home/${i}.webp" alt="${a}"></figure></div></section>`).join('');
