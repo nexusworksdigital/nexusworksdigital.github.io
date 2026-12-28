@@ -62,7 +62,7 @@
     const ler = (s, k) => { try { return s.getItem(k); } catch (e) { return null; } };
     const gravar = (s, k, v) => { try { s.setItem(k, v); } catch (e) {} };
     const a = new Audio();
-    a.loop = true; a.preload = 'none'; a.src = '/assets/musica.mp3?v=2';
+    a.loop = true; a.preload = 'none'; a.src = '/assets/musica.mp3?v=3';
     let quer = ler(localStorage, 'nexus-musica') !== '0', pos = +ler(sessionStorage, 'nexus-musica-pos') || 0, ligada = false, avisa = () => {};
     a.addEventListener('loadedmetadata', () => { if (pos && pos < a.duration) a.currentTime = pos; pos = 0; });
     const estado = v => { ligada = v; try { avisa(v); } catch (e) {} };
