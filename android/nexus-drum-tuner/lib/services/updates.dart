@@ -13,6 +13,15 @@ import 'store.dart';
 /// Endereço do feed (site da Nexus Works Digital).
 const feedUrl = 'https://nexusworksdigital.github.io/nexus-drum-tuner/feed.json';
 
+/// Só baixa APK publicado pela Nexus e com código de verificação (SHA-256).
+const _apkBase =
+    'https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-drum-tuner/';
+
+bool isTrustedUpdate(String url, String? sha256) =>
+    url.startsWith(_apkBase) &&
+    !url.contains('..') &&
+    RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(sha256 ?? '');
+
 /// Item do sino de notificações.
 class NxNotification {
   final String id;
@@ -192,6 +201,12 @@ class UpdateService extends ChangeNotifier {
     final v7 = abi.contains('armeabi');
     final url = v7 ? r.apkArmv7 : r.apkArm64;
     final sha = v7 ? r.sha256Armv7 : r.sha256Arm64;
+    if (!isTrustedUpdate(url, sha)) {
+      phase = UpdatePhase.error;
+      error = 'A atualização não passou na verificação de segurança.';
+      notifyListeners();
+      return;
+    }
     phase = UpdatePhase.downloading;
     progress = 0;
     error = null;
@@ -236,6 +251,8 @@ class UpdateService extends ChangeNotifier {
   }
 
   Future<void> openLink(String url) async {
-    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.scheme != 'https') return;
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }

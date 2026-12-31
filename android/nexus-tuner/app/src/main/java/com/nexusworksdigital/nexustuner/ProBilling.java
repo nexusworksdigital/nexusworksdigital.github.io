@@ -117,7 +117,15 @@ class ProBilling {
                 (r, purchases) -> {
                     if (r.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                         boolean found = false;
-                        for (Purchase p : purchases) found |= handle(p);
+                        boolean paid = false;
+                        for (Purchase p : purchases) {
+                            found |= handle(p);
+                            paid |= p.getProducts().contains(PRODUCT_ID)
+                                    && p.getPurchaseState() == Purchase.PurchaseState.PURCHASED;
+                        }
+                        // a Play respondeu e não há compra válida (ex.: reembolso): desliga o Pro.
+                        // Sem internet ou com erro não passa por aqui e o Pro continua como estava.
+                        if (!paid && owned()) prefs.edit().putBoolean("owned", false).apply();
                         if (!found && "restoring".equals(state)) state = "notfound";
                     }
                     emit();

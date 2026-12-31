@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -94,12 +95,27 @@ class ProService extends ChangeNotifier {
         // quando a pessoa toca em "Restaurar compra".
         if (defaultTargetPlatform == TargetPlatform.android) {
           await iap.restorePurchases();
+          await _checkRefund();
         }
       }
     } catch (_) {
       storeAvailable = false;
     }
     notifyListeners();
+  }
+
+  /// Android: se a Play respondeu sem erro e não há compra válida (ex.:
+  /// reembolso), desliga o Pro. Com erro ou sem internet, nada muda.
+  Future<void> _checkRefund() async {
+    if (!owned) return;
+    final r = await InAppPurchase.instance
+        .getPlatformAddition<InAppPurchaseAndroidPlatformAddition>()
+        .queryPastPurchases();
+    if (r.error != null) return;
+    final paid = r.pastPurchases.any((p) =>
+        p.productID == proProductId &&
+        (p.status == PurchaseStatus.purchased || p.status == PurchaseStatus.restored));
+    if (!paid) await _setOwned(false);
   }
 
   Future<void> _setOwned(bool v) async {

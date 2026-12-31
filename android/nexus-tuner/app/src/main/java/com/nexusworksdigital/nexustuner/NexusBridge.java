@@ -30,7 +30,7 @@ import java.security.MessageDigest;
 public class NexusBridge {
 
     static final int REQ_INSTALL = 77;
-    private static final String ALLOWED = "https://github.com/nexusworksdigital/";
+    private static final String ALLOWED = "https://github.com/nexusworksdigital/nexusworksdigital.github.io/releases/download/nexus-tuner/";
 
     private final Activity act;
     private final WebView web;
@@ -92,6 +92,11 @@ public class NexusBridge {
         if (!BuildConfig.SELF_UPDATE) return;
         if (url == null || !url.startsWith(ALLOWED)) {
             emit("error", "download");
+            return;
+        }
+        // sem o código de verificação (SHA-256) a atualização não é baixada
+        if (sha256 == null || !sha256.trim().matches("[0-9a-fA-F]{64}")) {
+            emit("error", "checksum");
             return;
         }
         if (busy) return;
@@ -158,7 +163,7 @@ public class NexusBridge {
             }
             StringBuilder hex = new StringBuilder();
             for (byte x : md.digest()) hex.append(String.format("%02x", x));
-            if (sha256 != null && !sha256.isEmpty() && !hex.toString().equalsIgnoreCase(sha256.trim())) {
+            if (!hex.toString().equalsIgnoreCase(sha256.trim())) {
                 //noinspection ResultOfMethodCallIgnored
                 out.delete();
                 emit("error", "checksum");

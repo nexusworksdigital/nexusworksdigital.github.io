@@ -659,6 +659,9 @@ let S = JSON.parse(JSON.stringify(DEF));
 try { const s = JSON.parse(localStorage.getItem('nexusTuner2') || 'null'); if (s) S = Object.assign(S, s, {met:Object.assign({}, DEF.met, s.met||{}), tuning:Object.assign({}, DEF.tuning, s.tuning||{})}); } catch(e){}
 if (typeof S.sensLvl !== 'number') S.sensLvl = ({baixa:3, media:5, alta:8})[S.sens] || 5;
 if (!S.met.trainer) S.met.trainer = {on:false, step:5, every:4, max:180};
+// texto vindo do usuário ou do feed: nunca entra na tela como HTML
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//i.test(String(u || '')) ? esc(u) : '';
 const save = () => { try { localStorage.setItem('nexusTuner2', JSON.stringify(S)); } catch(e){} };
 
 const $ = id => document.getElementById(id);
@@ -1302,7 +1305,7 @@ function renderTunings(){
   const list = tuningsOf(g).slice().sort((a, b) => (S.fav.includes(b.id) - S.fav.includes(a.id)));
   const active = S.tuning[g];
   $('tunList').innerHTML = list.map(t => `<div class="li ${t.id === active ? 'active' : ''}" data-id="${t.id}">
-      <div class="grow">${t.name} <small>(${t.notes.map(nm).join(' ')})</small></div>
+      <div class="grow">${esc(t.name)} <small>(${t.notes.map(nm).join(' ')})</small></div>
       ${t.custom ? `<button class="del" data-del="${t.id}">excluir</button>` : ''}
       ${t.id === active ? `<span class="chk">${svg('check')}</span>` : ''}
       <button class="star ${S.fav.includes(t.id) ? 'on' : ''}" data-fav="${t.id}">${svg('star')}</button></div>`).join('');
@@ -1630,7 +1633,7 @@ function renderHistory(){
   $('histList').innerHTML = S.history.map(h => {
     const d = new Date(h.ts);
     const when = d.toLocaleDateString('pt-BR', {day:'2-digit', month:'short'}) + ' · ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
-    return `<div class="hist"><div class="t">${h.inst} · ${h.tuning}<small>${when}</small></div>
+    return `<div class="hist"><div class="t">${esc(h.inst)} · ${esc(h.tuning)}<small>${when}</small></div>
       <div class="d">${h.done.length}/${h.total} cordas afinadas · desvio médio ${fmt(h.avg, 1)} cents · ${h.secs >= 60 ? Math.round(h.secs / 60) + ' min' : h.secs + ' s'}</div>
       <div class="s">${h.letters.map((l, i) => `<i class="${h.done.includes(i) ? 'ok' : ''}">${l}</i>`).join('')}</div></div>`;
   }).join('');
@@ -1761,17 +1764,17 @@ function renderNews(){
     <button class="btn sec" id="nwCheck" style="padding:11px 14px;font-size:13.5px">${UP.checking ? 'Verificando…' : 'Verificar'}</button></div>`;
   if (up) {
     const busy = UP.phase === 'downloading' || UP.phase === 'installing';
-    h += `<div class="upcard"><h4>🚀 Versão ${r.versionName} disponível</h4><div class="dt">${fdate(r.date)}${curName() ? ' · você tem a ' + curName() : ''}</div>
-      ${(r.notes || []).length ? '<ul>' + r.notes.map(x => `<li>${x}</li>`).join('') + '</ul>' : ''}
+    h += `<div class="upcard"><h4>🚀 Versão ${esc(r.versionName)} disponível</h4><div class="dt">${fdate(r.date)}${curName() ? ' · você tem a ' + curName() : ''}</div>
+      ${(r.notes || []).length ? '<ul>' + r.notes.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''}
       ${busy ? `<div class="prog"><i style="width:${UP.phase === 'installing' ? 100 : UP.progress}%"></i></div><div style="font-size:12.5px;color:var(--muted)">${UP.phase === 'installing' ? 'Abrindo o instalador… toque em <b>Atualizar</b>.' : 'Baixando… ' + UP.progress + '%'}</div>`
         : selfUpdate() ? `<button class="btn pri full" id="nwUpdate">Atualizar agora</button>`
         : NA ? `<a class="btn pri full" href="${PLAY_URL}" style="text-decoration:none">Atualizar na Play Store</a>`
-        : `<a class="btn pri full" href="${r.apk}" style="text-decoration:none">Baixar a nova versão</a>`}
+        : `<a class="btn pri full" href="${safeUrl(r.apk)}" style="text-decoration:none">Baixar a nova versão</a>`}
       ${UP.phase === 'error' || UP.phase === 'permission' ? `<div class="uperr">${UP.error}</div>` : ''}</div>`;
   }
   const list = notifications().filter(n => n.type !== 'update');
   if (!list.length && !up) h += `<div class="empty">Nenhuma novidade por enquanto.<br>Quando sair uma versão nova ou um aviso, ele aparece aqui.</div>`;
-  h += list.map(n => `<div class="ncard ${S.readNotifs.includes(n.id) ? '' : 'unread'}"><div class="t">${n.title}<small>${fdate(n.date)}</small></div>${n.body ? `<p>${n.body}</p>` : ''}${n.link ? `<a href="${n.link}">Saiba mais →</a>` : ''}</div>`).join('');
+  h += list.map(n => `<div class="ncard ${S.readNotifs.includes(n.id) ? '' : 'unread'}"><div class="t">${esc(n.title)}<small>${fdate(n.date)}</small></div>${n.body ? `<p>${esc(n.body)}</p>` : ''}${safeUrl(n.link) ? `<a href="${safeUrl(n.link)}">Saiba mais →</a>` : ''}</div>`).join('');
   $('newsBox').innerHTML = h;
   $('nwCheck').onclick = () => checkFeed(true);
   if ($('nwUpdate')) $('nwUpdate').onclick = () => {
