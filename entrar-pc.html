@@ -21,7 +21,7 @@
   <p class="rodape"><a href="/termos.html" target="_blank" rel="noopener">Termos de uso</a> e <a href="/privacidade.html" target="_blank" rel="noopener">privacidade</a></p>
 </main>
 <script type="module">
-import { vestir } from "/assets/login-produtos.js?v=1";
+import { vestir } from "/assets/login-produtos.js?v=2";
 const q = new URLSearchParams(location.search);
 const porta = q.get("porta"), estado = q.get("estado"), credencial = q.get("modo") === "credencial";
 const codigo = q.get("produto") || (credencial ? "nwd-cerebro" : "nexus-cockpit");

@@ -6,6 +6,8 @@ export const produtos = {
     antes: "Entre para ligar o seu painel", depois: "Painel ligado", dica: "Agora é só abrir o ETS2 ou o ATS." },
   "nwd-cerebro": { nome: "NWD Cérebro", logo: "/assets/login_nwd.webp", forma: 3.917, eixo: "50%", cor: "#dba645", clara: "#f0cb85",
     antes: "Entre para ligar a mesa", depois: "Mesa ligada", dica: "" },
+  "nwd-auvora": { nome: "AUVORA", logo: "/assets/login_auvora.webp", forma: 1.385, eixo: "36%", cor: "#bfa181", clara: "#e2cdb4",
+    antes: "Entre para abrir o AUVORA", depois: "AUVORA liberado", dica: "" },
 };
 export function vestir(codigo) {
   const p = produtos[Object.hasOwn(produtos, codigo) ? codigo : "nexus-cockpit"];
